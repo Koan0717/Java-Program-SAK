@@ -1,0 +1,310 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    10
+  ],
+  "unitId": "10",
+  "unitTitle": "10. Java 8 のAPI",
+  "unitSlug": "10-java-8-api",
+  "fetchedAt": "2026-12-10T07:29:28.642Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "10-1. ポイント",
+      "heading": "第9章 Java 8 の API - ポイント",
+      "text": "第9章では、Java 8 で新しく追加されたAPIについて学びます。\nAPIとは Application Programming Interface の略で、javaのプログラミングをするうえで便利なクラスやメソッドがまとまっているものです。この章では日付や時刻を扱うためのAPIについて学びます。\n\nポイント!!\n- java.timeパッケージ\n- LocalDateクラス\n- LocalTimeクラス\n- LocalDateTimeクラス",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-01-10-1-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "10-2. Java.timeパッケージ",
+      "heading": "java.timeパッケージ",
+      "text": "java.timeパッケージはJDK 8 で追加されたパッケージで日付や時刻を扱うAPIがまとめられています。\n今まで、java.util.Calendarクラスなどを利用して日付や時刻を扱うことができましたが、Calendarクラスでは日時の足し算などの処理がしづらかったり、マルチスレッド環境ではスレッドセーフではなかったりという問題がありました。そこでJDK 8 では新たにjava.timeパッケージが追加されました。\n\njava.timeパッケージに所属するクラス(一部):\n- LocalDate: ISO-8601暦体系のタイムゾーンのない日付、2007-12-03など。\n- LocalTime: ISO-8601暦体系における、タイムゾーンのない時間(10:15:30など)。\n- LocalDateTime: ISO-8601暦体系のタイムゾーンのない日付/時間、2007-12-03T10:15:30など。\n- Period: ISO-8601暦体系における日付ベースの時間の量(「2年3か月と4日」など)。\n- Duration: 時間ベースの時間(「34.5秒」など)。\n\nこのほか、日付と時刻の解析を行う java.time.format.DateTimeFormatterクラスなどもあります。DateTimeFormatterクラスは java.time.formatパッケージに所属するので注意してください。\n\nLocalDateクラス、LocalTimeクラス、LocalDateTimeクラスは、JDK 8 で追加されたクラスで、いずれもjava.timeパッケージに属しています。LocalDateクラスは日付、LocalTimeクラスは時間、LocalDateTimeクラスは日付と時間を扱うクラスです。java.util.Localeクラスとは全く異なるクラスなので注意してください。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-02-10-2-java-time-p01.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "10-3. LocalTimeクラス",
+      "heading": "LocalTimeクラス（概要と主要メソッド1）",
+      "text": "LocalTimeクラスは、JDK 8 で追加された時間を扱うクラスです。ISO-8601暦体系のタイムゾーンのない時間を扱います(例：12:10:20など)。LocalTimeは、時間を表す不変の日付/時間オブジェクトです。時間は、ナノ秒の精度まで表されます。\n\nLocalTimeクラスのメソッドの一部:\n- String format(DateTimeFormatter formatter): 指定されたフォーマッタを使用してこの時間を書式設定します。\n- static LocalTime from(TemporalAccessor temporal): 時間的オブジェクトからLocalTimeのインスタンスを取得します。\n- static LocalTime now(): デフォルトのタイムゾーンのシステム・クロックから現在の時間を取得します。\n- static LocalTime of(int hour, int minute, int second, int nanoOfSecond): 時、分、秒、およびナノ秒からLocalTimeのインスタンスを取得します。\n- static LocalTime of(int hour, int minute, int second): 時、分、および秒からLocalTimeのインスタンスを取得します。\n- static LocalTime of(int hour, int minute): 時と分からLocalTimeのインスタンスを取得します。\n- static LocalTime parse(CharSequence text): 10:15などのテキスト文字列からLocalTimeのインスタンスを取得します。\n- static LocalTime parse(CharSequence text, DateTimeFormatter formatter): 特定のフォーマッタを使用して、テキスト文字列からLocalTimeのインスタンスを取得します。\n- long until(Temporal endExclusive, TemporalUnit unit): もう一方の時間までの時間量を指定された単位で計算します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-03-10-3-localtime-p01.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "10-3. LocalTimeクラス",
+      "heading": "LocalTimeクラス（主要メソッド2と不変性）",
+      "text": "LocalTimeクラスのメソッドの一部(続き):\n- LocalTime plus(TemporalAmount amountToAdd): この時刻のコピーに指定された時間を追加したものを返します。\n- LocalTime plusHours(long hoursToAdd): 指定された時間数を加算して、このLocalTimeのコピーを返します。\n- LocalTime plusMinutes(long minutesToAdd): 指定された分数を加算して、このLocalTimeのコピーを返します。\n- LocalTime plusSeconds(long secondstoAdd): 指定された秒数を加算して、このLocalTimeのコピーを返します。\n- LocalTime plusNanos(long nanosToAdd): 指定されたナノ秒数を加算して、このLocalTimeのコピーを返します。\n- LocalTime with(TemporalField field, long newValue): 指定されたフィールドを新しい値に設定して、この時間のコピーを返します。\n- LocalTime withHour(int hour): 時の値を変更して、このLocalTimeのコピーを返します。\n- LocalTime withMinute(int minute): 分の値を変更して、このLocalTimeのコピーを返します。\n- LocalTime withSecond(int second): 秒の値を変更して、このLocalTimeのコピーを返します。\n- LocalTime withNano(int nanoOfSecond): ナノ秒の値を変更して、このLocalTimeのコピーを返します。\n\nLocalTimeクラスのオブジェクトを取得するにはnewを用いてインスタンス化するのではなく、LocalTime.of()メソッドを使用します。このメソッドは引数に時間、分(必要に応じて秒、ナノ秒)を指定します。時間は24時間表記です。不自然な数値を指定すると実行時エラーになります。65分や24時、-30秒といった指定はできません。\nまた、LocalTimeクラスのオブジェクトは不変です。plusOOO()メソッドやwithOOO()メソッドを使用すると、指定した時刻を示すLocalTimeオブジェクトを返しますが、もとのオブジェクトが保持する日付に変更はありません。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-03-10-3-localtime-p02.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "10-3. LocalTimeクラス",
+      "heading": "LocalTimeクラスメソッドの使用例（前半）",
+      "text": "Sample9_2（1〜19行目）: LocalTimeはnewで直接インスタンス化できず（コンパイルエラー）、LocalTime.of()で取得する。24時などの不正値は実行時エラーとなる。plusHours(10)を呼んでも元のtimeインスタンスの時刻は変わらない。",
+      "codeBlocks": [
+        "import java.time.LocalTime;\n\npublic class Sample9_2 {\n    public static void main(String[] args) {\n        // LocalTimeクラスはnewを利用して直接インスタンス化することができない\n        // LocalTime time = new LocalTime(12, 34, 56, 78); //コンパイルエラー\n\n        // LocalTime.ofメソッドを利用して指定した時刻を保持するインスタンスを取得\n        LocalTime time = LocalTime.of(12, 34, 56, 78);\n        // LocalTime time = LocalTime.of(24, 1, 2, 3); //実行時エラー\n        System.out.println(\"time             : \" + time);\n\n        // 10時間後を表すインスタンス\n        System.out.println(\"time.plusHours(10) : \" + time.plusHours(10));\n        // plusHoursメソッドを使用してもtimeのインスタンスが表す時刻は変わらない\n        System.out.println(\"time             : \" + time);\n\n        System.out.println(\"-------------------------\");"
+      ],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-03-10-3-localtime-p03.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "10-3. LocalTimeクラス",
+      "heading": "LocalTimeクラスメソッドの使用例（後半）",
+      "text": "Sample9_2（20〜38行目）: LocalTime.now()で現在時刻（時:分:秒.ナノ秒）を取得し、plusHours(1)やwithNano(0)で操作する。equals()はナノ秒まで一致しないとfalseになる。",
+      "codeBlocks": [
+        "        // nowメソッドを使用して今の時刻を保持したインスタンスを取得\n        LocalTime now = LocalTime.now();\n        System.out.println(\"現在時刻         : \" + now);\n            // 取得した時刻が時:分:秒.ナノ秒で表示される\n\n        LocalTime afterOneHour = now.plusHours(1);\n        System.out.println(\"1時間後の時刻 : \" + afterOneHour);\n        // withNanoメソッドを使用して対象の時刻のナノ秒を0に設定\n        LocalTime nano0 = now.withNano(0);\n        System.out.println(\"現在時刻         : \" + nano0);\n\n        // ナノ秒まで一致しないと異なる時刻と判断される\n        System.out.println(\"now.equals(nano0)            : \" + now.equals(nano0));\n        // ナノ秒まで一致していれば同じ時刻と判断される\n        System.out.println(\"now.withNano(0).equals(nano0) : \" + now.withNano(0).equals(nano0));\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-03-10-3-localtime-p04.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "10-3. LocalTimeクラス",
+      "heading": "LocalTimeクラス（実行結果と解説）",
+      "text": "実行結果:\ntime             : 12:34:56.000000078\ntime.plusHours(10) : 22:34:56.000000078\ntime             : 12:34:56.000000078\n-------------------------\n現在時刻         : 16:08:46.594\n1時間後の時刻 : 17:08:46.594\n現在時刻         : 16:08:46\nnow.equals(nano0)            : false\nnow.withNano(0).equals(nano0) : true\n\nLocalTimeクラスのオブジェクトを取得するにはnewを用いてインスタンス化するのではなく、LocalTime.of()メソッドを使用します。LocalTime.ofメソッドはオーバーロードされており、時、分、秒、ナノ秒の4つすべてを指定するもののほかにも、時、分、秒の3つを指定するものや、時、分の2つを指定するものもあります。また、例えば24時や63分といった、時刻としては不自然な数値を指定すると実行時エラーになります。\nLocalTimeクラスのオブジェクトもStringクラスのオブジェクト同様不変です。plusHours()メソッドを使用すると指定時間後の時刻を示すオブジェクトを返しますが、もとのオブジェクトが保持する時刻に変更はありません。\nLocalTimeクラスのequalsメソッドはLocalTimeクラスのオブジェクトが保持する時刻が一致しているかどうかをナノ秒まで調べます。そのため、ナノ秒が違っている場合falseとなるので、equalsメソッドで時刻の比較を行う場合は注意が必要です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-03-10-3-localtime-p05.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "10-4. LocalDateクラス",
+      "heading": "LocalDateクラス（概要と主要メソッド）",
+      "text": "LocalDateクラスは、JDK 8 で追加された日付を扱うクラスです。ISO-8601暦体系のタイムゾーンのない日付を扱います(例：2016-12-31など)。LocalDateは、日付を表す不変の日付/時間オブジェクトです。他の日付フィールド(曜日、「年の週番号」など)にもアクセスできます。\n\nLocalDateクラスのメソッドの一部:\n- String format(DateTimeFormatter formatter): 指定されたフォーマッタを使用してこの日付を書式設定します。\n- static LocalDate from(TemporalAccessor temporal): 時間的オブジェクトからLocalDateのインスタンスを取得します。\n- static LocalDate now(): デフォルトのタイムゾーンのシステム・クロックから現在の日付を取得します。\n- static LocalDate of(int year, int month, int dayOfMonth): 年、月、および日からLocalDateのインスタンスを取得します。\n- static LocalDate of(int year, Month month, int dayOfMonth): 年、月、および日からLocalDateのインスタンスを取得します。\n- static LocalDate parse(CharSequence text): 2007-12-03などのテキスト文字列からLocalDateのインスタンスを取得します。\n- static LocalDate parse(CharSequence text, DateTimeFormatter formatter): 特定のフォーマッタを使用して、テキスト文字列からLocalDateのインスタンスを取得します。\n- Period until(ChronoLocalDate endDateExclusive): この日付からもう一方の日付までの期間をPeriodとして計算します。\n- LocalDate plus(TemporalAmount amountToAdd): 指定された量を加算した、この日付のコピーを返します。\n- LocalDate plusDays(long daysToAdd): 指定された日数を加算した、このLocalDateのコピーを返します。\n- LocalDate plusMonths(long monthsToAdd): 指定された月数を加算した、このLocalDateのコピーを返します。\n- LocalDate plusWeeks(long weeksToAdd): 指定された週数を加算した、このLocalDateのコピーを返します。\n- LocalDate plusYears(long yearsToAdd): 指定された年数を加算した、このLocalDateのコピーを返します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-04-10-4-localdate-p01.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "10-4. LocalDateクラス",
+      "heading": "LocalDateクラスメソッドの使用例（前半）",
+      "text": "Sample9_1（1〜19行目）: LocalDateもnewで直接インスタンス化できず（コンパイルエラー）、LocalDate.of(2016, 12, 31)で取得する。plusDays(1)を呼んでも元のdateオブジェクトの日付は変わらない。",
+      "codeBlocks": [
+        "import java.time.LocalDate;\nimport java.time.Period;\n\npublic class Sample9_1 {\n    public static void main(String[] args) {\n        // LocalDateクラスはnewを利用して直接インスタンス化することができない\n        // LocalDate date = new LocalDate(2016, 12, 31); //コンパイルエラー\n\n        // LocalDate.ofメソッドを利用して指定した日付を保持するインスタンスを取得\n        LocalDate date = LocalDate.of(2016, 12, 31);\n        System.out.println(\"date            : \" + date); // 2016-12-31\n        System.out.println(\"date.plusDays(1) : \" + date.plusDays(1)); // 2017-01-01\n\n        // plusDaysメソッドを使用してもdateのインスタンスが表す日付は変わらない\n        System.out.println(\"date            : \" + date); // 2016-12-31\n\n        System.out.println(\"-------------------------\");"
+      ],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-04-10-4-localdate-p02.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "10-4. LocalDateクラス",
+      "heading": "LocalDateクラスメソッドの使用例（後半・実行結果と解説）",
+      "text": "Sample9_1（20〜32行目）と実行結果:\ndate : 2016-12-31 / date.plusDays(1) : 2017-01-01 / date : 2016-12-31 / 今日の日付 : 2016-10-28 / 明日の日付 : 2016-10-29 / 1\n\nLocalDateクラスのオブジェクトを取得するにはnewを用いてインスタンス化するのではなく、LocalDate.of()メソッドを使用します。このメソッドは引数に年、月、日の3つを指定しますが、例えば0月や32日といった、日付としては不自然な数値を指定すると実行時エラーになります。\nまた、LocalDateクラスのオブジェクトは不変です。plusDays()メソッドを使用すると、指定日数後の日付を示すオブジェクトを返しますが、もとのオブジェクトが保持する日付に変更はありません。",
+      "codeBlocks": [
+        "        // nowメソッドを使用して今日の日付を保持したインスタンスを取得\n        LocalDate now = LocalDate.now();\n        System.out.println(\"今日の日付      : \" + now); // 今日の日付がYYYY-MM-DDで表示される\n        LocalDate tomorrow = now.plusDays(1);\n        System.out.println(\"明日の日付      : \" + tomorrow);\n\n        // Periodを使用して対象の日付までの日数を取得\n        Period p = now.until(tomorrow);\n        // System.out.println(p); // P1Dと表示される\n        System.out.println(p.getDays());\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-04-10-4-localdate-p03.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "10-5. LocalDateTimeクラス",
+      "heading": "LocalDateTimeクラス（概要と主要メソッド1）",
+      "text": "LocalDateTimeクラスは、JDK 8 で追加された日付／時間を扱うクラスです。ISO-8601暦体系のタイムゾーンのない日付／時間を扱います(例：2016-10-31T12:34:56など)。LocalDateTimeは、日付／時間を表す不変の日付/時間オブジェクトです。日付／時間は、ナノ秒の精度まで表されます。\n\nLocalDateTimeクラスのメソッドの一部:\n- String format(DateTimeFormatter formatter): 指定されたフォーマッタを使用してこの日付/時間を書式設定します。\n- static LocalDateTime from(TemporalAccessor temporal): 時間的オブジェクトからLocalDateTimeのインスタンスを取得します。\n- static LocalDateTime now(): デフォルトのタイムゾーンのシステム・クロックから現在の日付/時間を取得します。\n- static LocalDateTime of(int year, int month, int dayOfMonth, int hour, int minute, int second, int nanoOfSecond): 年、月、日、時、分、秒、およびナノ秒からLocalDateTimeのインスタンスを取得します。\n- static LocalDateTime of(int year, Month month, int dayOfMonth, int hour, int minute, int second, int nanoOfSecond)\n- static LocalDateTime of(int year, int month, int dayOfMonth, int hour, int minute, int second): ナノ秒をゼロに設定して取得。\n- static LocalDateTime of(int year, Month month, int dayOfMonth, int hour, int minute, int second)\n- static LocalDateTime of(int year, int month, int dayOfMonth, int hour, int minute): 秒およびナノ秒をゼロに設定して取得。\n- static LocalDateTime of(int year, Month month, int dayOfMonth, int hour, int minute)",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p01.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "10-5. LocalDateTimeクラス",
+      "heading": "LocalDateTimeクラス（主要メソッド2）",
+      "text": "LocalDateTimeクラスのメソッドの一部(続き):\n- static LocalDateTime of(LocalDate date, LocalTime time): 日付と時間からLocalDateTimeのインスタンスを取得します。\n- static LocalDateTime parse(CharSequence text): 2007-12-03T10:15:30などのテキスト文字列からLocalDateTimeのインスタンスを取得します。\n- static LocalDateTime parse(CharSequence text, DateTimeFormatter formatter): 特定のフォーマッタを使用して、テキスト文字列からLocalDateTimeのインスタンスを取得します。\n- long until(Temporal endExclusive, TemporalUnit unit): もう一方の日付/時間までの時間量を指定された単位で計算します。\n- LocalDateTime plus(TemporalAmount amountToAdd): 指定された量を加算した、この日付/時間のコピーを返します。\n- LocalDateTime plusYears / plusMonths / plusWeeks / plusDays / plusHours / plusMinutes / plusSeconds / plusNanos: それぞれ指定された単位を加算したLocalDateTimeのコピーを返します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p02.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "10-5. LocalDateTimeクラス",
+      "heading": "LocalDateTimeクラス（主要メソッド3と特徴）",
+      "text": "LocalDateTimeクラスのメソッドの一部(続き):\n- LocalDateTime with(TemporalAdjuster adjuster): この日付/時間の調整済のコピーを返します。\n- LocalDateTime with(TemporalField field, long newValue): 指定されたフィールドを新しい値に設定して、この日付/時間のコピーを返します。\n- LocalDateTime withYear / withMonth / withDayOfYear / withDayOfMonth / withHour / withMinute / withSecond / withNano: 各フィールドの値を変更したLocalDateTimeのコピーを返します。\n\nLocalDateTimeクラスのオブジェクトを取得するにはnewを用いてインスタンス化するのではなく、LocalDateTime.of()メソッドを使用します。このメソッドは引数に年、月、日、時、分(必要に応じて秒、ナノ秒)を指定します。時間は24時間表記です。不自然な数値を指定すると実行時エラーになります。13月や32日、65分や24時、-30秒といった指定はできません。\nLocalDateTime.of()メソッドはLocalDateオブジェクトとLocalTimeオブジェクトを引数として日付と時刻を保持するLocalDateTimeオブジェクトを作成することもできます。\nまた、LocalDateTimeクラスのオブジェクトは不変です。plusOOO()メソッドやwithOOO()メソッドを使用すると、指定した時刻を示すLocalDateTimeオブジェクトを返しますが、もとのオブジェクトが保持する日付に変更はありません。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p03.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "10-5. LocalDateTimeクラス",
+      "heading": "LocalDateTimeクラスメソッドの使用例（前半）",
+      "text": "Sample9_3（1〜19行目）: LocalDateTime.of()でインスタンスを生成（newはコンパイルエラー、13月など不正値は実行時エラー）。表示形式は「年-月-日T時:分:秒.ナノ秒」。plusHours(10)で10時間後のインスタンスを取得。",
+      "codeBlocks": [
+        "import java.time.LocalDateTime;\n\npublic class Sample9_3 {\n    public static void main(String[] args) {\n        // LocalDateTimeクラスはnewを利用して直接インスタンス化することができない\n        // コンパイルエラー\n        // LocalDateTime dateTime = new LocalDateTime(2016, 10, 31, 12, 34, 56, 78);\n\n        // LocalDateTime.ofメソッドを利用して指定した日付/時刻を保持するインスタンスを取得\n        LocalDateTime dateTime = LocalDateTime.of(2016, 10, 31, 12, 34, 56, 78);\n\n        // 13月は無いので実行時エラー\n        // LocalDateTime dateTime = LocalDateTime.of(2016, 13, 31, 25, 34, 56, 78);\n\n        // 年-月-日T時:分:秒.ナノ秒で表示される\n        System.out.println(\"dateTime             : \" + dateTime);\n\n        // 10時間後の日付/時刻を表すインスタンスを表示\n        System.out.println(\"dateTime.plusHours(10) : \" + dateTime.plusHours(10));"
+      ],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p04.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "10-5. LocalDateTimeクラス",
+      "heading": "LocalDateTimeクラスメソッドの使用例（後半）",
+      "text": "Sample9_3（20〜36行目）: plusYears(1)でも元のdateTimeは不変。LocalDateTime.now()で現在日時を取得し、now.equals(now.withNano(0))でナノ秒単位の比較を確認する。",
+      "codeBlocks": [
+        "        // 1年後の日付/時刻を表すインスタンス\n        System.out.println(\"dateTime.plusYears(1) : \" + dateTime.plusYears(1));\n\n        // plusDaysメソッドやplusYearsメソッドを使用しても\n        // dateTimeのインスタンスが表す日付/時刻は変わらない\n        System.out.println(\"dateTime             : \" + dateTime);\n\n        System.out.println(\"-------------------------\");\n\n        // nowメソッドを使用して今の日付/時刻を保持したインスタンスを取得\n        LocalDateTime now = LocalDateTime.now();\n        System.out.println(\"現在の日付/時刻      : \" + now);\n\n        // 日付時刻がナノ秒まで一致していないと違う時刻と判断される\n        System.out.println(\"now.equals(now.withNano(0)) : \" + now.equals(now.withNano(0)));\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p05.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "10-5. LocalDateTimeクラス",
+      "heading": "LocalDateTimeクラス（実行結果と解説）",
+      "text": "実行結果:\ndateTime             : 2016-10-31T12:34:56.000000078\ndateTime.plusHours(10) : 2016-10-31T22:34:56.000000078\ndateTime.plusYears(1) : 2017-10-31T12:34:56.000000078\ndateTime             : 2016-10-31T12:34:56.000000078\n-------------------------\n現在の日付/時刻      : 2016-12-07T19:17:53.142\nnow.equals(now.withNano(0)) : false\n\nLocalDateTimeクラスのオブジェクトを取得するにはnewを用いてインスタンス化するのではなく、LocalDateTime.of()メソッドを使用します。LocalDateTime.ofメソッドはオーバーロードされており、年〜ナノ秒の7つ、年〜秒の6つ、年〜分の5つ、あるいはLocalDateオブジェクトとLocalTimeオブジェクトで指定するものがあります。不自然な数値を指定すると実行時エラーになります。\nLocalDateTimeクラスのオブジェクトもStringクラスのオブジェクト同様不変です。plusHours()メソッドを使用すると指定時間後の時刻を示すオブジェクトを返しますが、もとのオブジェクトが保持する時刻に変更はありません。\nLocalDateTimeクラスのequalsメソッドはナノ秒まで調べるため、ナノ秒が違っている場合falseとなります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p06.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "10-6. まとめ",
+      "heading": "第9章のまとめ",
+      "text": "- java.timeパッケージ － java 8 から導入された、日付や時刻を扱うパッケージ\n- LocalDateクラス － java.timeパッケージ内の、日付を扱うクラス\n- LocalTimeクラス － java.timeパッケージ内の、時刻を扱うクラス\n- LocalDateTimeクラス － java.timeパッケージ内の、日付と時刻を扱うクラス",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/10-java-8-api/10-06-10-6-p01.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "10-1. ポイント",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/10-java-8-api/10-01-10-1-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "10-2. Java.timeパッケージ",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/10-java-8-api/10-02-10-2-java-time-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "10-3. LocalTimeクラス",
+      "pageCount": 5,
+      "slides": [
+        "raw/java-silver/slides/10-java-8-api/10-03-10-3-localtime-p01.png",
+        "raw/java-silver/slides/10-java-8-api/10-03-10-3-localtime-p02.png",
+        "raw/java-silver/slides/10-java-8-api/10-03-10-3-localtime-p03.png",
+        "raw/java-silver/slides/10-java-8-api/10-03-10-3-localtime-p04.png",
+        "raw/java-silver/slides/10-java-8-api/10-03-10-3-localtime-p05.png"
+      ]
+    },
+    {
+      "sectionTitle": "10-4. LocalDateクラス",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/10-java-8-api/10-04-10-4-localdate-p01.png",
+        "raw/java-silver/slides/10-java-8-api/10-04-10-4-localdate-p02.png",
+        "raw/java-silver/slides/10-java-8-api/10-04-10-4-localdate-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "10-5. LocalDateTimeクラス",
+      "pageCount": 6,
+      "slides": [
+        "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p01.png",
+        "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p02.png",
+        "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p03.png",
+        "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p04.png",
+        "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p05.png",
+        "raw/java-silver/slides/10-java-8-api/10-05-10-5-localdatetime-p06.png"
+      ]
+    },
+    {
+      "sectionTitle": "10-6. まとめ",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/10-java-8-api/10-06-10-6-p01.png"
+      ]
+    }
+  ],
+  "slideCount": 17,
+  "fullText": "## 第9章 Java 8 の API - ポイント\nJava 8 で新しく追加された日付・時刻API（java.timeパッケージ、LocalDate、LocalTime、LocalDateTime）を学ぶ。\n\n## java.timeパッケージ\nJDK 8で追加されたスレッドセーフな日時API。LocalDate、LocalTime、LocalDateTime、Period、Durationなどが所属。DateTimeFormatterはjava.time.formatパッケージに所属。\n\n## LocalTimeクラス\nISO-8601のタイムゾーンのない不変の時刻オブジェクト（ナノ秒精度）。newはコンパイルエラー。LocalTime.of()やnow()で生成し、24時・65分など不正値は実行時エラー。plusHours()やwithNano()は新しいコピーを返し元は不変。equals()はナノ秒まで比較する。\n\n## LocalDateクラス\nISO-8601のタイムゾーンのない不変の日付オブジェクト（例: 2016-12-31）。newはコンパイルエラー。LocalDate.of()やnow()で生成し、0月・32日など不正値は実行時エラー。plusDays()は新しいコピーを返す。until()でPeriod（日付ベースの期間）を取得可能。\n\n## LocalDateTimeクラス\nISO-8601のタイムゾーンのない不変の日付/時刻オブジェクト（例: 2016-10-31T12:34:56）。LocalDateTime.of()は年〜ナノ秒の数値指定のほか、LocalDateとLocalTimeの組でも生成可能。不変でありequals()はナノ秒まで比較する。\n\n## 第9章のまとめ\njava.timeパッケージ、LocalDate、LocalTime、LocalDateTimeの役割を整理。",
+  "studyMeta": {
+    "summary": "Java 8で導入された日時API（java.timeパッケージ）の基本を学ぶ単元です。従来のCalendarクラスの課題（計算のしづらさ・スレッドセーフでない点）を解消するLocalDate・LocalTime・LocalDateTimeの生成方法（of/now/parse）、不変オブジェクトとしての性質（plus/with系は新しいコピーを返す）、不正値指定時の実行時エラー、ナノ秒まで比較するequals()の注意点を解説しています。",
+    "keyPoints": [
+      "java.timeパッケージはJDK 8で追加されたスレッドセーフな日時API（LocalDate, LocalTime, LocalDateTime, Period, Duration等）",
+      "DateTimeFormatterはjava.time.formatパッケージに所属する",
+      "LocalDate / LocalTime / LocalDateTimeはnewで直接インスタンス化するとコンパイルエラーになり、of() / now() / parse()などのstaticメソッドで取得する",
+      "0月・13月・32日・24時・65分など不自然な数値をof()に指定すると実行時エラー（DateTimeException）になる",
+      "いずれもStringと同様に不変（イミュータブル）オブジェクトであり、plusOOO()やwithOOO()を呼んでも元のインスタンスは変更されず新しいコピーを返す",
+      "LocalTimeやLocalDateTimeのequals()はナノ秒単位まで一致しないとfalseになる",
+      "LocalDate.until()は日付ベースの期間を表すPeriodオブジェクトを返す"
+    ],
+    "terms": [
+      {
+        "term": "java.timeパッケージ",
+        "meaning": "JDK 8で導入された日付・時刻を扱うスレッドセーフなAPI群をまとめたパッケージ。"
+      },
+      {
+        "term": "LocalDate",
+        "meaning": "ISO-8601暦体系のタイムゾーンのない日付（例: 2016-12-31）を表す不変クラス。"
+      },
+      {
+        "term": "LocalTime",
+        "meaning": "ISO-8601暦体系のタイムゾーンのない時刻（ナノ秒精度、例: 12:34:56）を表す不変クラス。"
+      },
+      {
+        "term": "LocalDateTime",
+        "meaning": "ISO-8601暦体系のタイムゾーンのない日付と時刻（例: 2016-10-31T12:34:56）を表す不変クラス。"
+      },
+      {
+        "term": "Period / Duration",
+        "meaning": "Periodは日付ベースの期間（2年3か月と4日など）、Durationは時間ベースの量（34.5秒など）を表すクラス。"
+      },
+      {
+        "term": "DateTimeFormatter",
+        "meaning": "日付と時刻の書式設定・解析を行うクラス。java.time.formatパッケージに所属する。"
+      },
+      {
+        "term": "of() / now() / parse()",
+        "meaning": "LocalDate/LocalTime/LocalDateTimeのインスタンスを生成するstaticファクトリメソッド群。"
+      },
+      {
+        "term": "plusOOO() / withOOO()",
+        "meaning": "日時を加算（plus）または特定フィールドを変更（with）した新しいコピーを返すメソッド群。元のオブジェクトは不変。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "LocalDate date = new LocalDate(2024, 1, 1); をコンパイル・実行したときの結果として正しいものはどれか？",
+        "choices": [
+          "A. 2024-01-01 のインスタンスが生成される",
+          "B. コンパイルエラーになる",
+          "C. 実行時エラーになる",
+          "D. null が代入される"
+        ],
+        "answer": "B. コンパイルエラーになる",
+        "explanation": "LocalDate/LocalTime/LocalDateTimeはnewで直接インスタンス化できずコンパイルエラーになります。LocalDate.of(2024, 1, 1)を使用します。"
+      },
+      {
+        "type": "選択",
+        "question": "LocalDate d = LocalDate.of(2016, 12, 31); d.plusDays(1); System.out.println(d); の出力結果として正しいものはどれか？",
+        "choices": [
+          "A. 2017-01-01",
+          "B. 2016-12-31",
+          "C. 2016-12-32",
+          "D. 実行時エラー"
+        ],
+        "answer": "B. 2016-12-31",
+        "explanation": "LocalDateは不変（イミュータブル）オブジェクトであるため、plusDays(1)の戻り値を受け取らない限り元の変数dの値は2016-12-31のまま変わりません。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "LocalTime.of(24, 0) のように時刻として不自然な数値を指定した場合、コンパイルは通るが [ ____ ] エラーが発生する。",
+        "answer": "実行時",
+        "explanation": "引数の型はintで正しいためコンパイルは通りますが、24時・65分・13月・32日などの不正値は実行時エラーになります。"
+      },
+      {
+        "type": "選択",
+        "question": "DateTimeFormatterクラスが所属するパッケージはどれか？",
+        "choices": [
+          "A. java.time",
+          "B. java.time.format",
+          "C. java.util",
+          "D. java.text"
+        ],
+        "answer": "B. java.time.format",
+        "explanation": "DateTimeFormatterはjava.timeではなくjava.time.formatパッケージに所属します。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    6
+  ],
+  "unitId": "6-12",
+  "unitTitle": "6-12. finalize()メソッド",
+  "unitSlug": "06-12-finalize-method",
+  "fetchedAt": "2026-12-10T07:12:53.498Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "6-12. finalize()メソッド",
+      "heading": "第5章 クラス定義 - finalize()メソッド",
+      "text": "■ finalize()メソッド\n全てのクラスのスーパークラスであるjava.lang.Objectクラスには、finalize()メソッドが定義されています。\nこのメソッドは、ガベージコレクタによってオブジェクトが破棄される寸前に、JVMにより必ず呼び出されるため、そのオブジェクトが使っていたリソースを解放するといった処理などを記述することができます。\n\nObjectクラスのfinalize()メソッドは何もしないため、自分が書いたクラスで必要に応じてオーバーライドが可能です。\nしかし、Javaでは「finalize()メソッドはオブジェクトメモリが回収される寸前に呼び出されるが、その呼び出しの厳密な実行タイミングは保証されない」と規定されています。\nあらゆるクラスのfinalize()メソッドが、スーパークラスのfinalize()メソッドを安全に呼び出せるようにするためには、以下のようなコードを記述します。\n\nただし、このメソッドが実行されるタイミングをコントロールすることはできないため、リソースの解放処理などはfinalize()メソッドの中のみで記述するのではなく、「明示的に呼ばれるように実装すべき」とされています。",
+      "codeBlocks": [
+        "protected void finalize()",
+        "protected void finalize() {\n  super.finalize();\n  // ここからクリーンアップ用コードが続く\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-12-finalize-method/06-12-6-12-finalize-p01.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "6-12. finalize()メソッド",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/06-12-finalize-method/06-12-6-12-finalize-p01.png"
+      ]
+    }
+  ],
+  "slideCount": 1,
+  "fullText": "第5章 クラス定義 - finalize()メソッド\n■ finalize()メソッド\n全てのクラスのスーパークラスであるjava.lang.Objectクラスには、finalize()メソッドが定義されています。\nこのメソッドは、ガベージコレクタによってオブジェクトが破棄される寸前に、JVMにより必ず呼び出されるため、そのオブジェクトが使っていたリソースを解放するといった処理などを記述することができます。\n\nObjectクラスのfinalize()メソッドは何もしないため、自分が書いたクラスで必要に応じてオーバーライドが可能です。\nしかし、Javaでは「finalize()メソッドはオブジェクトメモリが回収される寸前に呼び出されるが、その呼び出しの厳密な実行タイミングは保証されない」と規定されています。\nあらゆるクラスのfinalize()メソッドが、スーパークラスのfinalize()メソッドを安全に呼び出せるようにするためには、以下のようなコードを記述します。\n\nただし、このメソッドが実行されるタイミングをコントロールすることはできないため、リソースの解放処理などはfinalize()メソッドの中のみで記述するのではなく、「明示的に呼ばれるように実装すべき」とされています。\n\nprotected void finalize()\n\nprotected void finalize() {\n  super.finalize();\n  // ここからクリーンアップ用コードが続く\n}",
+  "studyMeta": {
+    "summary": "java.lang.Objectクラスに定義されているfinalize()メソッドの役割と注意点を解説する単元。ガベージコレクタによるオブジェクト破棄寸前にJVMから呼び出されるが、実行タイミングは保証されないため、リソース解放は明示的に呼ばれるように実装すべきであることを学ぶ。",
+    "keyPoints": [
+      "finalize()メソッドはすべてのクラスのスーパークラスであるjava.lang.Objectクラスに `protected void finalize()` として定義されている",
+      "ガベージコレクタによってオブジェクトが破棄される寸前にJVMから呼び出される",
+      "オーバーライドする際はスーパークラスの `super.finalize();` を呼び出してからクリーンアップ処理を記述する",
+      "厳密な実行タイミングは保証されず制御できないため、リソース解放処理はfinalize()のみに頼らず明示的に呼ばれるよう実装すべきである"
+    ],
+    "terms": [
+      {
+        "term": "finalize()メソッド",
+        "meaning": "java.lang.Objectクラスに定義され、ガベージコレクタによるオブジェクト破棄寸前にJVMが呼び出すメソッド。"
+      },
+      {
+        "term": "java.lang.Object",
+        "meaning": "Javaにおけるすべてのクラスのスーパークラス。"
+      },
+      {
+        "term": "super.finalize()",
+        "meaning": "finalize()をオーバーライドした際にスーパークラスのfinalize()を安全に呼び出す記述。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "finalize()メソッドに関する説明として正しいものはどれか？",
+        "choices": [
+          "A. ガベージコレクタによるオブジェクト破棄寸前に呼び出されるが、厳密な実行タイミングは保証されない",
+          "B. 任意のタイミングで確実に実行させることができるため、リソース解放はfinalize()のみに記述すべきである",
+          "C. private void finalize() としてObjectクラスに定義されている",
+          "D. Objectクラスには定義されていないため、インタフェースを実装する必要がある"
+        ],
+        "answer": "A. ガベージコレクタによるオブジェクト破棄寸前に呼び出されるが、厳密な実行タイミングは保証されない",
+        "explanation": "finalize()はjava.lang.Objectに `protected void finalize()` として定義されており、実行タイミングは保証されないため、リソース解放は明示的に呼ぶ実装が推奨されます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "finalize()メソッドはすべてのクラスのスーパークラスである [ ____ ] クラスに定義されている。",
+        "answer": "java.lang.Object",
+        "explanation": "すべてのクラスはjava.lang.Objectを継承しており、Objectクラスにfinalize()メソッドが定義されています。"
+      }
+    ]
+  }
+}

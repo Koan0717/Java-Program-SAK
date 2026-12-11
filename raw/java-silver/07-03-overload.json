@@ -1,0 +1,107 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    7
+  ],
+  "unitId": "7-3",
+  "unitTitle": "7-3. オーバーロード",
+  "unitSlug": "07-03-overload",
+  "fetchedAt": "2026-12-10T07:16:23.046Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "7-3. オーバーロード",
+      "heading": "第6章 継承、ポリモフィズム - オーバーロード",
+      "text": "■オーバーロード\nオーバーロードとは1つのクラス内で引数の型、数が異なる同一名のメソッドを複数定義することをいいます。\nメソッドをオーバーロードすることにより、メソッドを呼び出したときに指定した引数の型や数に応じて、それに対応するメソッドが呼び出されます。\nですが、メソッド名や引数の型や数が同じでも、戻り値の型が違うとコンパイルエラーとなります。\n\nオーバーロード（Sample6_2.java 1〜15行目）",
+      "codeBlocks": [
+        "class Human {\n    private String name = \"名無し\";\n    private int age = 0;\n\n    public void setData() { // 引数なし\n    }\n    public void setData(String n) { // 引数1つ\n        name = n;\n    }\n    public void setData(String n, int a) { // 引数2つ\n        name = n;\n        age = a;\n    }\n    public void showData() {\n        System.out.println(\"名前は\" + name + \"さんです。年齢は\" + age + \"歳です。\");"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-03-overload/07-03-7-3-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "7-3. オーバーロード",
+      "heading": "第6章 継承、ポリモフィズム - オーバーロード（実行結果）",
+      "text": "Sample6_2.java（16〜29行目）と実行結果\n\n○ Sample6_2.javaの実行結果\n名前は名無しさんです。年齢は0歳です。\n名前は高橋さんです。年齢は0歳です。\n名前は鈴木さんです。年齢は25歳です。",
+      "codeBlocks": [
+        "    }\n}\n\npublic class Sample6_2 {\n    public static void main(String[] args) {\n        Human h1 = new Human(); // 引数なし\n        h1.setData();\n        h1.showData();\n        h1.setData(\"高橋\");\n        h1.showData();\n        h1.setData(\"鈴木\", 25);\n        h1.showData();\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-03-overload/07-03-7-3-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "7-3. オーバーロード",
+      "heading": "第6章 継承、ポリモフィズム - コンストラクタのオーバーロード",
+      "text": "■コンストラクタのオーバーロード\nコンストラクタでも扱うことができます。メソッド同様、引数の数やデータ型によって用意することができます。\n\nコンストラクタのオーバーロード（Sample6_3.java 1〜17行目）",
+      "codeBlocks": [
+        "class Car3 {\n    private String color = \"決まっていません\";\n    private int number = 0;\n\n    public Car3() {\n    }\n    public Car3(String c) {\n        color = c;\n    }\n    public Car3(String c, int n) {\n        color = c;\n        number = n;\n    }\n    public void show() {\n        System.out.println(\"色は[\" + color + \"]でナンバーは[\" + number + \"]です。\");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-03-overload/07-03-7-3-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "7-3. オーバーロード",
+      "heading": "第6章 継承、ポリモフィズム - コンストラクタのオーバーロード（実行結果）",
+      "text": "Sample6_3.java（18〜28行目）と実行結果\n\n○ Sample6_3.javaの実行結果\n色は[決まっていません]でナンバーは[0]です。\n色は[red]でナンバーは[0]です。\n色は[green]でナンバーは[1234]です。",
+      "codeBlocks": [
+        "public class Sample6_3 {\n    public static void main(String[] args) {\n        Car3 car1 = new Car3();\n        Car3 car2 = new Car3(\"red\");\n        Car3 car3 = new Car3(\"green\", 1234);\n\n        car1.show();\n        car2.show();\n        car3.show();\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-03-overload/07-03-7-3-p04.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "7-3. オーバーロード",
+      "pageCount": 4,
+      "slides": [
+        "raw/java-silver/slides/07-03-overload/07-03-7-3-p01.png",
+        "raw/java-silver/slides/07-03-overload/07-03-7-3-p02.png",
+        "raw/java-silver/slides/07-03-overload/07-03-7-3-p03.png",
+        "raw/java-silver/slides/07-03-overload/07-03-7-3-p04.png"
+      ]
+    }
+  ],
+  "slideCount": 4,
+  "fullText": "## [P.1] 第6章 継承、ポリモフィズム - オーバーロード\n■オーバーロード\nオーバーロードとは1つのクラス内で引数の型、数が異なる同一名のメソッドを複数定義することをいいます。\nメソッドをオーバーロードすることにより、メソッドを呼び出したときに指定した引数の型や数に応じて、それに対応するメソッドが呼び出されます。\nですが、メソッド名や引数の型や数が同じでも、戻り値の型が違うとコンパイルエラーとなります。\n\nオーバーロード（Sample6_2.java 1〜15行目）\n```java\nclass Human {\n    private String name = \"名無し\";\n    private int age = 0;\n\n    public void setData() { // 引数なし\n    }\n    public void setData(String n) { // 引数1つ\n        name = n;\n    }\n    public void setData(String n, int a) { // 引数2つ\n        name = n;\n        age = a;\n    }\n    public void showData() {\n        System.out.println(\"名前は\" + name + \"さんです。年齢は\" + age + \"歳です。\");\n```\n\n## [P.2] 第6章 継承、ポリモフィズム - オーバーロード（実行結果）\nSample6_2.java（16〜29行目）と実行結果\n\n○ Sample6_2.javaの実行結果\n名前は名無しさんです。年齢は0歳です。\n名前は高橋さんです。年齢は0歳です。\n名前は鈴木さんです。年齢は25歳です。\n```java\n    }\n}\n\npublic class Sample6_2 {\n    public static void main(String[] args) {\n        Human h1 = new Human(); // 引数なし\n        h1.setData();\n        h1.showData();\n        h1.setData(\"高橋\");\n        h1.showData();\n        h1.setData(\"鈴木\", 25);\n        h1.showData();\n    }\n}\n```\n\n## [P.3] 第6章 継承、ポリモフィズム - コンストラクタのオーバーロード\n■コンストラクタのオーバーロード\nコンストラクタでも扱うことができます。メソッド同様、引数の数やデータ型によって用意することができます。\n\nコンストラクタのオーバーロード（Sample6_3.java 1〜17行目）\n```java\nclass Car3 {\n    private String color = \"決まっていません\";\n    private int number = 0;\n\n    public Car3() {\n    }\n    public Car3(String c) {\n        color = c;\n    }\n    public Car3(String c, int n) {\n        color = c;\n        number = n;\n    }\n    public void show() {\n        System.out.println(\"色は[\" + color + \"]でナンバーは[\" + number + \"]です。\");\n    }\n}\n```\n\n## [P.4] 第6章 継承、ポリモフィズム - コンストラクタのオーバーロード（実行結果）\nSample6_3.java（18〜28行目）と実行結果\n\n○ Sample6_3.javaの実行結果\n色は[決まっていません]でナンバーは[0]です。\n色は[red]でナンバーは[0]です。\n色は[green]でナンバーは[1234]です。\n```java\npublic class Sample6_3 {\n    public static void main(String[] args) {\n        Car3 car1 = new Car3();\n        Car3 car2 = new Car3(\"red\");\n        Car3 car3 = new Car3(\"green\", 1234);\n\n        car1.show();\n        car2.show();\n        car3.show();\n    }\n}\n```",
+  "studyMeta": {
+    "summary": "1つのクラス内で引数の型や数が異なる同名メソッドを複数定義する「オーバーロード」の仕組みを学びます。呼び出し時の引数に応じて適切なメソッドが自動選択されること、戻り値の型だけが異なる定義はコンパイルエラーになること、さらにコンストラクタでも同様にオーバーロードできることを確認します。",
+    "keyPoints": [
+      "オーバーロードは、1つのクラス内で「引数の型または数（並び順）」が異なる同名メソッドを複数定義する仕組み。",
+      "メソッド名と引数の型・数が同じで、戻り値の型だけが異なる場合はコンパイルエラーとなる。",
+      "コンストラクタもメソッドと同様に、引数の数や型を変えてオーバーロードできる。"
+    ],
+    "terms": [
+      {
+        "term": "オーバーロード",
+        "meaning": "1つのクラス内で引数の型や数が異なる同一名のメソッドを複数定義すること。"
+      },
+      {
+        "term": "コンストラクタのオーバーロード",
+        "meaning": "引数の数やデータ型が異なる複数のコンストラクタを定義し、インスタンス生成時の初期化方法を選べるようにすること。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "メソッドのオーバーロードが成立する条件として正しいものはどれか？",
+        "choices": [
+          "A. メソッド名と引数が同じで、戻り値の型だけが異なる",
+          "B. 1つのクラス内でメソッド名が同じで、引数の型または数が異なる",
+          "C. スーパークラスとサブクラスでメソッド名・引数・戻り値がすべて同じ",
+          "D. 引数名だけが異なり、引数の型と数が同じ"
+        ],
+        "answer": "B. 1つのクラス内でメソッド名が同じで、引数の型または数が異なる",
+        "explanation": "オーバーロードは引数の型・数（または並び順）で区別されます。戻り値の型だけが異なる場合はコンパイルエラーになります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "通常のメソッドだけでなく、インスタンス生成時に呼ばれる [ ____ ] でも引数の数や型を変えてオーバーロードできる。",
+        "answer": "コンストラクタ",
+        "explanation": "Sample6_3.javaのように、`Car3()`, `Car3(String c)`, `Car3(String c, int n)` と複数定義できます。"
+      }
+    ]
+  }
+}

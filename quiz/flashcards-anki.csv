@@ -1,0 +1,173 @@
+﻿オブジェクト,物理的なモノや概念（イベント）を「属性（変数）」と「操作（メソッド）」の一体として捉えたもの。,java-silver lesson-01 第1回 02-object-oriented
+クラス / 抽象化,複数オブジェクトの共通部分を抽出（抽象化）して作成した設計図・雛形。,java-silver lesson-01 第1回 02-object-oriented
+インスタンス化,クラスの属性（変数）に具体的な値を入力し、実体となるオブジェクトを生成すること。 ／ クラス（設計図）から実際のオブジェクト（実体）をメモリ上に生成すること。,java-silver lesson-01 lesson-04 第1回 第4回 02-object-oriented 06-01-point
+カプセル化 / 情報隠蔽,属性と操作を一体化し、外部から変数への直接アクセスを防いでメソッド経由のみに限定すること。,java-silver lesson-01 第1回 02-object-oriented
+インタフェース,使われる側のオブジェクトが使う側に公開する操作をまとめた統一仕様。,java-silver lesson-01 第1回 02-object-oriented
+ポリモーフィズム（多態性）,実際の動作はオブジェクトごとに異なるが、外部からは同じインタフェースで扱えること。,java-silver lesson-01 第1回 02-object-oriented
+汎化 / 特化 / 継承（Is-a関係）,共通操作を抽象化してスーパークラスを導出するのが汎化、具体化するのが特化（継承）。「車は乗り物である」のようなIs-a関係が成立する。,java-silver lesson-01 第1回 02-object-oriented
+依存 / 実現,依存は他クラスを利用・影響を受ける関係。実現はインタフェースを基にクラスで操作を実装すること。,java-silver lesson-01 第1回 02-object-oriented
+関連 / 集約 / コンポジション（Has-a関係）,関連はオブジェクト間のつながり。集約は「全体-部分（Has-a関係）」を表し、全体と部分がほぼ同時に生成・消滅する強い集約をコンポジションという。,java-silver lesson-01 第1回 02-object-oriented
+コンピュータの五大装置,入力装置・記憶装置（主記憶／補助記憶）・制御装置・演算装置・出力装置の5つ。CPUは制御装置と演算装置を指す。,java-silver lesson-01 第1回 02-object-oriented
+JVM（Java仮想マシン） / JRE / JDK,JVMはJavaバイトコードを各OS上で実行する仮想マシン。JREは実行環境（JVM+クラスライブラリ）、JDKはコンパイラ等を含む開発キット。,java-silver lesson-01 第1回 03-java-basics
+javac / java コマンド,`javac ファイル名.java` でソースをコンパイルして.classを生成し、`java クラス名`（拡張子なし）で実行する。,java-silver lesson-01 第1回 03-java-basics
+main()メソッド,Javaプログラム実行時に最初に呼び出される特別なメソッド。`public static void main(String[] args)` の形式で記述する。,java-silver lesson-01 第1回 03-java-basics
+リテラル,ソースコード内に直接記述する固定値。整数（2/8/10/16進数）・浮動小数点・文字・文字列・論理値・nullの6種類がある。,java-silver lesson-01 第1回 03-java-basics
+識別子 / キーワード（予約語）,識別子は変数・メソッド・クラス名。予約語（Java 9から `_` 単体含む）や `true/false/null` は使えないが、`var` 等は使用可能。,java-silver lesson-01 第1回 03-java-basics
+基本データ型（プリミティブ型）,"Javaの8種類の基本型：byte(8bit), short(16bit), int(32bit), long(64bit), float(32bit), double(64bit), char(16bit), boolean(1bit)。",java-silver lesson-01 第1回 03-java-basics
+オブジェクト参照型（リファレンス型）,配列・列挙・クラス（Stringなど）・インタフェースなど基本データ型以外のすべて。値そのものではなく参照先を保持する。,java-silver lesson-01 第1回 03-java-basics
+前置・後置インクリメント（++x / x++）,変数を1増やす演算子。前置（++x）は1足した後に式を評価し、後置（x++）は式を評価した後に1足す。,java-silver lesson-01 第1回 03-java-basics
+instanceof,`x instanceof y` の形で、xがyと同じクラスまたはサブクラスの場合にtrueを返す関係演算子。,java-silver lesson-01 第1回 03-java-basics
+String クラス,"文字列を表す不変の参照型クラス。`charAt()`, `indexOf()`, `length()`, `toString()` などのメソッドを持つ。",java-silver lesson-01 第1回 03-java-basics
+StringBuilder クラス,"文字列の追加・挿入・削除・置換が可能な可変文字列クラス。`append()`, `insert()`, `reverse()`, `delete()`, `replace()`, `substring()` 等を持つ。",java-silver lesson-01 第1回 03-java-basics
+"論理演算子 (&&, &, ||, |)",真偽値の論理演算を行う演算子。&& と || は短絡評価を行い、& と | は常に両辺を評価する。,java-silver lesson-02 第2回 04-java-algorithm
+フロー制御,プログラムの処理の流れを条件分岐や繰り返しによって調整・制御すること。,java-silver lesson-02 第2回 04-java-algorithm
+if / else if / else,boolean型の条件式に応じて処理を分岐する制御文。{} 省略時は直後の1文のみ対象。,java-silver lesson-02 第2回 04-java-algorithm
+条件演算子（三項演算子）,「条件式 ? 式1 : 式2」の形式で、trueなら式1、falseなら式2を返す演算子。,java-silver lesson-02 第2回 04-java-algorithm
+switch文,1つの値に応じて複数の case に分岐する多分岐構文。各 case の末尾に break を置く。,java-silver lesson-02 第2回 04-java-algorithm
+for文,初期化・条件式・継続処理を指定して繰り返す構文。条件式を省略すると無限ループになる。,java-silver lesson-02 第2回 04-java-algorithm
+while文,最初に条件判定を行い、true の間処理を繰り返す前判定ループ。while(false) はコンパイルエラー。,java-silver lesson-02 第2回 04-java-algorithm
+do-while文,最初に処理を1回実行してから末尾で条件判定を行う後判定ループ。,java-silver lesson-02 第2回 04-java-algorithm
+ネスト（入れ子）,繰り返し文の中にさらに繰り返し文を記述する構造（二重ループなど）。,java-silver lesson-02 第2回 04-java-algorithm
+break文,繰り返し処理や switch 文から強制的に抜け出す制御文。,java-silver lesson-02 第2回 04-java-algorithm
+continue文,現在の繰り返し回の残りの処理をスキップし、次の繰り返しへ移る制御文。ループ外ではコンパイルエラー。,java-silver lesson-02 第2回 04-java-algorithm
+ラベル (label:),ネストされたループの外側に任意の名前を付け、break ラベル名; などで外側のループを一気に抜ける機能。,java-silver lesson-02 第2回 04-java-algorithm
+配列,同じデータ型の値を複数格納できる固定長の入れ物。インデックスは0から始まる。,java-silver lesson-03 第3回 05-arrays
+length,配列の要素数（長さ）を取得するフィールド（配列名.length）。,java-silver lesson-03 第3回 05-arrays
+多次元配列,配列の中に配列を持つ構造（2次元配列は データ型[][] 配列名）。,java-silver lesson-03 第3回 05-arrays
+ArrayList,java.util.ArrayListクラス。要素の追加・削除が可能な可変長配列（リスト）。,java-silver lesson-03 第3回 05-arrays
+add() / get() / remove() / size(),ArrayListの主要メソッド。それぞれ要素の追加、取得、削除、要素数の取得を行う。,java-silver lesson-03 第3回 05-arrays
+ジェネリックス (<型>),コレクション等に格納するデータ型を <> で指定する機能。型安全性をコンパイル時に保証する。,java-silver lesson-03 第3回 05-arrays
+ラッパークラス,"基本データ型を参照型として扱うためのクラス（int→Integer、char→Character 等）。 ／ 8つの基本データ型をオブジェクトとして扱うためのクラス（Integer, Double, Character, Boolean など）。",java-silver lesson-03 lesson-08 第3回 第8回 05-arrays 07-14-wrapper-classes
+ダイヤモンド演算子 (<>),Java SE 7で導入された、右辺のジェネリックス型記述を省略して型推論させる記法。,java-silver lesson-03 第3回 05-arrays
+拡張for文,for (型 変数 : 配列/コレクション) の形式で全要素を順に処理するループ構文。,java-silver lesson-03 第3回 05-arrays
+コマンドライン引数,プログラム実行時にスペース区切りで渡し、main(String[] args) の args 配列で受け取る値。,java-silver lesson-03 第3回 05-arrays
+クラス定義,Javaでオブジェクトの設計図（変数やメソッドの集まり）を記述すること。,java-silver lesson-04 第4回 06-01-point
+ガベージコレクション,不要になったオブジェクトのメモリを自動的に解放する仕組み（実行する仕組みがガベージコレクタ）。,java-silver lesson-04 第4回 06-01-point
+具象クラス,そのクラスを基に具象化（インスタンス化）してオブジェクトを作成できるクラス。 ／ オブジェクト（インスタンス）を生成することができるクラス。 ／ 抽象クラスとは対照的に、すべての処理が実装されており直接インスタンス化できる通常のクラス。,java-silver lesson-04 lesson-06 lesson-07 第4回 第6回 第7回 06-02-class-creation 06-19-summary 07-08-abstract-class
+メンバ,クラス直下に定義される変数（メンバ変数）とメソッド（メンバメソッド）の総称。,java-silver lesson-04 第4回 06-02-class-creation
+メンバ変数,クラス直下に定義され、クラスの属性を表す変数。,java-silver lesson-04 第4回 06-02-class-creation
+メンバメソッド,クラス直下に定義され、クラスの操作（振る舞い）を表すメソッド。,java-silver lesson-04 第4回 06-02-class-creation
+インスタンス変数（フィールド）,クラスブロック直下に定義され、インスタンス化された各オブジェクトが個別に保持する変数。,java-silver lesson-04 第4回 06-03-variable-declaration
+static変数（クラス変数）,static修飾子を付けてクラス直下に定義される変数。クラス全体で1つだけ存在し全インスタンスで共有される。,java-silver lesson-04 第4回 06-03-variable-declaration
+ローカル変数,メソッドの引数やメソッド内で宣言される変数。自動初期化されないため使用前の初期化が必須。,java-silver lesson-04 第4回 06-03-variable-declaration
+デフォルト値,明示的に初期化されないインスタンス変数・static変数に自動設定される初期値（intは0、booleanはfalse、参照型はnull等）。,java-silver lesson-04 第4回 06-03-variable-declaration
+インスタンスメソッド,クラスをインスタンス化してから呼び出して使用するメソッド。,java-silver lesson-04 第4回 06-04-methods
+staticメソッド（クラスメソッド）,クラスをインスタンス化せずに `クラス名.メソッド名` で呼び出せるメソッド。,java-silver lesson-04 第4回 06-04-methods
+void,メソッドに戻り値が無いことを指定するためのキーワード。,java-silver lesson-04 第4回 06-04-methods
+return文,メソッドの実行結果として呼び出し元に値を返すための文。,java-silver lesson-04 第4回 06-04-methods
+参照変数名.メソッド名(),インスタンス化されたオブジェクトのメソッド（インスタンスメソッド）を呼び出す基本構文。,java-silver lesson-04 第4回 06-05-method-invocation
+クラス名.メソッド名(),インスタンス化せずにstaticメソッド（クラスメソッド）を呼び出す基本構文。,java-silver lesson-04 第4回 06-05-method-invocation
+staticメソッドの制約,staticメソッド内から同クラス内の非staticメソッドを直接呼び出すとコンパイルエラーになるルール。,java-silver lesson-04 第4回 06-05-method-invocation
+newキーワード,クラスをインスタンス化して新しいオブジェクトを生成するための演算子。,java-silver lesson-06 第6回 06-06-instantiation
+参照変数,インスタンス化されたオブジェクトの参照（場所）を保持する変数。,java-silver lesson-06 第6回 06-06-instantiation
+スコープ,宣言した変数を使用（アクセス）できる有効範囲のこと。ブロック `{ }` 単位で決まる。,java-silver lesson-06 第6回 06-07-variable-scope
+コンストラクタ,クラスのインスタンス化時に必ず呼び出される初期化用ブロック。クラス名と同名で戻り値の型（void含む）は記述しない。 ／ インスタンス化したオブジェクトの初期化を行う処理。クラス名と同じ名前でなければならない。,java-silver lesson-06 第6回 06-08-constructors 06-19-summary
+コンストラクタのオーバーロード,同じクラス内に引数の異なる複数のコンストラクタを定義すること。 ／ 引数の数やデータ型が異なる複数のコンストラクタを定義し、インスタンス生成時の初期化方法を選べるようにすること。,java-silver lesson-06 lesson-07 第6回 第7回 06-08-constructors 07-03-overload
+デフォルトコンストラクタ,クラスにコンストラクタが1つも定義されていないときに、コンパイル時に自動で用意される引数なし・処理なしのコンストラクタ。,java-silver lesson-06 第6回 06-09-default-constructor
+staticイニシャライザ（静的初期化）,`static { ... }` で定義され、そのクラスが初めて参照されたときに一度だけ自動実行される初期化ブロック。,java-silver lesson-06 第6回 06-10-static-initializer
+ガベージコレクション（GC）,プログラム中でどこからも参照されていないオブジェクトを探し、JVMが自動的にメモリを解放する機能。,java-silver lesson-06 第6回 06-11-garbage-collection
+ガベージコレクタ,使われなくなったオブジェクトをメモリから解放する実行主体。実行タイミングの強制制御はできない。,java-silver lesson-06 第6回 06-11-garbage-collection
+System.gc(),ガベージコレクタの実行を促すためのメソッド。,java-silver lesson-06 第6回 06-11-garbage-collection
+Runtime.getRuntime(),"newでインスタンス化できない Runtime クラスのインスタンスを取得するstaticメソッド。`gc()`, `totalMemory()`, `freeMemory()` 等を利用できる。",java-silver lesson-06 第6回 06-11-garbage-collection
+finalize()メソッド,java.lang.Objectクラスに定義され、ガベージコレクタによるオブジェクト破棄寸前にJVMが呼び出すメソッド。,java-silver lesson-06 第6回 06-12-finalize-method
+java.lang.Object,Javaにおけるすべてのクラスのスーパークラス。 ／ Javaのすべてのクラスの最上位に位置するスーパークラス。 ／ Javaのクラス階層の最上位（ルート）に位置するクラス。すべてのクラスが暗黙的に継承する。,java-silver lesson-06 lesson-07 lesson-08 第6回 第7回 第8回 06-12-finalize-method 07-06-super 07-16-java-api
+super.finalize(),finalize()をオーバーライドした際にスーパークラスのfinalize()を安全に呼び出す記述。,java-silver lesson-06 第6回 06-12-finalize-method
+基本データ型（値渡し）,intなどのプリミティブ型。メソッドへ渡す際は値のコピーが渡される。,java-silver lesson-06 第6回 06-13-primitive-vs-reference-types
+オブジェクト参照型,配列やクラスインスタンスなどの型。メソッドへ渡す際はオブジェクトへの参照（アドレス情報）が渡される。,java-silver lesson-06 第6回 06-13-primitive-vs-reference-types
+アクセス修飾子,"クラス・メンバ変数・メソッド・コンストラクタの公開範囲を制御する修飾子（public, protected, デフォルト, private）。",java-silver lesson-06 第6回 06-14-access-control
+public,アクセスを制限しない修飾子。どこからでもアクセス可能。,java-silver lesson-06 第6回 06-14-access-control
+protected,同一クラス内・同一パッケージ内・サブクラスからアクセス可能な修飾子。,java-silver lesson-06 第6回 06-14-access-control
+指定なし（デフォルト）,アクセス修飾子を省略した状態。同一クラス内・同一パッケージ内からアクセス可能。,java-silver lesson-06 第6回 06-14-access-control
+private,同一クラス内のみアクセス可能な最も制限の強い修飾子。,java-silver lesson-06 第6回 06-14-access-control
+パッケージ / パッケージ化,クラス名の衝突を防ぐためにクラスを名前空間（ディレクトリ階層）でまとめる仕組み。,java-silver lesson-06 第6回 06-15-java-packages
+package文,ソースファイルの先頭に `package jp.ssie;` のように記述し、所属パッケージを宣言する文。,java-silver lesson-06 第6回 06-15-java-packages
+無名パッケージ,package文を記述しなかった場合にクラスが属する名前のないパッケージ。,java-silver lesson-06 第6回 06-15-java-packages
+import文,異なるパッケージ内のクラスを利用するために記述する文。`*` でパッケージ内の全クラスを指定可能。,java-silver lesson-06 第6回 06-16-import-statement
+完全修飾名,`jp.ssie.Pack` のようにパッケージ名からクラス名まで全て記述する名称。同名クラスの衝突回避に有効。,java-silver lesson-06 第6回 06-16-import-statement
+java.lang,"Javaの基本クラス（String, Math, Integer等）を提供するパッケージ。import文なしで使用可能。",java-silver lesson-06 第6回 06-17-major-java-packages
+java.util,"コレクション（ArrayList, HashSet等）やユーティリティクラスを提供するパッケージ。",java-silver lesson-06 第6回 06-17-major-java-packages
+java.io,"データストリーム、直列化、ファイル入出力（File, PrintWriter, BufferedWriter等）を提供するパッケージ。",java-silver lesson-06 第6回 06-17-major-java-packages
+java.net,"ネットワークアプリケーション用クラス（Socket, ServerSocket, URL等）を提供するパッケージ。",java-silver lesson-06 第6回 06-17-major-java-packages
+javac -d オプション,クラスファイルの生成場所を指定し、パッケージ名に応じたディレクトリ階層も自動生成するコンパイルオプション。,java-silver lesson-06 第6回 06-18-d-option
+カレントディレクトリ（.）,現在作業を行っているディレクトリ。相対パスの基準となる。,java-silver lesson-06 第6回 06-18-d-option
+staticイニシャライザ,実行時に一度だけ呼び出される静的初期化処理。,java-silver lesson-06 第6回 06-19-summary
+ガベージコレクション / ガベージコレクタ,メモリ解放のために不要オブジェクトを探すこと（コレクション）と、実際に解放すること（コレクタ）。,java-silver lesson-06 第6回 06-19-summary
+継承,既存クラスのメンバを引き継いで新しいクラスを拡張するオブジェクト指向の仕組み。,java-silver lesson-07 第7回 07-01-point
+ポリモフィズム,多態性。継承・オーバーライド・インタフェース・型変換などを通じて同じ操作で異なる振る舞いを実現する概念。,java-silver lesson-07 第7回 07-01-point
+スーパークラス（親クラス）,継承元となる既存のクラス。共通の属性や操作を定義する。,java-silver lesson-07 第7回 07-02-class-inheritance
+サブクラス（子クラス）,スーパークラスを継承し、独自の属性や操作を追加・拡張するクラス。,java-silver lesson-07 第7回 07-02-class-inheritance
+extends,クラスの継承を宣言するためのJavaキーワード。,java-silver lesson-07 第7回 07-02-class-inheritance
+多重継承,1つのクラスが複数のクラスを同時に継承すること。Javaではクラスの多重継承は禁止されている。,java-silver lesson-07 第7回 07-02-class-inheritance
+オーバーロード,1つのクラス内で引数の型や数が異なる同一名のメソッドを複数定義すること。 ／ 同じクラス内で引数の型や数が異なる同名メソッドを複数定義すること。,java-silver lesson-07 lesson-08 第7回 第8回 07-03-overload 07-17-summary
+オーバーライド,スーパークラスのインスタンスメソッドを、サブクラス内で同じ名前・引数・戻り値の型で再定義すること。 ／ スーパークラスのインスタンスメソッドをサブクラスで再定義すること。,java-silver lesson-07 lesson-08 第7回 第8回 07-04-override 07-17-summary
+@Overrideアノテーション,メソッドがオーバーライドであることを明示し、記述ミス（タイプミスや引数不一致など）をコンパイル時に検出させるアノテーション。,java-silver lesson-07 第7回 07-04-override
+finalクラス,`final`修飾子が付いたクラス。他のクラスから継承することができない。,java-silver lesson-07 第7回 07-05-final-modifier
+final変数,`final`修飾子が付いた変数。定数となり、一度代入した値を変更できない。,java-silver lesson-07 第7回 07-05-final-modifier
+finalメソッド,`final`修飾子が付いたメソッド。サブクラスでオーバーライドすることができない。,java-silver lesson-07 第7回 07-05-final-modifier
+super,現在のオブジェクトから見たスーパークラスを指すキーワード。メソッド呼び出し（`super.メソッド名()`）に使う。,java-silver lesson-07 第7回 07-06-super
+super(),サブクラスのコンストラクタ先頭からスーパークラスのコンストラクタを明示的に呼び出す構文。,java-silver lesson-07 第7回 07-06-super
+this,現在実行中のオブジェクト自身を表す参照変数。`this.変数名` や `this.メソッド名()` で自クラスのメンバを明示する。,java-silver lesson-07 第7回 07-07-this
+this(),同一クラス内の別のコンストラクタを呼び出す構文。コンストラクタの先頭に記述する必要がある。,java-silver lesson-07 第7回 07-07-this
+抽象クラス（abstractクラス）,`abstract`キーワードを付けて宣言する、直接インスタンス化できないクラス。共通機能と抽象メソッドを定義する。,java-silver lesson-07 第7回 07-08-abstract-class
+抽象メソッド（abstractメソッド）,処理内容（`{}`）を持たずセミコロンで終わるメソッド。サブクラスでのオーバーライドを強制する。,java-silver lesson-07 第7回 07-08-abstract-class
+interface,操作の仕様を定義するインタフェースを宣言するためのキーワード。,java-silver lesson-08 第8回 07-09-interface
+implements,クラスがインタフェースを実装する際に使うキーワード。カンマ区切りで複数指定できる。,java-silver lesson-08 第8回 07-09-interface
+実装クラス,インタフェースをimplementsで実装するクラス。具象クラスの場合はすべての抽象メソッドをpublicでオーバーライドする。,java-silver lesson-08 第8回 07-09-interface
+デフォルトメソッド (default),Java SE 8からインタフェースに定義できるようになった処理本体を持つ具象メソッド。修飾子はpublicのみ。,java-silver lesson-08 第8回 07-09-interface
+インタフェースのstaticメソッド,Java SE 8からインタフェースに定義できるstaticメソッド。アクセス修飾子はpublicとprivateのみ指定可能（protectedは不可）。,java-silver lesson-08 第8回 07-09-interface
+暗黙的な型変換,Java実行環境が自動で行う安全な型変換。基本データ型では格納領域が広い型への変換が該当する。,java-silver lesson-08 第8回 07-10-type-conversion
+明示的な型変換（キャスト）,開発者が型を指定して強制的に行う型変換。基本データ型では格納領域が狭い型への変換などで行う。,java-silver lesson-08 第8回 07-10-type-conversion
+拡大変換,基本データ型において、格納領域が狭い型からより広い型へ暗黙的に変換するルール。,java-silver lesson-08 第8回 07-11-primitive-type-conversion
+キャスト演算子 ((型) 値),明示的に型変換を行うための演算子。格納領域の狭い型への変換を可能にする。,java-silver lesson-08 第8回 07-11-primitive-type-conversion
+参照型の暗黙的な型変換,サブクラスのインスタンスをスーパークラス型変数へ、実装クラスのインスタンスをインタフェース型変数へ自動変換すること。,java-silver lesson-08 第8回 07-12-reference-type-conversion
+実現関係（実装関係）,クラスが implements でインタフェースを実装している関係。,java-silver lesson-08 第8回 07-12-reference-type-conversion
+参照型のキャスト,スーパークラス型やインタフェース型の変数を、サブクラス型や実装クラス型へ明示的に型変換すること。,java-silver lesson-08 第8回 07-13-reference-type-casting
+parseXXX(String s),"文字列を対応する基本データ型へ変換するラッパークラスのstaticメソッド（例: Integer.parseInt, Double.parseDouble）。",java-silver lesson-08 第8回 07-14-wrapper-classes
+Integer.parseInt(String s),数字を表す String 型の文字列を基本データ型の int 型へ変換するメソッド。,java-silver lesson-08 第8回 07-15-string-type-casting
+Java API,Java言語が標準で提供するライブラリ群。,java-silver lesson-08 第8回 07-16-java-api
+equals(Object obj),オブジェクト同士を比較するメソッド。Stringクラスでは文字列の内容が等しいかを比較する。,java-silver lesson-08 第8回 07-16-java-api
+java.lang.Math,"定数（PI, E）や数学計算メソッド（max, min, random, abs, pow）をすべてstaticで提供するクラス。",java-silver lesson-08 第8回 07-16-java-api
+System.arraycopy(),コピー元配列の指定位置からコピー先配列の指定位置へ指定要素数をコピーするstaticメソッド。,java-silver lesson-08 第8回 07-16-java-api
+Class.isArray() / ArrayList.toArray(),isArray()は配列かどうかを判定し、toArray()はArrayListの要素を配列（Object[]）に変換して返す。,java-silver lesson-08 第8回 07-16-java-api
+抽象クラス (abstractクラス),処理内容を記述しない抽象メソッドを持つことができるクラス。,java-silver lesson-08 第8回 07-17-summary
+Throwable,Javaのすべての例外・エラークラスのルート（基底）クラス。printStackTrace()やgetMessage()を提供する。,java-silver lesson-09 第9回 08-exception-handling
+checked例外（チェックされる例外）,"RuntimeException以外のExceptionのサブクラス（IOException, FileNotFoundException等）。コンパイル時にtry-catchまたはthrowsが必須。",java-silver lesson-09 第9回 08-exception-handling
+unchecked例外（非チェック例外）,ErrorおよびRuntimeExceptionとそのサブクラス。例外処理の記述は任意。,java-silver lesson-09 第9回 08-exception-handling
+RuntimeException（実行時例外）,"NullPointerException, ArithmeticException, ArrayIndexOutOfBoundsException, ClassCastException, NumberFormatExceptionなどの基底クラス。",java-silver lesson-09 第9回 08-exception-handling
+try-catchブロック,例外が発生し得る処理をtryで囲み、発生した例外をcatchで捕捉して回避処理を行う構文。,java-silver lesson-09 第9回 08-exception-handling
+finallyブロック,例外発生の有無にかかわらず必ず実行されるブロック。リソース解放などに使う（System.exit()時は実行されない）。,java-silver lesson-09 第9回 08-exception-handling
+throws,メソッド宣言に記述し、メソッド内で発生し得る例外の処理を呼び出し元へ委譲（転送）するキーワード。,java-silver lesson-09 第9回 08-exception-handling
+throw,メソッド内で `throw new 例外クラス();` のように明示的に例外オブジェクトをスローするキーワード。,java-silver lesson-09 第9回 08-exception-handling
+マルチキャッチ,Java SE 7以降で導入された、1つのcatchブロックで `|`（パイプ）区切りで複数例外を捕捉する構文。継承関係のある例外は併記不可。,java-silver lesson-09 第9回 08-exception-handling
+printStackTrace() / getMessage(),Throwableクラスが提供するメソッド。printStackTrace()は発生箇所の追跡情報を出力し、getMessage()はエラーメッセージを返す。,java-silver lesson-09 第9回 08-exception-handling
+ネストクラス,トップレベルクラスの内部に定義されたクラス。外部クラスのprivateメンバにもアクセスでき、非staticとstaticがある。,java-silver lesson-09 第9回 09-lambda-expressions
+ローカルクラス,メソッド内に定義されたネストクラス。アクセス修飾子・staticは付けられず、finalまたは事実上finalなローカル変数・引数にアクセスできる。,java-silver lesson-09 第9回 09-lambda-expressions
+事実上final（effectively final）,JDK 8以降、finalキーワードが無くても一度も値が変更されないローカル変数・引数はfinalとみなされ、ローカルクラスや匿名クラスから参照可能。,java-silver lesson-09 第9回 09-lambda-expressions
+匿名クラス,名前を持たないネストクラス。`new クラス名() { ... }` や `new インタフェース名() { ... }` の形で定義と同時にインスタンス化する。,java-silver lesson-09 第9回 09-lambda-expressions
+関数型インタフェース,抽象メソッドが1つだけ定義されているインタフェース。defaultメソッドやstaticメソッドはいくつ含まれていてもよい。,java-silver lesson-09 第9回 09-lambda-expressions
+Predicate<T>,java.util.functionパッケージの関数型インタフェース。1つの引数を受け取りbooleanを返す抽象メソッド `boolean test(T t)` を持つ。,java-silver lesson-09 第9回 09-lambda-expressions
+Consumer<T> / Supplier<T>,java.util.functionの関数型インタフェース。Consumer<T>は引数を受け取り結果を返さない操作、Supplier<T>は結果を供給する操作を表す。,java-silver lesson-09 第9回 09-lambda-expressions
+ラムダ式,Java 8で導入された関数型インタフェースを簡潔に実装するための記法。基本形は `(型 引数) -> { 処理; return 戻り値; }`。,java-silver lesson-09 第9回 09-lambda-expressions
+java.timeパッケージ,JDK 8で導入された日付・時刻を扱うスレッドセーフなAPI群をまとめたパッケージ。,java-silver lesson-10 第10回 10-java-8-api
+LocalDate,ISO-8601暦体系のタイムゾーンのない日付（例: 2016-12-31）を表す不変クラス。,java-silver lesson-10 第10回 10-java-8-api
+LocalTime,ISO-8601暦体系のタイムゾーンのない時刻（ナノ秒精度、例: 12:34:56）を表す不変クラス。,java-silver lesson-10 第10回 10-java-8-api
+LocalDateTime,ISO-8601暦体系のタイムゾーンのない日付と時刻（例: 2016-10-31T12:34:56）を表す不変クラス。,java-silver lesson-10 第10回 10-java-8-api
+Period / Duration,Periodは日付ベースの期間（2年3か月と4日など）、Durationは時間ベースの量（34.5秒など）を表すクラス。,java-silver lesson-10 第10回 10-java-8-api
+DateTimeFormatter,日付と時刻の書式設定・解析を行うクラス。java.time.formatパッケージに所属する。,java-silver lesson-10 第10回 10-java-8-api
+of() / now() / parse(),LocalDate/LocalTime/LocalDateTimeのインスタンスを生成するstaticファクトリメソッド群。,java-silver lesson-10 第10回 10-java-8-api
+plusOOO() / withOOO(),日時を加算（plus）または特定フィールドを変更（with）した新しいコピーを返すメソッド群。元のオブジェクトは不変。,java-silver lesson-10 第10回 10-java-8-api
+可変長引数 (データ型... 変数名),メソッドの引数を可変個受け取り、メソッド内で配列として扱える構文。引数リストの最後に1つだけ記述可能。,java-silver lesson-10 第10回 11-java-11-additions
+var（ローカル変数の型推論）,JDK 10で導入。ローカル変数宣言時に右辺の初期値から型を推論する。初期化必須・null不可・メンバ変数や引数には不可。,java-silver lesson-10 第10回 11-java-11-additions
+-classpath / -cp,javaコマンド等でクラスファイルの検索先（クラスパス）を指定するオプション。,java-silver lesson-10 第10回 11-java-11-additions
+Launch Single-File Source-code Programs,Java 11で導入された、java ソースファイル名.java でコンパイルせずに先頭クラスのmainを実行できる機能。,java-silver lesson-10 第10回 11-java-11-additions
+module-info.java,モジュールの宣言（module名、requires、exports等）を記述するファイル。,java-silver lesson-10 第10回 11-java-11-additions
+requires / exports,module-info.java内のディレクティブ。requiresは依存するモジュール名、exportsは外部に公開するパッケージ名を指定する。,java-silver lesson-10 第10回 11-java-11-additions
+名前付き / 自動 / 無名モジュール,名前付きはmodule-infoあり（モジュールパス）、自動はmodule-infoなし（モジュールパス）、無名はmodule-infoなし（クラスパス）。,java-silver lesson-10 第10回 11-java-11-additions
+jdeps / -p / -m,jdepsは依存関係を調べるコマンド、-p（--module-path）はモジュールパス指定、-m（--module）はモジュール名/mainクラス指定。,java-silver lesson-10 第10回 11-java-11-additions
+switch式 / -> / yield,値を返せるswitch構文。->で暗黙break、default必須、ブロック内から値を返す際はyieldを使用。,java-silver lesson-10 第10回 12-java-17-additions
+"テキストブロック ("""""")","Java 15導入の複数行文字列リテラル。開始""""""直後は改行必須。行末\で行連結、\sで末尾スペース保持。",java-silver lesson-10 第10回 12-java-17-additions
+パターンマッチング (instanceof),Java 16導入。obj instanceof String s のように型判定と変数へのキャスト代入を同時に行う構文。,java-silver lesson-10 第10回 12-java-17-additions
+レコードクラス (record),Java 16導入のイミュータブルデータ保持用finalクラス。java.lang.Recordを継承しアクセサ等を自動生成。,java-silver lesson-10 第10回 12-java-17-additions
+コンパクトコンストラクタ,レコードクラス専用の引数リスト省略コンストラクタ。仮引数の検証・加工を行い、this.への直接代入は不可。,java-silver lesson-10 第10回 12-java-17-additions
+シールクラス (sealed / permits / non-sealed),Java 17導入の継承先限定機能。サブクラスには final / sealed / non-sealed のいずれかの指定が必須。,java-silver lesson-10 第10回 12-java-17-additions
+インタフェースのprivateメソッド,Java 9導入。インタフェース内のdefault/staticメソッド間で共通処理をまとめるための非公開メソッド。,java-silver lesson-10 第10回 12-java-17-additions

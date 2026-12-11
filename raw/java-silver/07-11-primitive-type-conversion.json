@@ -1,0 +1,107 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    8
+  ],
+  "unitId": "7-11",
+  "unitTitle": "7-11. 基本データ型の型変換",
+  "unitSlug": "07-11-primitive-type-conversion",
+  "fetchedAt": "2026-12-10T07:19:43.599Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "7-11. 基本データ型の型変換",
+      "heading": "基本データ型の型変換（拡大変換のルール）",
+      "text": "■基本データ型の型変換\n基本型の型変換は拡大変換のルールで行われます。Java実行環境がデータ格納領域がより広い型への変換を要求した時に、暗黙的な型変換が行われます。前のページの図6-1の通り図の上の型から下の型への変換は可能ですが、下から上への暗黙の変換はできずコンパイルエラーとなります。\nどの型が何に変換可能かは、以下の表のとおりになっています。\n\n[表6-1 暗黙的な型変換のルール]\n・boolean → なし\n・char → int, long, float, double\n・byte → short, int, long, float, double\n・short → int, long, float, double\n・int → long, float, double\n・long → float, double\n・float → double\n・double → なし\n\n[図解] 小さな箱（int）から大きな箱（double）へ矢印が向かう図：「大きな箱に移し替えるようなイメージ」。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/07-11-primitive-type-conversion/07-11-7-11-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "7-11. 基本データ型の型変換",
+      "heading": "基本データ型の型変換の使用例（Sample6_12.java）",
+      "text": "基本データ型の型変換の使用例(Sample6_12.java)\nint型をdouble型へ暗黙的に型変換する例。double型からchar型への暗黙的変換は不可能なためコンパイルエラーとなる（コメントアウトされている）。\n\n○ Sample6_12.javaの実行結果\nint → double : 5.0\ndouble → char :",
+      "codeBlocks": [
+        "class Sample6_12 {\n    public static void main(String[] args) {\n        int i = 5;\n        double d = 2.5;\n\n        System.out.print(\"int → double : \");\n        double id = i;\n        System.out.println(id);\n\n        System.out.print(\"double → char : \");\n        // char dc = d; 暗黙的変換では不可能なためコンパイルエラーとなる。\n        // System.out.println(dc);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-11-primitive-type-conversion/07-11-7-11-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "7-11. 基本データ型の型変換",
+      "heading": "基本データ型のキャスト",
+      "text": "■基本データ型のキャスト\nキャストは、明示的に型の変換を行います。暗黙的な型変換では、不可能だった変換が可能となります。\nキャストの型変換（キャスト演算子）の構文は、以下の通りとなります。\n\n(変換したい型) 変換元の変数;\n\n暗黙的な型変換では、格納領域が大きい方へ型変換を行いました。つまり、キャストでは格納領域が大きい方から小さい方へ変換します。そのため、データによってはあふれてしまうことがあります。\n例えば、float型の変数が2つあります。その答えをint型にキャストします。\n\n[図解] 5.0 ÷ 2.0 の結果をint型の箱に入れると「2」が入り、小数部分の「0.5」が箱からあふれ出るイラスト。\n\n答えは、「2.5」となるはずですが、「0.5」はint型には入りきらずあふれてしまい、表示されません。\nこのようなことがあるので注意しましょう。",
+      "codeBlocks": [
+        "(変換したい型) 変換元の変数;"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-11-primitive-type-conversion/07-11-7-11-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "7-11. 基本データ型の型変換",
+      "heading": "基本データ型のキャスト使用例（Sample6_13.java）",
+      "text": "基本データ型のキャスト使用例(Sample6_13.java)\nint型をshort型へ、double型をint型へ明示的にキャストする例。\n\n○ Sample6_13.javaの実行結果\nint → short : 10\ndouble → int : 2\n\ndoubleからintに変換する場合は、小数点以下は表示されません。",
+      "codeBlocks": [
+        "class Sample6_13 {\n    public static void main(String[] args) {\n        int i = 10;\n        double d = 2.5;\n\n        short shortInt = (short) i;\n        System.out.println(\"int → short : \" + shortInt);\n\n        int intDouble = (int) d;\n        System.out.println(\"double → int : \" + intDouble);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-11-primitive-type-conversion/07-11-7-11-p04.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "7-11. 基本データ型の型変換",
+      "pageCount": 4,
+      "slides": [
+        "raw/java-silver/slides/07-11-primitive-type-conversion/07-11-7-11-p01.png",
+        "raw/java-silver/slides/07-11-primitive-type-conversion/07-11-7-11-p02.png",
+        "raw/java-silver/slides/07-11-primitive-type-conversion/07-11-7-11-p03.png",
+        "raw/java-silver/slides/07-11-primitive-type-conversion/07-11-7-11-p04.png"
+      ]
+    }
+  ],
+  "slideCount": 4,
+  "fullText": "【基本データ型の型変換（拡大変換のルール）】\n■基本データ型の型変換\n基本型の型変換は拡大変換のルールで行われます。Java実行環境がデータ格納領域がより広い型への変換を要求した時に、暗黙的な型変換が行われます。前のページの図6-1の通り図の上の型から下の型への変換は可能ですが、下から上への暗黙の変換はできずコンパイルエラーとなります。\nどの型が何に変換可能かは、以下の表のとおりになっています。\n\n[表6-1 暗黙的な型変換のルール]\n・boolean → なし\n・char → int, long, float, double\n・byte → short, int, long, float, double\n・short → int, long, float, double\n・int → long, float, double\n・long → float, double\n・float → double\n・double → なし\n\n[図解] 小さな箱（int）から大きな箱（double）へ矢印が向かう図：「大きな箱に移し替えるようなイメージ」。\n\n【基本データ型の型変換の使用例（Sample6_12.java）】\n基本データ型の型変換の使用例(Sample6_12.java)\nint型をdouble型へ暗黙的に型変換する例。double型からchar型への暗黙的変換は不可能なためコンパイルエラーとなる（コメントアウトされている）。\n\n○ Sample6_12.javaの実行結果\nint → double : 5.0\ndouble → char :\n\nclass Sample6_12 {\n    public static void main(String[] args) {\n        int i = 5;\n        double d = 2.5;\n\n        System.out.print(\"int → double : \");\n        double id = i;\n        System.out.println(id);\n\n        System.out.print(\"double → char : \");\n        // char dc = d; 暗黙的変換では不可能なためコンパイルエラーとなる。\n        // System.out.println(dc);\n    }\n}\n\n【基本データ型のキャスト】\n■基本データ型のキャスト\nキャストは、明示的に型の変換を行います。暗黙的な型変換では、不可能だった変換が可能となります。\nキャストの型変換（キャスト演算子）の構文は、以下の通りとなります。\n\n(変換したい型) 変換元の変数;\n\n暗黙的な型変換では、格納領域が大きい方へ型変換を行いました。つまり、キャストでは格納領域が大きい方から小さい方へ変換します。そのため、データによってはあふれてしまうことがあります。\n例えば、float型の変数が2つあります。その答えをint型にキャストします。\n\n[図解] 5.0 ÷ 2.0 の結果をint型の箱に入れると「2」が入り、小数部分の「0.5」が箱からあふれ出るイラスト。\n\n答えは、「2.5」となるはずですが、「0.5」はint型には入りきらずあふれてしまい、表示されません。\nこのようなことがあるので注意しましょう。\n\n(変換したい型) 変換元の変数;\n\n【基本データ型のキャスト使用例（Sample6_13.java）】\n基本データ型のキャスト使用例(Sample6_13.java)\nint型をshort型へ、double型をint型へ明示的にキャストする例。\n\n○ Sample6_13.javaの実行結果\nint → short : 10\ndouble → int : 2\n\ndoubleからintに変換する場合は、小数点以下は表示されません。\n\nclass Sample6_13 {\n    public static void main(String[] args) {\n        int i = 10;\n        double d = 2.5;\n\n        short shortInt = (short) i;\n        System.out.println(\"int → short : \" + shortInt);\n\n        int intDouble = (int) d;\n        System.out.println(\"double → int : \" + intDouble);\n    }\n}",
+  "studyMeta": {
+    "summary": "基本データ型の暗黙的な型変換は「拡大変換のルール」に従い、より広い型（例: int→double）へ自動変換されます（booleanは変換不可）。一方、広い型から狭い型へ変換するにはキャスト演算子「(変換したい型) 変数」を使いますが、double→intのように小数点以下が切り捨てられたりデータがあふれたりする点に注意が必要です。",
+    "keyPoints": [
+      "基本データ型の暗黙的な型変換は拡大変換のルールで行われる（例: char→int/long/float/double、int→long/float/double）",
+      "boolean型は他の基本データ型へ暗黙的な型変換ができない",
+      "格納領域の広い型から狭い型への暗黙的変換はコンパイルエラーになる",
+      "キャスト演算子は「(変換したい型) 変換元の変数」と記述する",
+      "floatやdoubleからintへキャストすると小数点以下は切り捨てられる（データあふれに注意）"
+    ],
+    "terms": [
+      {
+        "term": "拡大変換",
+        "meaning": "基本データ型において、格納領域が狭い型からより広い型へ暗黙的に変換するルール。"
+      },
+      {
+        "term": "キャスト演算子 ((型) 値)",
+        "meaning": "明示的に型変換を行うための演算子。格納領域の狭い型への変換を可能にする。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "次のうち、暗黙的な型変換が可能（コンパイルエラーにならない）なものはどれか？",
+        "choices": [
+          "A. char → int",
+          "B. double → float",
+          "C. boolean → int",
+          "D. int → short"
+        ],
+        "answer": "A. char → int",
+        "explanation": "charはint, long, float, doubleへ暗黙的に拡大変換できます。double→floatやint→shortは縮小方向のためキャストが必要で、booleanは変換できません。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "double d = 2.5; を int型へ明示的にキャストして変数 n に代入すると、n の値は [ ____ ] になる。",
+        "answer": "2",
+        "explanation": "doubleからintへのキャストでは小数点以下（0.5）が切り捨てられ、2になります。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    6
+  ],
+  "unitId": "6-14",
+  "unitTitle": "6-14. アクセス制御",
+  "unitSlug": "06-14-access-control",
+  "fetchedAt": "2026-12-10T07:13:40.292Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "6-14. アクセス制御",
+      "heading": "第5章 クラス定義 - アクセス制御",
+      "text": "■ アクセス制御\nアクセス制御は、あるクラスの属性(変数)や操作(メソッド)に対して、外部に公開するか非公開にするかということを決めることをいいます。\nアクセス制御を行うには、アクセス修飾子を使用します。表5-1にアクセス修飾子の種類と意味を示します。\n\n【表5-1 アクセス修飾子】（上から制限が弱い→強い）\n・public：クラス○ / メンバ変数○ / メソッド○ / コンストラクタ○ ｜ アクセスを制限しません\n・protected：クラス× / メンバ変数○ / メソッド○ / コンストラクタ○ ｜ 同一クラス内、同一パッケージ内、サブクラスからアクセス可能\n・指定なし（デフォルト）：クラス○ / メンバ変数○ / メソッド○ / コンストラクタ○ ｜ 同一クラス内、同一パッケージからアクセス可能\n・private：クラス× / メンバ変数○ / メソッド○ / コンストラクタ○ ｜ 同一クラス内のみアクセス可能",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/06-14-access-control/06-14-6-14-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "6-14. アクセス制御",
+      "heading": "第5章 クラス定義 - アクセス制御（図5-13）",
+      "text": "先程の表を図にしたものが以下の図5-13です。\n継承している場合、別パッケージでも、アクセスすることが可能です。\n\n[図解] 図5-13 アクセス制御。パッケージAにクラスX（private / デフォルト / protected / public の4メンバを持つ）とクラスYがあり、パッケージBにクラスZと「クラスW extends クラスX」がある。\n・同一パッケージのクラスYは、クラスXのデフォルト・protected・publicへアクセス可能（privateは不可）。\n・別パッケージのクラスZは、クラスXのpublicのみアクセス可能。\n・別パッケージで継承しているクラスW（extends クラスX）は、クラスXのprotectedとpublicへアクセス可能。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/06-14-access-control/06-14-6-14-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "6-14. アクセス制御",
+      "heading": "第5章 クラス定義 - アクセス修飾子使用例（Sample5_12.java）",
+      "text": "アクセス修飾子使用例(Sample5_12.java)\n`WorkAc` クラスに `private int a;` とデフォルト修飾子の `int b;`、`public void met(int a, int b)`、`public void show()` を定義し、`Sample5_12` クラスのmainメソッドから利用する例。",
+      "codeBlocks": [
+        "class WorkAc {\n    private int a;\n    int b;\n    public void met(int a, int b) {\n        this.a = a;\n        this.b = b;\n        System.out.println(\"a= \" + this.a + \" b= \" + this.b);\n    }\n    public void show() {\n        System.out.println(\"a= \" + this.a + \" b= \" + this.b);\n    }\n}\nclass Sample5_12 {\n    public static void main(String[] args) {\n        WorkAc w1 = new WorkAc();\n\n        System.out.println(\"--- aに3を代入、bに13を代入 ---\");\n        w1.met(3, 13);"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-14-access-control/06-14-6-14-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "6-14. アクセス制御",
+      "heading": "第5章 クラス定義 - アクセス修飾子使用例（続き・実行結果）",
+      "text": "Sample5_12.java の続きと実行結果。\n`w1.a = 2;` はprivate変数のためコンパイルエラー（アクセス不可能）になるが、`w1.b = 4;` は同一パッケージ内のデフォルト修飾子のため代入可能。\n\n○ Sample5_12.javaの実行結果\n--- aに3を代入、bに13を代入 ---\na= 3 b= 13\n--- bに4を代入 ---\na= 3 b= 4",
+      "codeBlocks": [
+        "        // w1.a = 2 ; コンパイルエラー（アクセス不可能）\n        System.out.println(\"--- bに4を代入 ---\");\n        w1.b = 4; // 代入可能\n        w1.show();\n    }\n}",
+        "--- aに3を代入、bに13を代入 ---\na= 3 b= 13\n--- bに4を代入 ---\na= 3 b= 4"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-14-access-control/06-14-6-14-p04.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "6-14. アクセス制御",
+      "pageCount": 4,
+      "slides": [
+        "raw/java-silver/slides/06-14-access-control/06-14-6-14-p01.png",
+        "raw/java-silver/slides/06-14-access-control/06-14-6-14-p02.png",
+        "raw/java-silver/slides/06-14-access-control/06-14-6-14-p03.png",
+        "raw/java-silver/slides/06-14-access-control/06-14-6-14-p04.png"
+      ]
+    }
+  ],
+  "slideCount": 4,
+  "fullText": "第5章 クラス定義 - アクセス制御\n■ アクセス制御\nアクセス制御は、あるクラスの属性(変数)や操作(メソッド)に対して、外部に公開するか非公開にするかということを決めることをいいます。\nアクセス制御を行うには、アクセス修飾子を使用します。表5-1にアクセス修飾子の種類と意味を示します。\n\n【表5-1 アクセス修飾子】（上から制限が弱い→強い）\n・public：クラス○ / メンバ変数○ / メソッド○ / コンストラクタ○ ｜ アクセスを制限しません\n・protected：クラス× / メンバ変数○ / メソッド○ / コンストラクタ○ ｜ 同一クラス内、同一パッケージ内、サブクラスからアクセス可能\n・指定なし（デフォルト）：クラス○ / メンバ変数○ / メソッド○ / コンストラクタ○ ｜ 同一クラス内、同一パッケージからアクセス可能\n・private：クラス× / メンバ変数○ / メソッド○ / コンストラクタ○ ｜ 同一クラス内のみアクセス可能\n\n第5章 クラス定義 - アクセス制御（図5-13）\n先程の表を図にしたものが以下の図5-13です。\n継承している場合、別パッケージでも、アクセスすることが可能です。\n\n[図解] 図5-13 アクセス制御。パッケージAにクラスX（private / デフォルト / protected / public の4メンバを持つ）とクラスYがあり、パッケージBにクラスZと「クラスW extends クラスX」がある。\n・同一パッケージのクラスYは、クラスXのデフォルト・protected・publicへアクセス可能（privateは不可）。\n・別パッケージのクラスZは、クラスXのpublicのみアクセス可能。\n・別パッケージで継承しているクラスW（extends クラスX）は、クラスXのprotectedとpublicへアクセス可能。\n\n第5章 クラス定義 - アクセス修飾子使用例（Sample5_12.java）\nアクセス修飾子使用例(Sample5_12.java)\n`WorkAc` クラスに `private int a;` とデフォルト修飾子の `int b;`、`public void met(int a, int b)`、`public void show()` を定義し、`Sample5_12` クラスのmainメソッドから利用する例。\n\nclass WorkAc {\n    private int a;\n    int b;\n    public void met(int a, int b) {\n        this.a = a;\n        this.b = b;\n        System.out.println(\"a= \" + this.a + \" b= \" + this.b);\n    }\n    public void show() {\n        System.out.println(\"a= \" + this.a + \" b= \" + this.b);\n    }\n}\nclass Sample5_12 {\n    public static void main(String[] args) {\n        WorkAc w1 = new WorkAc();\n\n        System.out.println(\"--- aに3を代入、bに13を代入 ---\");\n        w1.met(3, 13);\n\n第5章 クラス定義 - アクセス修飾子使用例（続き・実行結果）\nSample5_12.java の続きと実行結果。\n`w1.a = 2;` はprivate変数のためコンパイルエラー（アクセス不可能）になるが、`w1.b = 4;` は同一パッケージ内のデフォルト修飾子のため代入可能。\n\n○ Sample5_12.javaの実行結果\n--- aに3を代入、bに13を代入 ---\na= 3 b= 13\n--- bに4を代入 ---\na= 3 b= 4\n\n        // w1.a = 2 ; コンパイルエラー（アクセス不可能）\n        System.out.println(\"--- bに4を代入 ---\");\n        w1.b = 4; // 代入可能\n        w1.show();\n    }\n}\n\n--- aに3を代入、bに13を代入 ---\na= 3 b= 13\n--- bに4を代入 ---\na= 3 b= 4",
+  "studyMeta": {
+    "summary": "クラスの変数やメソッドの公開・非公開を制御する「アクセス制御」と4種類のアクセス修飾子（public, protected, 指定なし/デフォルト, private）のアクセス可能範囲を学ぶ単元。トップレベルクラスに指定できるのはpublicとデフォルトのみであること、および別パッケージのサブクラスからprotectedへアクセスできることを図解とコード例で確認する。",
+    "keyPoints": [
+      "アクセス制限の弱い順に `public` → `protected` → 指定なし（デフォルト） → `private`",
+      "クラス宣言（トップレベル）に付けられるのは `public` と指定なし（デフォルト）のみ（`protected` と `private` は不可）",
+      "`protected` は同一クラス内・同一パッケージ内・別パッケージのサブクラスからアクセス可能",
+      "指定なし（デフォルト）は同一クラス内と同一パッケージ内からアクセス可能",
+      "`private` は同一クラス内のみアクセス可能で、外部から直接参照するとコンパイルエラーになる"
+    ],
+    "terms": [
+      {
+        "term": "アクセス修飾子",
+        "meaning": "クラス・メンバ変数・メソッド・コンストラクタの公開範囲を制御する修飾子（public, protected, デフォルト, private）。"
+      },
+      {
+        "term": "public",
+        "meaning": "アクセスを制限しない修飾子。どこからでもアクセス可能。"
+      },
+      {
+        "term": "protected",
+        "meaning": "同一クラス内・同一パッケージ内・サブクラスからアクセス可能な修飾子。"
+      },
+      {
+        "term": "指定なし（デフォルト）",
+        "meaning": "アクセス修飾子を省略した状態。同一クラス内・同一パッケージ内からアクセス可能。"
+      },
+      {
+        "term": "private",
+        "meaning": "同一クラス内のみアクセス可能な最も制限の強い修飾子。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "別パッケージにあるサブクラスからアクセス可能なメンバのアクセス修飾子の組み合わせはどれか？",
+        "choices": [
+          "A. public のみ",
+          "B. public と protected",
+          "C. public と protected と デフォルト",
+          "D. すべてのアクセス修飾子"
+        ],
+        "answer": "B. public と protected",
+        "explanation": "別パッケージのサブクラスからは public と protected にアクセスできます。デフォルト（指定なし）と private はアクセスできません。"
+      },
+      {
+        "type": "選択",
+        "question": "トップレベルのクラス宣言に指定できるアクセス修飾子はどれか？",
+        "choices": [
+          "A. public と 指定なし（デフォルト）のみ",
+          "B. public と private のみ",
+          "C. public と protected のみ",
+          "D. 4種類すべて"
+        ],
+        "answer": "A. public と 指定なし（デフォルト）のみ",
+        "explanation": "表5-1の通り、クラスに指定できるのは public と指定なし（デフォルト）のみで、protected と private は不可です。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "同一クラス内からのみアクセス可能とする、最も制限が強いアクセス修飾子は [ ____ ] である。",
+        "answer": "private",
+        "explanation": "private は同一クラス内のみアクセス可能で、他クラスから直接参照するとコンパイルエラーになります。"
+      }
+    ]
+  }
+}

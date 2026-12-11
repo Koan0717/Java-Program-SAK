@@ -1,0 +1,139 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    7
+  ],
+  "unitId": "7-6",
+  "unitTitle": "7-6. super",
+  "unitSlug": "07-06-super",
+  "fetchedAt": "2026-12-10T07:17:38.443Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "7-6. super",
+      "heading": "第6章 継承、ポリモフィズム - super",
+      "text": "■super\nサブクラスのインスタンス内からスーパークラスで宣言されているメソッドやコンストラクタにアクセスするには、superキーワードを使用します。例えばサブクラスでスーパークラスのメソッドをオーバーライドした場合でも、このキーワードを使用するとスーパークラスのメソッドにアクセスすることができます。\nsuperキーワードは、現在のオブジェクトから見たスーパークラスを指します。\nsuperキーワードを使用して、メソッドを呼び出す場合は、「super. メソッド名」で行います。\n\n[図解] サブクラス内（変数nameがない）から `super.getName();` を実行すると、赤矢印でスーパークラス内の `getName()` メソッド（`return name;`）を呼び出すことができることを示す図。",
+      "codeBlocks": [
+        "super.getName();"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-06-super/07-06-7-6-super-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "7-6. super",
+      "heading": "第6章 継承、ポリモフィズム - superメソッド呼び出し使用例（Sample6_6.java）",
+      "text": "superメソッド呼び出し使用例（Sample6_6.java 1〜21行目）",
+      "codeBlocks": [
+        "class StaffSp { // スーパークラス\n    private String name = \"名無し\";\n    public String getName() {\n        return name;\n    }\n}\nclass ManagerSp extends StaffSp { // サブクラス\n    private int salary = 5000000;\n    public int getSalary() {\n        return salary;\n    }\n    public String getName() { // オーバーライド\n        return \"【マネージャー】\" + super.getName(); // スーパークラスで定義したメソッドの呼び出し\n    }\n}\nclass Sample6_6 {\n    public static void main(String[] args) {\n        StaffSp s1 = new StaffSp();\n        System.out.println(\"-------- スーパークラス --------\");\n        System.out.println(\"名前：\" + s1.getName()); // スーパークラスで定義したメソッド\n        System.out.println();"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-06-super/07-06-7-6-super-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "7-6. super",
+      "heading": "第6章 継承、ポリモフィズム - superメソッド呼び出し使用例（実行結果）",
+      "text": "Sample6_6.java（22〜27行目）と実行結果\n\n○ Sample6_6.javaの実行結果\n-------- スーパークラス --------\n名前：名無し\n\n-------- サブクラス --------\n名前：【マネージャー】名無し\n給与：5000000",
+      "codeBlocks": [
+        "        ManagerSp m1 = new ManagerSp();\n        System.out.println(\"-------- サブクラス --------\");\n        System.out.println(\"名前：\" + m1.getName()); // サブクラスで定義したメソッド\n        System.out.println(\"給与：\" + m1.getSalary());\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-06-super/07-06-7-6-super-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "7-6. super",
+      "heading": "第6章 継承、ポリモフィズム - super()によるコンストラクタ呼び出し",
+      "text": "サブクラスからスーパークラスのコンストラクタを明示的に呼び出す場合は、super() で行います。\nサブクラスをインスタンス化した際、サブクラスのコンストラクタが必ず呼ばれますが、このとき、スーパークラスのコンストラクタも必ず呼ばれます。サブクラス内で、明示的にスーパークラスのどのコンストラクタを使用するのか、ということを指定していない場合は、引数のないコンストラクタが呼ばれます。なお、明示的にスーパークラスのコンストラクタを呼び出す場合は、サブクラスのコンストラクタの一番初めに記入します。それ以外の場所に記載した場合はコンパイルエラーとなります。\n\nsuperコンストラクタ呼び出し使用例（Sample6_7.java 1〜14行目）",
+      "codeBlocks": [
+        "class StaffSsp {\n    String name = \"名無し\";\n\n    StaffSsp() {\n        System.out.println(\"スーパークラス 名前：\" + name);\n    }\n    StaffSsp(String n) {\n        name = n;\n        System.out.println(\"スーパークラス 名前：\" + name);\n    }\n}\nclass ManagerSsp extends StaffSsp {\n    ManagerSsp() {\n        System.out.println(\"サブクラス 名前：\" + name);"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-06-super/07-06-7-6-super-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "7-6. super",
+      "heading": "第6章 継承、ポリモフィズム - superコンストラクタ呼び出し使用例（実行結果）",
+      "text": "Sample6_7.java（15〜30行目）と実行結果\n\n○ Sample6_7.javaの実行結果\n-------- 引数なしのコンストラクタ --------\nスーパークラス 名前：名無し\nサブクラス 名前：名無し\n\n-------- 引数ありのコンストラクタ --------\nスーパークラス 名前：佐藤\nサブクラス 名前：佐藤",
+      "codeBlocks": [
+        "    }\n    ManagerSsp(String n) { // コンストラクタのオーバーロード\n        super(n); // スーパークラスのコンストラクタの呼び出し。先頭に記述します。\n        System.out.println(\"サブクラス 名前：\" + name);\n    }\n}\npublic class Sample6_7 {\n    public static void main(String[] args) {\n        System.out.println(\"-------- 引数なしのコンストラクタ --------\");\n        ManagerSsp m1 = new ManagerSsp();\n\n        System.out.println();\n        System.out.println(\"-------- 引数ありのコンストラクタ --------\");\n        ManagerSsp m2 = new ManagerSsp(\"佐藤\");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-06-super/07-06-7-6-super-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "7-6. super",
+      "heading": "第6章 継承、ポリモフィズム - superキーワードに関しての注意点",
+      "text": "■superキーワードに関しての注意点\nsuperメソッドとsuper()を扱う上での注意点があります。\n・サブクラスのクラスメソッド（staticメソッド）内で扱うことはできません。\nサブクラスはインスタンス化されたスーパークラスにアクセスすることができます。\nスーパークラスも実は、「java.lang.Object」クラスのサブクラスです。\nそのため、「java.lang.Object」クラスも継承されているのでインスタンス化されていることがわかります。\n\n[図解] 継承階層の図：`java.lang.Object` を最上位とし、その下に「スーパークラス」、さらにその下に「サブクラス1」「サブクラス2」がぶら下がる階層図。どのクラスも `java.lang.Object` を継承していることを示している。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/07-06-super/07-06-7-6-super-p06.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "7-6. super",
+      "pageCount": 6,
+      "slides": [
+        "raw/java-silver/slides/07-06-super/07-06-7-6-super-p01.png",
+        "raw/java-silver/slides/07-06-super/07-06-7-6-super-p02.png",
+        "raw/java-silver/slides/07-06-super/07-06-7-6-super-p03.png",
+        "raw/java-silver/slides/07-06-super/07-06-7-6-super-p04.png",
+        "raw/java-silver/slides/07-06-super/07-06-7-6-super-p05.png",
+        "raw/java-silver/slides/07-06-super/07-06-7-6-super-p06.png"
+      ]
+    }
+  ],
+  "slideCount": 6,
+  "fullText": "## [P.1] 第6章 継承、ポリモフィズム - super\n■super\nサブクラスのインスタンス内からスーパークラスで宣言されているメソッドやコンストラクタにアクセスするには、superキーワードを使用します。例えばサブクラスでスーパークラスのメソッドをオーバーライドした場合でも、このキーワードを使用するとスーパークラスのメソッドにアクセスすることができます。\nsuperキーワードは、現在のオブジェクトから見たスーパークラスを指します。\nsuperキーワードを使用して、メソッドを呼び出す場合は、「super. メソッド名」で行います。\n\n[図解] サブクラス内（変数nameがない）から `super.getName();` を実行すると、赤矢印でスーパークラス内の `getName()` メソッド（`return name;`）を呼び出すことができることを示す図。\n```java\nsuper.getName();\n```\n\n## [P.2] 第6章 継承、ポリモフィズム - superメソッド呼び出し使用例（Sample6_6.java）\nsuperメソッド呼び出し使用例（Sample6_6.java 1〜21行目）\n```java\nclass StaffSp { // スーパークラス\n    private String name = \"名無し\";\n    public String getName() {\n        return name;\n    }\n}\nclass ManagerSp extends StaffSp { // サブクラス\n    private int salary = 5000000;\n    public int getSalary() {\n        return salary;\n    }\n    public String getName() { // オーバーライド\n        return \"【マネージャー】\" + super.getName(); // スーパークラスで定義したメソッドの呼び出し\n    }\n}\nclass Sample6_6 {\n    public static void main(String[] args) {\n        StaffSp s1 = new StaffSp();\n        System.out.println(\"-------- スーパークラス --------\");\n        System.out.println(\"名前：\" + s1.getName()); // スーパークラスで定義したメソッド\n        System.out.println();\n```\n\n## [P.3] 第6章 継承、ポリモフィズム - superメソッド呼び出し使用例（実行結果）\nSample6_6.java（22〜27行目）と実行結果\n\n○ Sample6_6.javaの実行結果\n-------- スーパークラス --------\n名前：名無し\n\n-------- サブクラス --------\n名前：【マネージャー】名無し\n給与：5000000\n```java\n        ManagerSp m1 = new ManagerSp();\n        System.out.println(\"-------- サブクラス --------\");\n        System.out.println(\"名前：\" + m1.getName()); // サブクラスで定義したメソッド\n        System.out.println(\"給与：\" + m1.getSalary());\n    }\n}\n```\n\n## [P.4] 第6章 継承、ポリモフィズム - super()によるコンストラクタ呼び出し\nサブクラスからスーパークラスのコンストラクタを明示的に呼び出す場合は、super() で行います。\nサブクラスをインスタンス化した際、サブクラスのコンストラクタが必ず呼ばれますが、このとき、スーパークラスのコンストラクタも必ず呼ばれます。サブクラス内で、明示的にスーパークラスのどのコンストラクタを使用するのか、ということを指定していない場合は、引数のないコンストラクタが呼ばれます。なお、明示的にスーパークラスのコンストラクタを呼び出す場合は、サブクラスのコンストラクタの一番初めに記入します。それ以外の場所に記載した場合はコンパイルエラーとなります。\n\nsuperコンストラクタ呼び出し使用例（Sample6_7.java 1〜14行目）\n```java\nclass StaffSsp {\n    String name = \"名無し\";\n\n    StaffSsp() {\n        System.out.println(\"スーパークラス 名前：\" + name);\n    }\n    StaffSsp(String n) {\n        name = n;\n        System.out.println(\"スーパークラス 名前：\" + name);\n    }\n}\nclass ManagerSsp extends StaffSsp {\n    ManagerSsp() {\n        System.out.println(\"サブクラス 名前：\" + name);\n```\n\n## [P.5] 第6章 継承、ポリモフィズム - superコンストラクタ呼び出し使用例（実行結果）\nSample6_7.java（15〜30行目）と実行結果\n\n○ Sample6_7.javaの実行結果\n-------- 引数なしのコンストラクタ --------\nスーパークラス 名前：名無し\nサブクラス 名前：名無し\n\n-------- 引数ありのコンストラクタ --------\nスーパークラス 名前：佐藤\nサブクラス 名前：佐藤\n```java\n    }\n    ManagerSsp(String n) { // コンストラクタのオーバーロード\n        super(n); // スーパークラスのコンストラクタの呼び出し。先頭に記述します。\n        System.out.println(\"サブクラス 名前：\" + name);\n    }\n}\npublic class Sample6_7 {\n    public static void main(String[] args) {\n        System.out.println(\"-------- 引数なしのコンストラクタ --------\");\n        ManagerSsp m1 = new ManagerSsp();\n\n        System.out.println();\n        System.out.println(\"-------- 引数ありのコンストラクタ --------\");\n        ManagerSsp m2 = new ManagerSsp(\"佐藤\");\n    }\n}\n```\n\n## [P.6] 第6章 継承、ポリモフィズム - superキーワードに関しての注意点\n■superキーワードに関しての注意点\nsuperメソッドとsuper()を扱う上での注意点があります。\n・サブクラスのクラスメソッド（staticメソッド）内で扱うことはできません。\nサブクラスはインスタンス化されたスーパークラスにアクセスすることができます。\nスーパークラスも実は、「java.lang.Object」クラスのサブクラスです。\nそのため、「java.lang.Object」クラスも継承されているのでインスタンス化されていることがわかります。\n\n[図解] 継承階層の図：`java.lang.Object` を最上位とし、その下に「スーパークラス」、さらにその下に「サブクラス1」「サブクラス2」がぶら下がる階層図。どのクラスも `java.lang.Object` を継承していることを示している。",
+  "studyMeta": {
+    "summary": "サブクラスからスーパークラスのメソッド（`super.メソッド名()`）やコンストラクタ（`super(...)`）を呼び出す`super`キーワードを学びます。`super()`はコンストラクタの先頭に記述する必要があること、`static`メソッド内では使用できないこと、すべてのクラスが暗黙的に`java.lang.Object`を継承していることを確認します。",
+    "keyPoints": [
+      "`super.メソッド名()` で、オーバーライド後のサブクラス内からスーパークラスのメソッドを呼び出せる。",
+      "`super(...)` でスーパークラスのコンストラクタを明示的に呼び出せるが、必ずサブクラスのコンストラクタの先頭に記述する（先頭以外はコンパイルエラー）。",
+      "明示的に `super(...)` を書かない場合、スーパークラスの引数なしコンストラクタが自動的に呼ばれる。",
+      "`super` はクラスメソッド（`static`メソッド）内では使用できない。",
+      "すべてのクラスは最上位クラスである `java.lang.Object` のサブクラスである。"
+    ],
+    "terms": [
+      {
+        "term": "super",
+        "meaning": "現在のオブジェクトから見たスーパークラスを指すキーワード。メソッド呼び出し（`super.メソッド名()`）に使う。"
+      },
+      {
+        "term": "super()",
+        "meaning": "サブクラスのコンストラクタ先頭からスーパークラスのコンストラクタを明示的に呼び出す構文。"
+      },
+      {
+        "term": "java.lang.Object",
+        "meaning": "Javaのすべてのクラスの最上位に位置するスーパークラス。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "`super()` に関する記述として正しいものはどれか？",
+        "choices": [
+          "A. コンストラクタ内のどこに記述してもよい",
+          "B. staticメソッド内でも使用できる",
+          "C. サブクラスのコンストラクタの先頭に記述しなければならない",
+          "D. 省略した場合、スーパークラスのコンストラクタは呼ばれない"
+        ],
+        "answer": "C. サブクラスのコンストラクタの先頭に記述しなければならない",
+        "explanation": "`super()` はコンストラクタの1行目（先頭）以外に書くとコンパイルエラーになります。また `static` メソッド内では使えません。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "Javaのすべてのクラスは暗黙的に [ ____ ] クラスを継承している。",
+        "answer": "java.lang.Object",
+        "explanation": "明示的に `extends` を書かないクラスも含め、すべてのクラスは `java.lang.Object` のサブクラスです。"
+      },
+      {
+        "type": "記述",
+        "question": "サブクラスで `getName()` をオーバーライドした際、その中からスーパークラスの `getName()` を呼び出す記述を書きなさい。",
+        "answer": "super.getName();",
+        "explanation": "`super.メソッド名()` を使うことで、オーバーライドされたスーパークラス側のメソッドを呼び出せます。"
+      }
+    ]
+  }
+}

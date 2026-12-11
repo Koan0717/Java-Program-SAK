@@ -1,0 +1,464 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    3
+  ],
+  "unitId": "5",
+  "unitTitle": "5. 配列",
+  "unitSlug": "05-arrays",
+  "fetchedAt": "2026-12-10T07:08:03.463Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "5-1. ポイント",
+      "heading": "第4章 配列 - この章のポイント",
+      "text": "【学ぶこと】\n本章では、複数のデータをまとめて記憶することができる「配列」という機能について説明します。\n配列を使用すると、多くのデータを処理する複雑なコードを、すっきりと見やすく記述することができます。\n\nポイント!!\n・配列\n・配列の宣言\n・配列の生成\n・配列の初期化\n・添え字（インデックス）\n・多次元配列\n・ArrayListクラス\n・ダイヤモンド演算子",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-01-5-1-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "5-2. 配列",
+      "heading": "第4章 配列 - 配列の宣言と生成",
+      "text": "■配列\n配列とは「同じ型のデータを複数持つことができる入れ物」のことです。\n同じ型のデータが1次元的（直線的）に並んだ配列を1次元配列と呼びます。\nintやlongなどの基本データ型のデータだけでなく、StringやIntegerなどのオブジェクト型のデータも持つことができます。\n\n■配列の作成\n配列を使用するにはまず配列の宣言をします。データ型または配列名の後ろに角カッコ [] を記述し、末尾をセミコロン「;」で区切ります。\n宣言をしてから配列の生成を行います。確保する領域の一つ一つを要素といいます。\n配列は一度サイズ（要素数）が決められると変更することはできないという性質があります。\n領域の確保には、キーワードのnew演算子を使用します。",
+      "codeBlocks": [
+        "データの型[] 配列名;\nデータの型 配列名[];",
+        "配列名 = new データ型[要素数];"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-02-5-2-p01.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "5-2. 配列",
+      "heading": "第4章 配列 - 配列の1行宣言生成と初期値",
+      "text": "配列の宣言と配列の生成を1行の式に置き換えることもできます。\n[図解] 配列名に対してインデックス [0], [1], ..., [n-1] の要素領域が確保されるイメージ図。\n\n配列の生成後、値を代入していない場合、データ型の違いにより以下の初期値が設定されています。\n表4-1 配列の初期値：\n- byte / short / int : 0\n- long : 0L\n- float : 0.0F\n- double : 0.0D\n- char : '\\u0000'\n- boolean : false\n- 参照型（オブジェクト型） : null",
+      "codeBlocks": [
+        "データの型[] 配列名 = new データ型[要素数];"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-02-5-2-p02.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "5-2. 配列",
+      "heading": "第4章 配列 - 要素への代入・初期化・配列の長さ(.length)",
+      "text": "生成した配列の各要素に値を代入します：配列名[インデックス] = 値;\n各要素には、インデックス（または添え字）という通し番号があり、Java言語では0から始まります。範囲外のインデックスを入れると実行時エラーとなります。宣言したデータ型以外の値を代入するとコンパイルエラーになります。\n配列の生成時に初期値を与えることを「配列の初期化」といい、中カッコ {} 内でカンマ区切りで指定します。\n配列の要素数（配列の長さ）は「配列名.length」で取得できます。for文の条件式に .length を用いると要素数変更時にも修正不要になります。",
+      "codeBlocks": [
+        "配列名[インデックス] = 値;",
+        "データ型[] 配列名 = {初期値1, 初期値2, ..., 初期値n};",
+        "配列名.length;",
+        "for (int i = 0; i < array.length; i++)"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-02-5-2-p03.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "5-2. 配列",
+      "heading": "第4章 配列 - 配列の使用例（Sample4_1.java 前半）",
+      "text": "配列の使用例（Sample4_1.java 前半）。\nnew int[5] で領域確保、異なるデータ型の代入（iar[2] = 2.25）はコンパイルエラー、領域外への代入（iar[5] = 15）は実行時エラーになる。String[] sar = { \"One\", \"Two\", \"Three\" }; で宣言と初期化を同時に行う。",
+      "codeBlocks": [
+        "public class Sample4_1 {\n    public static void main(String[] args) {\n        int[] iar = new int[5]; // 配列の宣言\n        // int[] iar = new int[] 初期値を入力して下さい、とエラーが出ます。\n\n        iar[0] = 12; // 配列の初期化\n        iar[1] = 3; // 異なるデータ型の代入は、コンパイルエラーになります\n        iar[2] = 28; // iar[2] = 2.25\n        iar[3] = 427; // 確保した領域外への代入は、実行時エラーになります\n        iar[4] = 33; // iar[5] = 15\n\n        System.out.println(\"iar[0]の値は \" + iar[0] + \" です。\");\n        System.out.println(\"iar[1]の値は \" + iar[1] + \" です。\");\n        System.out.println(\"iar[2]の値は \" + iar[2] + \" です。\");\n\n        String[] sar = { \"One\", \"Two\", \"Three\" }; // 配列の宣言と初期化\n\n        System.out.println(\"sar[0]の値は \" + sar[0] + \" です。\");\n        System.out.println(\"sar[1]の値は \" + sar[1] + \" です。\");\n        System.out.println(\"sar[2]の値は \" + sar[2] + \" です。\");"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-02-5-2-p04.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "5-2. 配列",
+      "heading": "第4章 配列 - 配列の使用例（Sample4_1.java 後半・実行結果）",
+      "text": "Sample4_1.java 後半（sar.length で要素数を取得）と実行結果：\niar[0]の値は 12 です。\niar[1]の値は 3 です。\niar[2]の値は 28 です。\nsar[0]の値は One です。\nsar[1]の値は Two です。\nsar[2]の値は Three です。\n配列sarの要素の数は 3 です。",
+      "codeBlocks": [
+        "        int len = sar.length; // 配列の要素数を取得\n        System.out.println(\"配列sarの要素の数は \" + len + \" です。\");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-02-5-2-p05.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "5-3. 多次元配列",
+      "heading": "第4章 配列 - 多次元配列の宣言と生成",
+      "text": "■多次元配列\n1つのインデックスで管理する場合は1次元配列、2つでは2次元配列、それ以上を多次元配列と呼びます。\n多次元配列（2次元配列）は、配列の中に配列を作っていく方法で実現されています。2次元配列は表計算ソフトの表（ワークシート）、3次元配列はX・Y・Z軸の立体をイメージします。\n1次元配列との違いは [] を続けて書くことです。インデックスは0から n-1、m-1 まで代入できます。",
+      "codeBlocks": [
+        "データ型[][] 配列名;",
+        "配列名 = new データ型[行の要素数n][列の要素数m];",
+        "データ型[][] 配列名 = new データ型[行の要素数n][列の要素数m];"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-03-5-3-p01.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "5-3. 多次元配列",
+      "heading": "第4章 配列 - 2次元配列の初期化と要素数",
+      "text": "2次元配列の宣言・生成・初期化をまとめて行う構文と、2次元配列（2行×3列）のイメージ図。\n[図解] 図4-1 2次元配列のイメージ：int[][] array = new int[2][3]; のとき、①array.length → 2（行数）、②array[0].length → 3（0行目の列数）、③array[1].length → 3（1行目の列数）。まず2つの要素をもつ配列が生成され、各要素に3つの要素をもつ配列が生成される。",
+      "codeBlocks": [
+        "データ型[][] 配列名 = {\n    {値1, 値2, ...},\n    {値3, 値4, ...}\n};"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-03-5-3-p02.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "5-3. 多次元配列",
+      "heading": "第4章 配列 - 多次元配列の使用例（Sample4_2.java）",
+      "text": "多次元配列の使用例（Sample4_2.java）。2行×3列の配列を生成し、array[0][1] のみ未代入のまま二重for文（array.length と array[i].length）で全要素を出力する。",
+      "codeBlocks": [
+        "public class Sample4_2 {\n    public static void main(String[] args) {\n        int[][] array = new int[2][3]; // 配列の宣言\n\n        array[0][0] = 1; // 配列の初期化\n        array[0][2] = 3;\n        array[1][0] = 4;\n        array[1][1] = 5;\n        array[1][2] = 6;\n\n        for (int i = 0; i < array.length; i++) {\n            for (int j = 0; j < array[i].length; j++) {\n                System.out.println(\"array[\" + i + \"][\" + j + \"] = \" + array[i][j]);\n            }\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-03-5-3-p03.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "5-3. 多次元配列",
+      "heading": "第4章 配列 - 多次元配列の実行結果（Sample4_2.java）",
+      "text": "○Sample4_2.javaの実行結果（未代入の array[0][1] は int の初期値 0 になる）：\narray[0][0] = 1\narray[0][1] = 0\narray[0][2] = 3\narray[1][0] = 4\narray[1][1] = 5\narray[1][2] = 6",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-03-5-3-p04.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "5-4. ArrayList",
+      "heading": "第4章 配列 - ArrayListクラス（可変長配列）",
+      "text": "■ArrayListクラス（可変長配列）\n通常の配列は一度作成した領域の大きさを変更できませんが、Listコレクションの1つである java.util.ArrayListクラス（以下ArrayList）は領域変更が可能なリストを作ります。\nArrayListは要素の追加・削除を自由に行え、配列と同様にインデックスで順序立てて管理できます。\nArrayListの後に <> を使用して格納したいデータ型を指定します。<> に指定できるのは参照型のみで、基本データ型は指定できません。",
+      "codeBlocks": [
+        "ArrayList<データ型> 変数名 = new ArrayList<データ型>(初期サイズ);",
+        "ArrayList<String> strArray = new ArrayList<String>(3);"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p01.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "5-4. ArrayList",
+      "heading": "第4章 配列 - ArrayListのimport宣言と主なメソッド",
+      "text": "①インポート宣言\nArrayListを扱う場合には、必ずimport文（import java.util.ArrayList; または import java.util.*;）を先頭に書かなければなりません。\n\n表4-2 ArrayListクラスの主なメソッド：\n- add(データ型 変数)：リストの最後に要素を追加します。\n- get(int i)：リストの要素番目の値を返します。\n- size()：リスト内の要素数を返します。",
+      "codeBlocks": [
+        "import java.util.ArrayList;",
+        "import java.util.*;"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p02.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "5-4. ArrayList",
+      "heading": "第4章 配列 - add()メソッドとget()メソッド",
+      "text": "■ArrayListクラス（可変長配列）\n①add()メソッド：作成したリストにデータを格納する時に使用します（値の代入）。インデックスを省略して add(格納したいデータ) と呼び出すだけで0番から順番に格納されます。\n②get()メソッド：リストに格納したデータを取り出す時に使用します（値の取り出し）。get(インデックス) で指定したインデックスのデータを取り出します。\n[図解] strArray.add(\"コアラ\"); で [0] に格納され、strArray.get(0); で「コアラ」を取り出して出力画面に表示する流れ。",
+      "codeBlocks": [
+        "変数名.add(格納したいデータ);",
+        "変数名.get(インデックス);"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p03.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "5-4. ArrayList",
+      "heading": "第4章 配列 - ArrayListの使用例（Sample4_3.java）",
+      "text": "ArrayListの使用例（Sample4_3.java）。\n\"田中\"、\"鈴木\"、\"高橋\" を add して array.get(1) を出力する。\n実行結果：鈴木",
+      "codeBlocks": [
+        "import java.util.ArrayList; // インポート宣言\n\npublic class Sample4_3 {\n    public static void main(String[] args) {\n        ArrayList<String> array = new ArrayList<String>(3); // 配列の宣言\n\n        array.add(\"田中\"); // 値の追加\n        array.add(\"鈴木\");\n        array.add(\"高橋\");\n\n        System.out.println(array.get(1)); // 値の取り出し\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p04.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "5-4. ArrayList",
+      "heading": "第4章 配列 - 初期サイズ省略とsize()メソッド（Sample4_4.java）",
+      "text": "ArrayListの初期サイズは書かなくても実行可能です（Sample4_4.java）。\nArrayListの要素数は .length ではなく .size() メソッドで取得します。\n実行結果：10, 20, 30, 40, 50 が1行ずつ出力される。",
+      "codeBlocks": [
+        "import java.util.ArrayList;\n\npublic class Sample4_4 {\n    public static void main(String[] args) {\n        ArrayList<Integer> num = new ArrayList<Integer>(); // 初期値なし\n\n        num.add(10);\n        num.add(20);\n        num.add(30);\n        num.add(40);\n        num.add(50);\n\n        for (int i = 0; i < num.size(); i++) { // ArrayListは.lengthではなく.size()\n            System.out.println(num.get(i));\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p05.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "5-4. ArrayList",
+      "heading": "第4章 配列 - ArrayListのデフォルト初期サイズと動的拡張",
+      "text": "初期サイズを何も指定しない場合のサイズは10になります。またそれ以上追加することもできます。\n[図解] 10個の空箱（[0]〜[9]）に10〜100を格納した後、配列名.add(110); で11個目のデータを追加すると、自動的に箱（[10]）が拡張されて110が格納されるイメージ図。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p06.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "5-4. ArrayList",
+      "heading": "第4章 配列 - ArrayListの要素削除（remove）",
+      "text": "削除も同様に箱をイメージします。たとえば3番目（インデックス2）を削除するには「配列名.remove(2);」とします。\n[図解] [2]の「30」を削除すると、後ろの要素（40〜110）が前に詰められ、箱の個数が1つ減るイメージ図。ArrayListでは箱の個数を自由に変えることができます。",
+      "codeBlocks": [
+        "配列名.remove(2);"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p07.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "5-5. ジェネリックス",
+      "heading": "第4章 配列 - ジェネリックスとラッパークラス",
+      "text": "■ジェネリックス\nクラスの後に <> でデータ型を指定する方法をジェネリックスと呼びます。\n<> はデータ型でも参照型のみ使用可能です。int型など基本データ型を使用したい場合は、基本データ型の値を参照型の値にする「ラッパークラス」を使用します。\n\n表4-3 ラッパークラス：\n- int → Integer\n- long → Long\n- float → Float\n- double → Double\n- short → Short\n- char → Character\n- byte → Byte\n- boolean → Boolean",
+      "codeBlocks": [
+        "ArrayList<データ型> 変数名;"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-05-5-5-p01.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "5-5. ジェネリックス",
+      "heading": "第4章 配列 - ジェネリックスの注意点",
+      "text": "■ジェネリックス\nArrayListクラスを使用するうえで気をつける点が2つあります。\n① <> で指定するデータ型は合わせる（左辺と右辺で必ずデータ型を合わせる）。\n② <> で指定されたデータ型を格納する（異なるデータ型は格納できない）。",
+      "codeBlocks": [
+        "ArrayList<String> array = new ArrayList<String>(); // ○\nArrayList<String> array = new ArrayList<Integer>(); // ×",
+        "ArrayList<Integer> array = new ArrayList<Integer>();\narray.add(10);   // 格納できる\narray.add(\"10\"); // \"10\"は文字列であるため格納できない"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-05-5-5-p02.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "5-5. ジェネリックス",
+      "heading": "第4章 配列 - ジェネリックスを使用しない記述と使用する理由",
+      "text": "■ジェネリックスを使用しない記述\nジェネリックスを使用しないと型のチェックができなくなり、コンパイル時に警告が出力されます（コンパイル・実行自体は成功し、どのようなデータも格納できる）。\nジェネリックスを使用すると、不正なデータを格納するコードを記述した際にコンパイルのタイミングで検知ができます。\n\n○ジェネリックスを使用する理由\nジェネリックスを使用しない場合、データを取り出す際に目的の型へのキャストが必要になりますが、ジェネリックスを使うことでキャストが不要となり、安全で再利用性のある品質の高いコードが記述できます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-05-5-5-p03.png"
+    },
+    {
+      "pageNumber": 21,
+      "sectionTitle": "5-5. ジェネリックス",
+      "heading": "第4章 配列 - ジェネリックス有無のコード比較",
+      "text": "■ジェネリックスを使用しない記述（コード比較）\n・使用しない場合：ArrayList array = new ArrayList(); に 10 と \"佐藤\" を両方 add すると、警告は出力されるがコンパイルは成功し、不正なデータが格納される。\n・使用する場合：ArrayList<Integer> array = new ArrayList<Integer>(); に \"佐藤\" を add するとコンパイルが失敗し、不正なデータをコンパイル時に検知できる。",
+      "codeBlocks": [
+        "// ジェネリックスを使用しない場合\nArrayList array = new ArrayList();\narray.add(10);\narray.add(\"佐藤\");",
+        "// ジェネリックスを使用する場合\nArrayList<Integer> array = new ArrayList<Integer>();\narray.add(10);\narray.add(\"佐藤\"); // コンパイルエラー"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-05-5-5-p04.png"
+    },
+    {
+      "pageNumber": 22,
+      "sectionTitle": "5-5. ジェネリックス",
+      "heading": "第4章 配列 - ジェネリックスの使用例（Sample4_5.java 前半）",
+      "text": "ジェネリックスの使用例（Sample4_5.java 前半）。ArrayList<String> に \"ready\", \"set\", \"go\" を追加し（Integerの追加はコンパイルエラー）、拡張for文で取り出す。",
+      "codeBlocks": [
+        "import java.util.*;\n\npublic class Sample4_5 {\n    public static void main(String[] args) {\n        ArrayList<String> myList = new ArrayList<String>();\n        String st1 = \"ready\";\n        String st2 = \"set\";\n        String st3 = \"go\";\n        // Integer i = 123;\n        myList.add(st1);\n        myList.add(st2);\n        myList.add(st3);\n        // myList.add(i); // コンパイルエラー\n\n        /* 拡張for文 */\n        for (String st : myList) {"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-05-5-5-p05.png"
+    },
+    {
+      "pageNumber": 23,
+      "sectionTitle": "5-5. ジェネリックス",
+      "heading": "第4章 配列 - ジェネリックスの使用例（Sample4_5.java 後半・Iterator）",
+      "text": "Sample4_5.java 後半（拡張for文の実行結果および Iterator を使用した取り出し例）。\n実行結果：\nready\nset\ngo\n\nジェネリックプログラミングの適用範囲はコレクションだけに限定されず、クラスやメソッド定義時にも汎用的に用いられる。",
+      "codeBlocks": [
+        "            System.out.println(st);\n        }\n\n        /* Iteratorを使用した取り出し\n        String st = null;\n        Iterator<String> itr = myList.iterator();\n        while (itr.hasNext()) {\n            st = itr.next();\n            System.out.println(st);\n        } */\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-05-5-5-p06.png"
+    },
+    {
+      "pageNumber": 24,
+      "sectionTitle": "5-6. ダイヤモンド演算子",
+      "heading": "第4章 配列 - ジェネリックスの簡略化（ダイヤモンド演算子）",
+      "text": "■ジェネリックスの簡略化（ダイヤモンド演算子）\nJava SE 7からは、左辺の型宣言から右辺の型を類推できるため、右辺の型記述を省略して <>（ダイヤモンド演算子）と書くことができます。\nジェネリックスがネストしている際でも右辺の型類推が可能です。\nただし、注意点として、ダイヤモンド演算子はメソッドの引数には使用することができません（※Java SE 7当時の仕様上の注意点）。",
+      "codeBlocks": [
+        "// 従来\nArrayList<String> array = new ArrayList<String>();\n// Java SE 7\nArrayList<String> array = new ArrayList<>();"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-06-5-6-p01.png"
+    },
+    {
+      "pageNumber": 25,
+      "sectionTitle": "5-7. 拡張for文",
+      "heading": "第4章 配列 - 拡張for文",
+      "text": "■拡張for文\nJ2SE 5.0で拡張されたfor構文で、配列やコレクションの全要素を順番に取り出して処理する場合に使用できます。\n構文：for ( 変数宣言 : 参照変数名 ) { 繰り返し処理; }\n変数宣言で宣言する変数のデータ型は配列の要素の型に合わせる必要があります。また、拡張for文では各要素に対してインデックスを使用したアクセスは行いません。\n[図解] String[] ar = {\"a\", \"b\", \"c\"}; を for(String s : ar) で回すと \"a-b-c-\"（スライド注釈：a-b-c）と出力される。",
+      "codeBlocks": [
+        "for (変数宣言 : 参照変数名) {\n    繰り返し処理;\n}",
+        "String[] ar = {\"a\", \"b\", \"c\"};\nfor (String s : ar) {\n    System.out.print(s + \"-\");\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-07-5-7-for-p01.png"
+    },
+    {
+      "pageNumber": 26,
+      "sectionTitle": "5-8. コマンドライン引数",
+      "heading": "第4章 配列 - コマンドライン引数とは",
+      "text": "■コマンドライン引数\nプログラムの処理は変更せずに、処理する値のみ変更する場合や外部ファイル読み込みを行うときに便利です。\nコマンドライン引数とは、実行時にプログラムへ値を渡すことができる引数（値）で、main(String[] args) メソッドの String[] args に格納されます。\nコマンドプロンプトから「java Sample4_6 佐藤 高橋 鈴木」のようにスペース区切りで指定すると、args[0]=\"佐藤\", args[1]=\"高橋\", args[2]=\"鈴木\" としてString型配列に格納されます。",
+      "codeBlocks": [
+        "public static void main(String[] args) {}",
+        "java Sample4_6 佐藤 高橋 鈴木"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-08-5-8-p01.png"
+    },
+    {
+      "pageNumber": 27,
+      "sectionTitle": "5-8. コマンドライン引数",
+      "heading": "第4章 配列 - コマンドライン引数の使用例（Sample4_6.java）",
+      "text": "コマンドライン引数の使用例（Sample4_6.java）。実行時に「佐藤」「高橋」「鈴木」の順で入力すると、args[0]〜args[2] が出力される。\n実行結果：\n佐藤\n高橋\n鈴木",
+      "codeBlocks": [
+        "public class Sample4_6 {\n    public static void main(String[] args) {\n        System.out.println(args[0]);\n        System.out.println(args[1]);\n        System.out.println(args[2]);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-08-5-8-p02.png"
+    },
+    {
+      "pageNumber": 28,
+      "sectionTitle": "5-8. コマンドライン引数",
+      "heading": "第4章 配列 - Eclipseでのコマンドライン引数設定（1）",
+      "text": "Eclipseでも同様にコマンドライン引数を渡すことができます。\n1. メニューバーの「実行」をクリックし、「実行構成(N)...」を選択します。\n[図解] Eclipseの「実行(R)」メニューから「実行構成(N)...」を選択するスクリーンショット。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-08-5-8-p03.png"
+    },
+    {
+      "pageNumber": 29,
+      "sectionTitle": "5-8. コマンドライン引数",
+      "heading": "第4章 配列 - Eclipseでのコマンドライン引数設定（2）",
+      "text": "2. 「実行構成」画面が表示されます。\n3. 「メイン」タブにある「メイン・クラス(M):」で実行するファイルを検索します。\n4. 「(x)=引数」のタブを選択します。\n5. 「プログラムの引数(A):」に値を入力します。（複数入力する場合はスペースで区切ります。例：佐藤 高橋 鈴木）\n6. 一番下にある「実行」をクリックします。実行開始し、コンソールに実行結果が表示されます。\n[図解] Eclipseの「実行構成」ダイアログでメインクラスとプログラム引数を設定するスクリーンショット。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-08-5-8-p04.png"
+    },
+    {
+      "pageNumber": 30,
+      "sectionTitle": "5-9. まとめ",
+      "heading": "第4章 配列 - 第4章のまとめ",
+      "text": "第4章のまとめ\n・配列 - 同じ型のデータを複数持つことができる入れ物\n・多次元配列 - 2次元以上の配列のこと\n・ArrayList - 可変長配列。\n・ジェネリックス - ArrayListのデータの型を指定する方法。\n・ダイヤモンド演算子 - データの型を省略して記述する方法。\n・コマンドライン引数 - プログラム実行時にデータの値を格納する方法。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/05-arrays/05-09-5-9-p01.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "5-1. ポイント",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/05-arrays/05-01-5-1-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "5-2. 配列",
+      "pageCount": 5,
+      "slides": [
+        "raw/java-silver/slides/05-arrays/05-02-5-2-p01.png",
+        "raw/java-silver/slides/05-arrays/05-02-5-2-p02.png",
+        "raw/java-silver/slides/05-arrays/05-02-5-2-p03.png",
+        "raw/java-silver/slides/05-arrays/05-02-5-2-p04.png",
+        "raw/java-silver/slides/05-arrays/05-02-5-2-p05.png"
+      ]
+    },
+    {
+      "sectionTitle": "5-3. 多次元配列",
+      "pageCount": 4,
+      "slides": [
+        "raw/java-silver/slides/05-arrays/05-03-5-3-p01.png",
+        "raw/java-silver/slides/05-arrays/05-03-5-3-p02.png",
+        "raw/java-silver/slides/05-arrays/05-03-5-3-p03.png",
+        "raw/java-silver/slides/05-arrays/05-03-5-3-p04.png"
+      ]
+    },
+    {
+      "sectionTitle": "5-4. ArrayList",
+      "pageCount": 7,
+      "slides": [
+        "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p01.png",
+        "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p02.png",
+        "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p03.png",
+        "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p04.png",
+        "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p05.png",
+        "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p06.png",
+        "raw/java-silver/slides/05-arrays/05-04-5-4-arraylist-p07.png"
+      ]
+    },
+    {
+      "sectionTitle": "5-5. ジェネリックス",
+      "pageCount": 6,
+      "slides": [
+        "raw/java-silver/slides/05-arrays/05-05-5-5-p01.png",
+        "raw/java-silver/slides/05-arrays/05-05-5-5-p02.png",
+        "raw/java-silver/slides/05-arrays/05-05-5-5-p03.png",
+        "raw/java-silver/slides/05-arrays/05-05-5-5-p04.png",
+        "raw/java-silver/slides/05-arrays/05-05-5-5-p05.png",
+        "raw/java-silver/slides/05-arrays/05-05-5-5-p06.png"
+      ]
+    },
+    {
+      "sectionTitle": "5-6. ダイヤモンド演算子",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/05-arrays/05-06-5-6-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "5-7. 拡張for文",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/05-arrays/05-07-5-7-for-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "5-8. コマンドライン引数",
+      "pageCount": 4,
+      "slides": [
+        "raw/java-silver/slides/05-arrays/05-08-5-8-p01.png",
+        "raw/java-silver/slides/05-arrays/05-08-5-8-p02.png",
+        "raw/java-silver/slides/05-arrays/05-08-5-8-p03.png",
+        "raw/java-silver/slides/05-arrays/05-08-5-8-p04.png"
+      ]
+    },
+    {
+      "sectionTitle": "5-9. まとめ",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/05-arrays/05-09-5-9-p01.png"
+      ]
+    }
+  ],
+  "slideCount": 30,
+  "fullText": "5. 配列\n\n■1次元配列と多次元配列\n同じ型のデータを複数持つ固定長の入れ物。宣言・生成（new）・初期化（{}）ができ、要素数は .length で取得する。未代入の初期値は数値0、booleanはfalse、charは'\\u0000'、参照型はnull。範囲外アクセスは実行時エラー、型不一致はコンパイルエラー。2次元配列は配列の配列として実現され、array.length で行数、array[i].length で列数を取得する。\n\n■ArrayList・ジェネリックス・ダイヤモンド演算子\njava.util.ArrayList は要素の追加（add）・取得（get）・削除（remove）・要素数取得（size()）が可能な可変長配列。初期サイズ省略時は10。ジェネリックス <> には参照型（基本データ型は Integer 等のラッパークラス）のみ指定可能で、不正な型の格納をコンパイル時に検知できる。Java SE 7からはダイヤモンド演算子 <> で右辺の型を省略可能。\n\n■拡張for文とコマンドライン引数\n拡張for文「for (型 変数 : 配列またはコレクション)」で全要素を順に処理できる。コマンドライン引数は「java クラス名 引数1 引数2」のようにスペース区切りで渡し、main(String[] args) の args 配列にString型として格納される。",
+  "studyMeta": {
+    "summary": "Javaの固定長配列（1次元配列・多次元配列）の宣言・生成・初期化・デフォルト初期値・lengthプロパティと、可変長配列であるArrayList（add/get/remove/size）、ジェネリックスとラッパークラス、ダイヤモンド演算子、拡張for文、およびコマンドライン引数（String[] args）の使い方を学びます。",
+    "keyPoints": [
+      "配列は同じ型のデータを複数持つ固定長の入れ物であり、生成後にサイズ変更できない。",
+      "配列のデフォルト初期値は、整数0、小数0.0、char '\\u0000'、boolean false、参照型 null。",
+      "配列の範囲外インデックスへのアクセスは実行時エラー、異なる型の代入はコンパイルエラーになる。",
+      "要素数の取得は配列が「.length」、ArrayListが「.size()」メソッドである。",
+      "ArrayListは java.util.ArrayList のimportが必要で、初期サイズ省略時は容量10から自動で拡張される。",
+      "ジェネリックス <> には参照型のみ指定可能であり、int などの基本データ型は Integer などのラッパークラスを使う。",
+      "ジェネリックスを使うことで不正な型の格納をコンパイル時に検知でき、取り出し時のキャストも不要になる。",
+      "Java SE 7以降のダイヤモンド演算子 <> により、右辺の型指定を省略できる（new ArrayList<>()）。",
+      "拡張for文「for (型 変数 : 配列名)」は全要素を順に処理でき、インデックスは使用しない。",
+      "コマンドライン引数はスペース区切りで渡し、main(String[] args) にString型配列として格納される。"
+    ],
+    "terms": [
+      { "term": "配列", "meaning": "同じデータ型の値を複数格納できる固定長の入れ物。インデックスは0から始まる。" },
+      { "term": "length", "meaning": "配列の要素数（長さ）を取得するフィールド（配列名.length）。" },
+      { "term": "多次元配列", "meaning": "配列の中に配列を持つ構造（2次元配列は データ型[][] 配列名）。" },
+      { "term": "ArrayList", "meaning": "java.util.ArrayListクラス。要素の追加・削除が可能な可変長配列（リスト）。" },
+      { "term": "add() / get() / remove() / size()", "meaning": "ArrayListの主要メソッド。それぞれ要素の追加、取得、削除、要素数の取得を行う。" },
+      { "term": "ジェネリックス (<型>)", "meaning": "コレクション等に格納するデータ型を <> で指定する機能。型安全性をコンパイル時に保証する。" },
+      { "term": "ラッパークラス", "meaning": "基本データ型を参照型として扱うためのクラス（int→Integer、char→Character 等）。" },
+      { "term": "ダイヤモンド演算子 (<>)", "meaning": "Java SE 7で導入された、右辺のジェネリックス型記述を省略して型推論させる記法。" },
+      { "term": "拡張for文", "meaning": "for (型 変数 : 配列/コレクション) の形式で全要素を順に処理するループ構文。" },
+      { "term": "コマンドライン引数", "meaning": "プログラム実行時にスペース区切りで渡し、main(String[] args) の args 配列で受け取る値。" }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "int[] iar = new int[5]; と生成した直後の iar[0] の初期値として正しいものはどれか。",
+        "choices": ["A. null", "B. 0", "C. 1", "D. コンパイルエラー"],
+        "answer": "B. 0",
+        "explanation": "int型配列のデフォルト初期値は 0 です（参照型は null、boolean は false）。"
+      },
+      {
+        "type": "選択",
+        "question": "ArrayList に int 型の数値を格納したい場合、ジェネリックス <> に指定すべき型はどれか。",
+        "choices": ["A. int", "B. Int", "C. Integer", "D. Number[]"],
+        "answer": "C. Integer",
+        "explanation": "ジェネリックスには参照型のみ指定できるため、int のラッパークラスである Integer を指定します。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "通常の配列の要素数は「配列名.length」で取得するが、ArrayListの要素数は「リスト名.[ ____ ]」で取得する。",
+        "answer": "size()",
+        "explanation": "ArrayListの要素数を取得するメソッドは size() です。"
+      },
+      {
+        "type": "選択",
+        "question": "「java Sample4_6 佐藤 高橋 鈴木」と実行したとき、main(String[] args) 内の args[1] に格納される値はどれか。",
+        "choices": ["A. \"Sample4_6\"", "B. \"佐藤\"", "C. \"高橋\"", "D. \"鈴木\""],
+        "answer": "C. \"高橋\"",
+        "explanation": "クラス名の後にスペース区切りで渡した値が args[0] から順に格納されるため、args[0]=\"佐藤\"、args[1]=\"高橋\"、args[2]=\"鈴木\" となります。"
+      },
+      {
+        "type": "記述",
+        "question": "String[] ar = {\"a\", \"b\", \"c\"}; の全要素を拡張for文で順に取り出し、System.out.println で出力するコードを記述せよ。",
+        "answer": "for (String s : ar) { System.out.println(s); }",
+        "explanation": "拡張for文は「for (要素の型 変数名 : 配列名)」の形式で記述します。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    10
+  ],
+  "unitId": "12",
+  "unitTitle": "12. Java 17 追加内容",
+  "unitSlug": "12-java-17-additions",
+  "fetchedAt": "2026-12-10T07:33:20.679Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "12-1. ポイント",
+      "heading": "Java SE 17 追加内容 - ポイント",
+      "text": "Java SE 17 で追加・強化された新しい文法やAPI:\n- switch式 → 式として値を返せる新しい書き方。冗長なコードを短くし、バグを減らせる。\n- テキストブロック → 複数行文字列を \"\"\" で囲んで記述可能。SQLやJSONの埋め込みがシンプルに。\n- パターンマッチング → 型チェックとキャストを一度に行える。冗長なダウンキャストが不要になる。\n- レコードクラス → データ保持用クラスを最小限のコードで定義可能。イミュータブル設計に最適。\n- シールクラス → クラスの継承関係を制御できる。拡張を制限し、設計の意図を明確にできる。\n- privateメソッド → 外部に公開しないメソッド。最小公開の原則でAPIを安定させ、可読性を高める。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-01-12-1-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "12-2. switch式",
+      "heading": "矢印演算子を用いたswitchラベル",
+      "text": "Java14からswitch文やswitch式では以前までの「:」の代わりとして「->」が使用可能になった。「->」を使用することで一致するcase処理のみが実行される（暗黙のbreakを実現）。\n構文:\n① case 定数 -> 処理内容;\n② default -> 処理内容;\nカンマ区切りで複数定数を1つのcaseにまとめられ、例外をスローすることも可能。",
+      "codeBlocks": [
+        "public class Main {\n    public static void main(String[] args) {\n        String s = \"A\";\n        switch (s) {\n            case \"A\", \"B\" -> System.out.println(\"A-B\"); // 今回はこの処理のみが実行される。\n            case \"C\", \"D\" -> System.out.println(\"C-D\");\n            case \"E\", \"F\" -> System.out.println(\"E-F\");\n            default -> throw new RuntimeException(\"N/A\"); // 例外をスローすることも可能。\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-02-12-2-switch-p01.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "12-2. switch式",
+      "heading": "switch式（構文とyield・default必須）",
+      "text": "Java14からswitch文が「式」として使用可能になり、実行結果の値を直接変数に代入したり、メソッドの引数に渡せるようになった。\n構文:\n① case : 処理 yield 戻す値;\n② case 定数 -> 処理 戻す値;\nブロックを使用して複数の処理を行う場合は{}内に yield を用いて戻す値を指定する。\nswitch文との違いとして、switch式では必ず戻す値が必要となるため、default処理は必須となる。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-02-12-2-switch-p02.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "12-2. switch式",
+      "heading": "switch式による変数への代入の例①",
+      "text": "gradeの値に応じてscoreに値を代入するswitch式の例。defaultは必須で、なしの場合はコンパイルエラー。実行結果: Score: 80。",
+      "codeBlocks": [
+        "public class Sample {\n    public static void main(String[] args) {\n        String grade = \"B\";\n        int score = switch (grade) { // switch式 : grade の値に応じて score に値を代入\n            case \"A\" -> 100;\n            case \"B\" -> 80;\n            case \"C\" -> 60;\n            default  -> 0; // defaultは必須、なしの場合はコンパイルエラー\n        };\n        System.out.println(\"Score: \" + score);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-02-12-2-switch-p03.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "12-2. switch式",
+      "heading": "switch式による変数への代入の例②（ブロック＋yield）",
+      "text": "単純なケースはアローで即値を返し、複数の処理をしたいときはブロック {} + yield で最終値を返す（breakではコンパイルエラー）。実行結果: Score: 65（および「Cは救済加点を適用」）。",
+      "codeBlocks": [
+        "public class Sample {\n    public static void main(String[] args) {\n        String grade = \"C\";\n        int score = switch (grade) {\n            case \"A\", \"B\" -> 90; // 単純なケースはアローで即値を返す\n            case \"C\" -> {        // 複数の処理をしたいときはブロック + yield\n                System.out.println(\"Cは救済加点を適用\");\n                int base = 60;\n                int bonus = 5;\n                yield base + bonus; // このブロックの最終値をyieldで返す breakではコンパイルエラー\n            }\n            default -> 0;\n        };\n        System.out.println(\"Score: \" + score);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-02-12-2-switch-p04.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "12-2. switch式",
+      "heading": "switch式にnullを渡した場合の例",
+      "text": "switchの評価（マッチ処理）に入る前にNullPointerExceptionが発生するため、defaultでカバーができない。tryブロックの外で変数を宣言し、tryとcatchの両方で代入する形にする。実行結果は -1。",
+      "codeBlocks": [
+        "public class Demo {\n    public static void main(String[] args) {\n        String s = null;\n        int score; // 先に宣言しておくのがコツ\n        try {\n            score = switch (s) { // ここでNullPointerException発生\n                case \"A\", \"B\" -> 80;\n                default -> 0;    // NullPointerExceptionのときはdefaultでは拾えない\n            };\n        } catch (NullPointerException e) { // ここでcatchされる\n            score = -1; // フォールバック値を自分で入れる\n        }\n        System.out.println(score); // 実行結果は -1\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-02-12-2-switch-p05.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "12-3. テキストブロック",
+      "heading": "テキストブロック（基本構文とルール）",
+      "text": "Java15より、\"\"\"（ダブルクォーテーション3つ）で囲んだ範囲が複数行の文字列リテラルとして扱えるようになった。+連結やエスケープ処理が不要になり、HTMLやSQLを直感的に記述できる。\nルール:\n- 開始の \"\"\" の直後に文字列を記述するとコンパイルエラー（スペースやタブなどの改行以外の空白文字は記述可能）。\n- 終了の \"\"\" は文字列の直後に記述可能だが、その場合は文字列末尾に \\n（改行）が入らない点に注意。\n- 各行末に記述されたスペースは無視される。無視しない場合は行末に \\s を記述する。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-03-12-3-p01.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "12-3. テキストブロック",
+      "heading": "従来の文字列とテキストブロックの比較",
+      "text": "JSONの例（改行とダブルクォート）やメッセージ＋パスの例。ダブルクォートのエスケープは不要だが、バックスラッシュ（\\）のエスケープは従来同様に必要。equals()で比較するとどちらもtrue。",
+      "codeBlocks": [
+        "public class TextBlockCompare {\n    public static void main(String[] args) {\n        // ① JSONの例 : 改行とダブルクォート\n        String jsonOld = \"{\\n  \\\"id\\\": 1,\\n  \\\"name\\\": \\\"Alice\\\"\\n}\";\n        String jsonTB = \"\"\"\n{\n  \"id\": 1,\n  \"name\": \"Alice\"\n}\"\"\";\n        System.out.println(jsonOld.equals(jsonTB)); // 出力結果はtrue\n        // ② メッセージ+パスの例 : ダブルクォートは不要、バックスラッシュは従来同様に必要\n        String msgOld = \"He said \\\"Hello\\\".\\nC:\\\\tools\\\\bin\\\\java.exe\";\n        String msgTB = \"\"\"\nHe said \"Hello\".\nC:\\\\tools\\\\bin\\\\java.exe\"\"\";\n        System.out.println(msgOld.equals(msgTB)); // 出力結果はtrue\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-03-12-3-p02.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "12-3. テキストブロック",
+      "heading": "テキストブロックの使用例①（末尾改行の有無）",
+      "text": "終了の \"\"\" を次の行に置いた String a は末尾に改行が1つ入り length() は 6（\"A\\nB\\nC\\n\"）、最終行の直後に置いた String b は末尾に改行が入らず length() は 5（\"A\\nB\\nC\"）。",
+      "codeBlocks": [
+        "public class Case1 {\n    public static void main(String[] args) {\n        String a = \"\"\" // 開始時の \"\"\" の直後に文字列を記述するとコンパイルエラー\n            A\n            B\n            C\n            \"\"\"; // 末尾に改行が1つ入る\n        String b = \"\"\"\n            A\n            B\n            C\"\"\"; // 末尾に改行は入らない\n        System.out.println(a.length()); // 6 (\"A\\nB\\nC\\n\")\n        System.out.println(b.length()); // 5 (\"A\\nB\\nC\")\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-03-12-3-p03.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "12-3. テキストブロック",
+      "heading": "テキストブロックの使用例②（インデントの基準位置）",
+      "text": "テキストブロック終了時の \"\"\" の位置を含めて、一番浅いインデント位置に統一される（左端が自然にそろって出力される）。テキストブロック内の \" はエスケープ不要だが、\"\"\" を含めたい場合はいずれかの \" をエスケープする必要がある。",
+      "codeBlocks": [
+        "public class Case2 {\n    public static void main(String[] args) {\n        String json = \"\"\"\n            {\n              \"id\": 123,\n              \"name\": \"Alice\"\n            }\n            \"\"\";\n        System.out.println(json); // 左端が自然にそろって出る\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-03-12-3-p04.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "12-3. テキストブロック",
+      "heading": "テキストブロックの使用例③（行連結\\と末尾空白\\s）",
+      "text": "行末に \\ を記述すると、その行の改行を入れずに次行と連結する（\"ABCDEFGHI\"）。末尾のスペースは通常無視されるため、\\s で明示的に空白1つを出力できる（'end-of-line '）。",
+      "codeBlocks": [
+        "public class Case3 {\n    public static void main(String[] args) {\n        String joined = \"\"\"\n            ABC\\\n            DEF\\\n            GHI\n            \"\"\";\n        System.out.println(joined); // \"ABCDEFGHI\"\n\n        String trail = \"\"\"\n            end-of-line\\s\n            \"\"\";\n        System.out.println(\"'\" + trail + \"'\"); // 'end-of-line ' (末尾に空白1つ)\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-03-12-3-p05.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "12-4. パターンマッチング",
+      "heading": "instanceofによる型の比較とパターンマッチング",
+      "text": "従来は「変数名 instanceof クラスまたはインタフェース名」でbooleanを返し、ClassCastExceptionを回避していた。Java16以降では「変数名 instanceof パターン変数宣言」でパターンマッチングが可能になった。オブジェクトがnull以外でマッチし結果がtrueの場合のみパターン変数に代入され、falseの場合は初期化されない。型比較と同時にキャストも可能になる。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-04-12-4-p01.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "12-4. パターンマッチング",
+      "heading": "従来のinstanceofとJava16以降の比較",
+      "text": "従来はif (obj instanceof String)の後に String s = (String) obj; と明示的キャストが必要だったが、Java16以降は if (obj instanceof String s) で判定と同時にsへ代入できキャスト不要で安全。",
+      "codeBlocks": [
+        "// 従来のinstanceofの使用例\nObject obj = \"hello\";\nif (obj instanceof String) {\n    String s = (String) obj; // 明示的なキャストが必要\n    System.out.println(s.toUpperCase());\n}",
+        "// Java16以降のinstanceofの使用例\nObject obj = \"hello\";\nif (obj instanceof String s) { // 判定と同時に s へ代入\n    System.out.println(s.toUpperCase()); // キャスト不要で安全\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-04-12-4-p02.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "12-4. パターンマッチング",
+      "heading": "instanceofと&&・nullの使用例",
+      "text": "「&&」の左側「instanceof」が先に評価され真になった場合のみ右側を評価するため、if (obj instanceof String s && s.length() >= 5) のように併用できる。\nまた、instanceofはnullに対して常にfalseを返す。",
+      "codeBlocks": [
+        "Object obj = \"alpha\";\nif (obj instanceof String s && s.length() >= 5) { // 左で代入→右でその s を使用\n    System.out.println(s.substring(0, 5)); // alpha\n}",
+        "Object obj = null;\nSystem.out.println(obj instanceof String); // false"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-04-12-4-p03.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "12-4. パターンマッチング",
+      "heading": "instanceofのスコープ①（ifブロック内のみ有効）",
+      "text": "パターン変数sはtrueの場合のみ初期化されるため、if (obj instanceof String s) { ... } のブロック内でのみ使用可能。ブロックの外でsを使うとコンパイルエラー。",
+      "codeBlocks": [
+        "Object obj = \"hi\";\nif (obj instanceof String s) { // true のブロック内だけで s が有効\n    System.out.println(s.toUpperCase()); // 出力結果 \"HI\"\n}\n// System.out.println(s); // ここでは s は使えない（コンパイルエラー）"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-04-12-4-p04.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "12-4. パターンマッチング",
+      "heading": "instanceofのスコープ②（ifブロック外で有効・常にマッチする比較）",
+      "text": "if (!(obj instanceof String s)) { return; } の場合、ifブロックを抜けた後はsが確実に初期化済みなのでifブロックの外側で使用可能。\nまた、if (obj instanceof Object s) {} のように常にマッチする比較はコンパイルエラーとなる。",
+      "codeBlocks": [
+        "Object obj = \"hello\";\nif (!(obj instanceof String s)) { // ここが true なら戻る（s は未定義のまま）\n    return;\n}\nSystem.out.println(s.length()); // 5（ここでは s が使える）",
+        "if (obj instanceof Object s) {} // 常にマッチする比較はコンパイルエラー"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-04-12-4-p05.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "12-5. レコードクラス",
+      "heading": "レコードクラス（概要と暗黙生成メンバ）",
+      "text": "レコードクラスはイミュータブルなデータを保持する目的でJava16以降に正式導入された。\n構文: アクセス修飾子 record レコード名 (コンポーネント) { 本文 }\nコンパイルすると java.lang.Record クラスを継承した同名finalクラスとなり、以下が暗黙的に生成される:\n- コンポーネントごとに2つのメンバ: private finalな変数（コンポーネントフィールド）、publicなアクセサメソッド\n- 標準コンストラクタ\n- hashCode()メソッドとequals()メソッド\n- toString()メソッド",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p01.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "12-5. レコードクラス",
+      "heading": "レコードクラスの宣言と生成イメージ",
+      "text": "public record Item(int id) {} を宣言すると、public final class Item extends Record として private final int id、標準コンストラクタ public Item(int id)、変数と同名のpublicアクセサ public int id()、equals/hashCode/toString が自動生成される。",
+      "codeBlocks": [
+        "public record Item(int id) {}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p02.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "12-5. レコードクラス",
+      "heading": "レコードクラスのコンストラクタ（標準コンストラクタ）",
+      "text": "標準コンストラクタを明示的に宣言する場合のルール:\n- すべてのコンポーネントを明示的に初期化する必要がある。\n- 引数の数・型・順番だけでなく仮引数の名前もコンポーネント名と完全一致させる必要がある。",
+      "codeBlocks": [
+        "public record Person(String name, int age) {\n    public Person(String name, int age) {\n        this.name = name.trim(); // 明示代入が必要\n        this.age = age;\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p03.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "12-5. レコードクラス",
+      "heading": "レコードクラスのコンストラクタ（コンパクトコンストラクタ）",
+      "text": "コンパクトコンストラクタでは引数リストや this.フィールド = 引数 の記述を省略でき、特別な初期化処理（仮引数の書き換えや検証）のみ記述する。this.name = name; のように直接代入するとコンパイルエラー。標準コンストラクタとコンパクトコンストラクタはどちらか一方のみ記述可能で、レコードクラスでのみ使用可能。",
+      "codeBlocks": [
+        "public record Person(String name, int age) {\n    public Person { // 引数リストを省略（暗黙に name, age が渡ってくる）\n        name = Objects.requireNonNull(name).trim(); // 仮引数を書き換える\n        if (age < 0) age = 0;\n        // this.name = name; // 記述不要（コンパイルエラー）\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p04.png"
+    },
+    {
+      "pageNumber": 21,
+      "sectionTitle": "12-5. レコードクラス",
+      "heading": "レコードクラスのメンバ①",
+      "text": "レコードクラスの本文では、標準/コンパクトコンストラクタ、staticフィールド/static初期化子、インスタンスメソッド、staticメソッド、明示的なアクセサ（引数なし・戻り値一致・public）、明示的なequals/hashCode/toString、ネスト型（class/interface/enum/record）を宣言可能。",
+      "codeBlocks": [
+        "public record Box(int width, int height) {\n    public static final String KIND;\n    static { KIND = \"RECT\"; }\n    public int area() { return width * height; }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p05.png"
+    },
+    {
+      "pageNumber": 22,
+      "sectionTitle": "12-5. レコードクラス",
+      "heading": "レコードクラスのメンバ②（staticメソッド・アクセサ/equals等のオーバーライド）",
+      "text": "Boxレコードにstaticメソッド square(int a)、アクセサ width() の上書き、equals / hashCode / toString のオーバーライドを記述した例。",
+      "codeBlocks": [
+        "    public static Box square(int a) { return new Box(a, a); }\n    @Override\n    public int width() {\n        System.out.println(\"[access] width=\" + width);\n        return width;\n    }\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        return (o instanceof Box b) && width == b.width && height == b.height;\n    }\n    @Override\n    public int hashCode() { return java.util.Objects.hash(width, height); }\n    @Override\n    public String toString() { return \"Box(\" + width + \"x\" + height + \")\"; }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p06.png"
+    },
+    {
+      "pageNumber": 23,
+      "sectionTitle": "12-5. レコードクラス",
+      "heading": "レコードクラスのメンバ③（ネスト型とmainでの利用例）",
+      "text": "レコード内にネストinterface/static class/enum/recordを定義し、mainメソッドでBoxのメソッドやstaticメンバを呼び出す例。",
+      "codeBlocks": [
+        "    public interface Taggable { String tag(); }\n    public static class Helper {\n        public static String desc(Box b) { return KIND + \":\" + b.width() + \"x\" + b.height(); }\n    }\n    public enum State { NORMAL, BIG }\n    public record Point(int x, int y) {}\n\n    public static void main(String[] args) {\n        Box b = new Box(3, 4);\n        System.out.println(\"area=\" + b.area()); // 12\n        System.out.println(b);                  // Box(3x4)\n        System.out.println(Box.square(5));      // Box(5x5)\n        System.out.println(Box.Helper.desc(b)); // RECT:3x4\n        System.out.println(Box.KIND);           // RECT\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p07.png"
+    },
+    {
+      "pageNumber": 24,
+      "sectionTitle": "12-6. シールクラス",
+      "heading": "シールクラス（概要とルール）",
+      "text": "シールクラスはJava17から正式導入され、クラスの継承先やインタフェースの継承/実装先を限定できる。\n構文: アクセス修飾子 sealed class/interface クラス名 permits 継承を許可するクラス名 { }\n継承が許可されるサブクラスの注意点:\n- シールクラスと同一パッケージ（または同一の名前付きモジュール）に配置する。\n- シールクラスを直接のスーパークラスとして継承する。\n- サブクラスは final（継承禁止・インタフェースは不可）、sealed（さらにpermitsで限定）、non-sealed（シールクラスではない通常クラス化）のいずれかを必ず指定する。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-06-12-6-p01.png"
+    },
+    {
+      "pageNumber": 25,
+      "sectionTitle": "12-6. シールクラス",
+      "heading": "シールクラスを用いたファイル分割",
+      "text": "public sealed class Vehicle permits Bike, Car {} を定義し、final class Bike extends Vehicle、non-sealed class Car extends Vehicle、さらにCarを継承するclass Sedan extends Car を定義した例。サブクラスを同一ファイル内に記述する場合はpermitsを省略可能。",
+      "codeBlocks": [
+        "// Vehicle.java\npublic sealed class Vehicle permits Bike, Car { }\n// Bike.java\npublic final class Bike extends Vehicle {\n    public String info() { return \"Bike\"; }\n}\n// Car.java\npublic non-sealed class Car extends Vehicle {\n    public String info() { return \"Car\"; }\n}\n// さらに継承（OK : Car は non-sealed）\nclass Sedan extends Car {\n    @Override public String info() { return \"Sedan\"; }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-06-12-6-p02.png"
+    },
+    {
+      "pageNumber": 26,
+      "sectionTitle": "12-6. シールクラス",
+      "heading": "シールクラス（コンパイルエラーの例）",
+      "text": "サブクラスは常に final / sealed / non-sealed のいずれかをつけていないとコンパイルエラーとなる。",
+      "codeBlocks": [
+        "sealed class A permits B {}\nclass B extends A {} // コンパイルエラー"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-06-12-6-p03.png"
+    },
+    {
+      "pageNumber": 27,
+      "sectionTitle": "12-7. privateメソッド",
+      "heading": "インタフェースのprivateメソッド",
+      "text": "JavaSE 9からインタフェース内でprivateメソッドを宣言できるようになった。複数のデフォルトメソッドやstaticメソッドの重複実装を共通化できる。\n構文: private [static] 戻り値型 メソッド名 (引数リスト) { 処理内容 }\n- 明示的にprivateを指定し、必ず処理内容を記述する。\n- ① privateメソッド: デフォルトメソッドからのアクセスが可能。\n- ② private staticメソッド: staticメソッドまたはデフォルトメソッドからのアクセスが可能。",
+      "codeBlocks": [
+        "private void a() {}",
+        "private static void b() {}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-07-12-7-private-p01.png"
+    },
+    {
+      "pageNumber": 28,
+      "sectionTitle": "12-7. privateメソッド",
+      "heading": "privateメソッドの実装例",
+      "text": "Loggerインタフェース内のdefaultメソッド info() と warn() の共通処理を private void log(String level, String msg) にまとめた例。外部や実装クラスから直接 lg.log(...) を呼ぶとコンパイルエラー。",
+      "codeBlocks": [
+        "interface Logger {\n    default void info(String msg) { log(\"INFO\", msg); }\n    default void warn(String msg) { log(\"WARN\", msg); }\n    private void log(String level, String msg) { // インタフェース内の共通処理実装\n        System.out.println(level + \": \" + msg);\n    }\n}\nclass ConsoleLogger implements Logger {}\n\npublic class DemoPrivate {\n    public static void main(String[] args) {\n        Logger lg = new ConsoleLogger();\n        lg.info(\"OK\"); // 出力結果 INFO: OK\n        // lg.log(\"DEBUG\", \"x\"); // private は外部から見えないため、コンパイルエラー\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/12-java-17-additions/12-07-12-7-private-p02.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "12-1. ポイント",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/12-java-17-additions/12-01-12-1-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "12-2. switch式",
+      "pageCount": 5,
+      "slides": [
+        "raw/java-silver/slides/12-java-17-additions/12-02-12-2-switch-p01.png",
+        "raw/java-silver/slides/12-java-17-additions/12-02-12-2-switch-p02.png",
+        "raw/java-silver/slides/12-java-17-additions/12-02-12-2-switch-p03.png",
+        "raw/java-silver/slides/12-java-17-additions/12-02-12-2-switch-p04.png",
+        "raw/java-silver/slides/12-java-17-additions/12-02-12-2-switch-p05.png"
+      ]
+    },
+    {
+      "sectionTitle": "12-3. テキストブロック",
+      "pageCount": 5,
+      "slides": [
+        "raw/java-silver/slides/12-java-17-additions/12-03-12-3-p01.png",
+        "raw/java-silver/slides/12-java-17-additions/12-03-12-3-p02.png",
+        "raw/java-silver/slides/12-java-17-additions/12-03-12-3-p03.png",
+        "raw/java-silver/slides/12-java-17-additions/12-03-12-3-p04.png",
+        "raw/java-silver/slides/12-java-17-additions/12-03-12-3-p05.png"
+      ]
+    },
+    {
+      "sectionTitle": "12-4. パターンマッチング",
+      "pageCount": 5,
+      "slides": [
+        "raw/java-silver/slides/12-java-17-additions/12-04-12-4-p01.png",
+        "raw/java-silver/slides/12-java-17-additions/12-04-12-4-p02.png",
+        "raw/java-silver/slides/12-java-17-additions/12-04-12-4-p03.png",
+        "raw/java-silver/slides/12-java-17-additions/12-04-12-4-p04.png",
+        "raw/java-silver/slides/12-java-17-additions/12-04-12-4-p05.png"
+      ]
+    },
+    {
+      "sectionTitle": "12-5. レコードクラス",
+      "pageCount": 7,
+      "slides": [
+        "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p01.png",
+        "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p02.png",
+        "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p03.png",
+        "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p04.png",
+        "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p05.png",
+        "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p06.png",
+        "raw/java-silver/slides/12-java-17-additions/12-05-12-5-p07.png"
+      ]
+    },
+    {
+      "sectionTitle": "12-6. シールクラス",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/12-java-17-additions/12-06-12-6-p01.png",
+        "raw/java-silver/slides/12-java-17-additions/12-06-12-6-p02.png",
+        "raw/java-silver/slides/12-java-17-additions/12-06-12-6-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "12-7. privateメソッド",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/12-java-17-additions/12-07-12-7-private-p01.png",
+        "raw/java-silver/slides/12-java-17-additions/12-07-12-7-private-p02.png"
+      ]
+    }
+  ],
+  "slideCount": 28,
+  "fullText": "## Java SE 17 追加内容\nswitch式（->ラベル・暗黙break・default必須・ブロック内yield・nullはNPEでdefault不可）、テキストブロック（\"\"\"開始直後改行必須・終了\"\"\"位置による末尾改行とインデント基準・行連結\\・末尾空白\\s）、instanceofパターンマッチング（型比較と代入を同時実行・&&併用・nullはfalse・スコープ・常にマッチはコンパイルエラー）、レコードクラス（java.lang.Record継承finalクラス・アクセサ/equals/hashCode/toString自動生成・標準/コンパクトコンストラクタ）、シールクラス（sealed/permits・サブクラスはfinal/sealed/non-sealed必須）、インタフェースのprivateメソッド（default/staticの共通化）を解説。",
+  "studyMeta": {
+    "summary": "Java SE 17試験で追加された6つの重要文法（switch式、テキストブロック、instanceofのパターンマッチング、レコードクラス、シールクラス、インタフェースのprivateメソッド）を網羅的に学ぶ単元です。各構文のコンパイルエラー条件（switch式のdefault必須・yield、テキストブロックの開始直後改行、コンパクトコンストラクタでのthis禁止、シールクラスサブクラスの修飾子必須など）を重点的に整理しています。",
+    "keyPoints": [
+      "switch式は -> ラベルで暗黙のbreakとなり、値を返すためdefaultが必須。ブロック内で複数処理する場合は yield で値を返す（nullはdefaultで拾えずNullPointerException）",
+      "テキストブロック（\"\"\"）は開始直後に文字列を書くとコンパイルエラー。終了\"\"\"の位置で末尾改行の有無と共通インデント基準が決まり、行末\\で行連結、\\sで末尾空白を明示できる",
+      "instanceofパターンマッチング（obj instanceof String s）はtrue時のみパターン変数sが初期化され、&&の右側や否定+return後のスコープで使用可能（常にマッチする比較はコンパイルエラー）",
+      "レコードクラス（record）はjava.lang.Recordを継承したfinalクラスで、private finalフィールド・同名publicアクセサ・標準コンストラクタ・equals/hashCode/toStringが自動生成される",
+      "コンパクトコンストラクタは引数リストを省略して仮引数を書き換え可能だが、this.フィールドへの直接代入はコンパイルエラーになり、標準コンストラクタとの併用も不可",
+      "シールクラス（sealed ... permits ...）のサブクラスは同一パッケージ/モジュールに配置し、final・sealed・non-sealedのいずれかを必ず指定する",
+      "インタフェースのprivateメソッドはdefault/staticメソッドの共通処理に使い、外部や実装クラスから直接呼び出すとコンパイルエラー"
+    ],
+    "terms": [
+      {
+        "term": "switch式 / -> / yield",
+        "meaning": "値を返せるswitch構文。->で暗黙break、default必須、ブロック内から値を返す際はyieldを使用。"
+      },
+      {
+        "term": "テキストブロック (\"\"\")",
+        "meaning": "Java 15導入の複数行文字列リテラル。開始\"\"\"直後は改行必須。行末\\で行連結、\\sで末尾スペース保持。"
+      },
+      {
+        "term": "パターンマッチング (instanceof)",
+        "meaning": "Java 16導入。obj instanceof String s のように型判定と変数へのキャスト代入を同時に行う構文。"
+      },
+      {
+        "term": "レコードクラス (record)",
+        "meaning": "Java 16導入のイミュータブルデータ保持用finalクラス。java.lang.Recordを継承しアクセサ等を自動生成。"
+      },
+      {
+        "term": "コンパクトコンストラクタ",
+        "meaning": "レコードクラス専用の引数リスト省略コンストラクタ。仮引数の検証・加工を行い、this.への直接代入は不可。"
+      },
+      {
+        "term": "シールクラス (sealed / permits / non-sealed)",
+        "meaning": "Java 17導入の継承先限定機能。サブクラスには final / sealed / non-sealed のいずれかの指定が必須。"
+      },
+      {
+        "term": "インタフェースのprivateメソッド",
+        "meaning": "Java 9導入。インタフェース内のdefault/staticメソッド間で共通処理をまとめるための非公開メソッド。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "Java 17のswitch式において、caseブロック内で複数の処理を行った後に値を返すために使用するキーワードはどれか？",
+        "choices": [
+          "A. return",
+          "B. break",
+          "C. yield",
+          "D. continue"
+        ],
+        "answer": "C. yield",
+        "explanation": "switch式のブロック {} 内から値を返すには yield を使用します。breakで値を返そうとするとコンパイルエラーになります。"
+      },
+      {
+        "type": "選択",
+        "question": "シールクラス sealed class A permits B {} を継承するサブクラスBの宣言として、コンパイルエラーになるものはどれか？",
+        "choices": [
+          "A. final class B extends A {}",
+          "B. non-sealed class B extends A {}",
+          "C. sealed class B extends A permits C {}",
+          "D. class B extends A {}"
+        ],
+        "answer": "D. class B extends A {}",
+        "explanation": "シールクラスのサブクラスには final / sealed / non-sealed のいずれかを必ず指定する必要があります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "テキストブロックにおいて、行末に [ ____ ] を記述するとその行の改行を入れずに次の行と連結することができる。",
+        "answer": "\\",
+        "explanation": "行末のバックスラッシュ（\\）は改行を抑制して次行と連結し、\\s は末尾の空白1文字を明示的に出力します。"
+      },
+      {
+        "type": "選択",
+        "question": "レコードクラスのコンパクトコンストラクタに関する説明として正しいものはどれか？",
+        "choices": [
+          "A. 通常のクラスでも使用できる",
+          "B. 標準コンストラクタと両方同時に定義できる",
+          "C. this.name = name; のように直接コンポーネントフィールドへ代入するとコンパイルエラーになる",
+          "D. 引数リストを必ず省略せずに記述する必要がある"
+        ],
+        "answer": "C. this.name = name; のように直接コンポーネントフィールドへ代入するとコンパイルエラーになる",
+        "explanation": "コンパクトコンストラクタはレコード専用で、引数リストを省略し仮引数を書き換えます。this.への直接代入はコンパイルエラーになります。"
+      },
+      {
+        "type": "選択",
+        "question": "Object obj = \"hello\"; に対して、コンパイルエラーになるinstanceofパターンマッチングはどれか？",
+        "choices": [
+          "A. if (obj instanceof String s) {}",
+          "B. if (obj instanceof String s && s.length() > 0) {}",
+          "C. if (obj instanceof Object s) {}",
+          "D. if (!(obj instanceof String s)) { return; }"
+        ],
+        "answer": "C. if (obj instanceof Object s) {}",
+        "explanation": "Object型の変数に対して instanceof Object s のように常にマッチする比較はコンパイルエラーになります。"
+      }
+    ]
+  }
+}

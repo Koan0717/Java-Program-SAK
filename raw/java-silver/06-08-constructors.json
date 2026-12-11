@@ -1,0 +1,109 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    6
+  ],
+  "unitId": "6-8",
+  "unitTitle": "6-8. コンストラクタ",
+  "unitSlug": "06-08-constructors",
+  "fetchedAt": "2026-12-10T07:11:34.955Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "6-8. コンストラクタ",
+      "heading": "第5章 クラス定義 コンストラクタ",
+      "text": "○ コンストラクタ\nコンストラクタとは、クラスをインスタンス化する際に必ず呼び出されるブロックで、オブジェクトの初期化を行います。\n初期化は、インスタンス化と同時に行われる処理となります。\nコンストラクタの構文は、以下の通りとなります。\n\n【修飾子】 コンストラクタ名 (引数の型1 引数名1, 引数の型2 引数名2, ...) {\n    コンストラクタ内の処理\n}\n\nコンストラクタ名は、クラス名と同じでなくてはなりません。\nまた、特殊なメソッドで、戻り値がなくvoidも必要ありません。\nですが、通常のメソッドと同じようにオーバーロードすることが可能です。（オーバーロードの説明は第6章で行います）\n\nコンストラクタ(Sample5_7.java)\n[図解] `Trainer` クラス内にインスタンス変数 `String name;` と、クラス名と同じ名前で戻り値の型が定義されていないコンストラクタ `Trainer()` およびオーバーロードされた `Trainer(String n)` が定義されている。",
+      "codeBlocks": [
+        "【修飾子】 コンストラクタ名 (引数の型1 引数名1, 引数の型2 引数名2, ...) {\n    コンストラクタ内の処理\n}",
+        "class Trainer {\n    String name;\n    Trainer() { // コンストラクタの定義\n        name = \"名無し\";\n    }\n    Trainer(String n) { // コンストラクタのオーバーロード\n        name = n;\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-08-constructors/06-08-6-8-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "6-8. コンストラクタ",
+      "heading": "第5章 クラス定義 コンストラクタ",
+      "text": "Sample5_7.java（続き）\n\n○ Sample5_7.javaの実行結果\n名前：名無し\n名前：田中さん",
+      "codeBlocks": [
+        "class Sample5_7 {\n    public static void main(String[] args) {\n\n        // 名無しオブジェクトをインスタンス化\n        Trainer s1 = new Trainer();\n\n        // 田中さんオブジェクトをインスタンス化\n        Trainer s2 = new Trainer(\"田中さん\");\n\n        // 名前を表示\n        System.out.println(\"名前：\" + s1.name);\n        System.out.println(\"名前：\" + s2.name);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-08-constructors/06-08-6-8-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "6-8. コンストラクタ",
+      "heading": "第5章 クラス定義 コンストラクタ",
+      "text": "インスタンス化の説明で作成したサンプルプログラムでもコンストラクタを用いて簡略化することができます。\n\nコンストラクタの例 2 (Sample5_8.java)",
+      "codeBlocks": [
+        "class Car2 {\n    String color;\n    int num;\n    double gas;\n    public Car2(String c, int n, double g) {\n        color = c;\n        num = n;\n        gas = g;\n    }\n\n    public void show() {\n        System.out.println(\"車の色は \" + color + \" ナンバーは [\" + num + \"] 燃料は [\" + gas\n            + \"] \");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-08-constructors/06-08-6-8-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "6-8. コンストラクタ",
+      "heading": "第5章 クラス定義 コンストラクタ",
+      "text": "Sample5_8.java（続き）\n\n○ Sample5_8.javaの実行結果\n車の色は red ナンバーは [100] 燃料は [20.5]\n車の色は blue ナンバーは [200] 燃料は [30.5]\n車の色は green ナンバーは [300] 燃料は [40.5]",
+      "codeBlocks": [
+        "public class Sample5_8 {\n    public static void main(String[] args) {\n        Car2 [] cars = {new Car2(\"red\", 100, 20.5),\n                        new Car2(\"blue\", 200, 30.5),\n                        new Car2(\"green\", 300, 40.5)};\n\n        for(Car2 car : cars){\n            car.show();\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-08-constructors/06-08-6-8-p04.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "6-8. コンストラクタ",
+      "pageCount": 4,
+      "slides": [
+        "raw/java-silver/slides/06-08-constructors/06-08-6-8-p01.png",
+        "raw/java-silver/slides/06-08-constructors/06-08-6-8-p02.png",
+        "raw/java-silver/slides/06-08-constructors/06-08-6-8-p03.png",
+        "raw/java-silver/slides/06-08-constructors/06-08-6-8-p04.png"
+      ]
+    }
+  ],
+  "slideCount": 4,
+  "fullText": "第5章 クラス定義 コンストラクタ\n○ コンストラクタ\nコンストラクタとは、クラスをインスタンス化する際に必ず呼び出されるブロックで、オブジェクトの初期化を行います。\n初期化は、インスタンス化と同時に行われる処理となります。\nコンストラクタの構文は、以下の通りとなります。\n\n【修飾子】 コンストラクタ名 (引数の型1 引数名1, 引数の型2 引数名2, ...) {\n    コンストラクタ内の処理\n}\n\nコンストラクタ名は、クラス名と同じでなくてはなりません。\nまた、特殊なメソッドで、戻り値がなくvoidも必要ありません。\nですが、通常のメソッドと同じようにオーバーロードすることが可能です。（オーバーロードの説明は第6章で行います）\n\nコンストラクタ(Sample5_7.java)\n[図解] `Trainer` クラス内にインスタンス変数 `String name;` と、クラス名と同じ名前で戻り値の型が定義されていないコンストラクタ `Trainer()` およびオーバーロードされた `Trainer(String n)` が定義されている。\n【修飾子】 コンストラクタ名 (引数の型1 引数名1, 引数の型2 引数名2, ...) {\n    コンストラクタ内の処理\n}\nclass Trainer {\n    String name;\n    Trainer() { // コンストラクタの定義\n        name = \"名無し\";\n    }\n    Trainer(String n) { // コンストラクタのオーバーロード\n        name = n;\n    }\n}\n\n第5章 クラス定義 コンストラクタ\nSample5_7.java（続き）\n\n○ Sample5_7.javaの実行結果\n名前：名無し\n名前：田中さん\nclass Sample5_7 {\n    public static void main(String[] args) {\n\n        // 名無しオブジェクトをインスタンス化\n        Trainer s1 = new Trainer();\n\n        // 田中さんオブジェクトをインスタンス化\n        Trainer s2 = new Trainer(\"田中さん\");\n\n        // 名前を表示\n        System.out.println(\"名前：\" + s1.name);\n        System.out.println(\"名前：\" + s2.name);\n    }\n}\n\n第5章 クラス定義 コンストラクタ\nインスタンス化の説明で作成したサンプルプログラムでもコンストラクタを用いて簡略化することができます。\n\nコンストラクタの例 2 (Sample5_8.java)\nclass Car2 {\n    String color;\n    int num;\n    double gas;\n    public Car2(String c, int n, double g) {\n        color = c;\n        num = n;\n        gas = g;\n    }\n\n    public void show() {\n        System.out.println(\"車の色は \" + color + \" ナンバーは [\" + num + \"] 燃料は [\" + gas\n            + \"] \");\n    }\n}\n\n第5章 クラス定義 コンストラクタ\nSample5_8.java（続き）\n\n○ Sample5_8.javaの実行結果\n車の色は red ナンバーは [100] 燃料は [20.5]\n車の色は blue ナンバーは [200] 燃料は [30.5]\n車の色は green ナンバーは [300] 燃料は [40.5]\npublic class Sample5_8 {\n    public static void main(String[] args) {\n        Car2 [] cars = {new Car2(\"red\", 100, 20.5),\n                        new Car2(\"blue\", 200, 30.5),\n                        new Car2(\"green\", 300, 40.5)};\n\n        for(Car2 car : cars){\n            car.show();\n        }\n    }\n}",
+  "studyMeta": {
+    "summary": "クラスのインスタンス化と同時に自動呼び出しされ、オブジェクトの初期化を行う「コンストラクタ」の定義と使い方を学ぶ単元です。クラス名と同名・戻り値の型なし（voidも不要）・オーバーロード可能というルールと、引数付きコンストラクタでインスタンス生成と初期化を簡潔に書く例（`Trainer`, `Car2`）を確認します。",
+    "keyPoints": [
+      "コンストラクタはクラスをインスタンス化する際に必ず呼び出され、オブジェクトの初期化を行う",
+      "コンストラクタ名はクラス名と完全に同じにする必要がある",
+      "戻り値は持たず、`void` も記述しない（`void` を書くと通常のメソッド扱いになる）",
+      "引数の数や型を変えることでコンストラクタのオーバーロードが可能"
+    ],
+    "terms": [
+      {
+        "term": "コンストラクタ",
+        "meaning": "クラスのインスタンス化時に必ず呼び出される初期化用ブロック。クラス名と同名で戻り値の型（void含む）は記述しない。"
+      },
+      {
+        "term": "コンストラクタのオーバーロード",
+        "meaning": "同じクラス内に引数の異なる複数のコンストラクタを定義すること。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "コンストラクタの定義ルールとして正しいものはどれか？",
+        "choices": [
+          "A. クラス名と同じ名前にし、戻り値の型（void含む）は記述しない",
+          "B. 戻り値の型には必ず void を記述する",
+          "C. コンストラクタ名は任意の名前を付けられる",
+          "D. 1つのクラスにコンストラクタは1つしか定義できない"
+        ],
+        "answer": "A. クラス名と同じ名前にし、戻り値の型（void含む）は記述しない",
+        "explanation": "コンストラクタはクラス名と同名で、戻り値の型（voidも不可）を記述しません。またオーバーロードにより複数定義できます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "クラスをインスタンス化する際に必ず呼び出され、オブジェクトの初期化を行うブロックを [ ____ ] という。",
+        "answer": "コンストラクタ",
+        "explanation": "コンストラクタは `new` によるインスタンス化と同時に実行されます。"
+      }
+    ]
+  }
+}

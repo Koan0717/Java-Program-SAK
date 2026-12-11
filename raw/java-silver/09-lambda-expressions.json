@@ -1,0 +1,376 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    9
+  ],
+  "unitId": "9",
+  "unitTitle": "9. ラムダ式",
+  "unitSlug": "09-lambda-expressions",
+  "fetchedAt": "2026-12-10T07:27:32.668Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "9-1. ポイント",
+      "heading": "第8章 ラムダ式 - この章のポイント",
+      "text": "第8章では、ラムダ式について学びます。\nラムダ式とはインターフェースを実装する際の実装方法の一つです。ラムダ式を扱うためにネストクラスや匿名クラス、関数型インタフェースについても学びます。\n\nポイント!!\n・ネストクラスとは\n・匿名クラスとは\n・ラムダ式とは\n・ラムダ式の書き方",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-01-9-1-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "9-2. ネストクラス",
+      "heading": "第8章 ラムダ式 - ラムダ式・ネストクラス・匿名クラス・関数型インタフェース概要",
+      "text": "■ラムダ式\nラムダ式とは、Java 8から利用できるようになった記述方法です。関数型インタフェースを実装する際に使う記述方法です。ラムダ式を扱うためにはネストクラスや匿名クラス、関数型インタフェースについて知る必要があります。\n\n■ネストクラス\nネストクラスとは、クラスの中に定義されたクラスです。\n\n■匿名クラス\n匿名クラスとは、ネストクラスの一種です。\n\n■関数型インタフェース\n関数型インタフェースとはインタフェースの一種で、抽象メソッドが1つだけ定義されているインタフェースです。staticメソッドやdefaultメソッドはいくつ含まれていても構いません。\n※defaultメソッド：インタフェース内に記述されるメソッドで、処理内容の記述が可能なメソッドです。インタフェースの実装時にオーバーライドしなかった場合、インタフェース内で定義した処理を実行するメソッドです。\n※インタフェースのstaticメソッド：Java 8からはインタフェース内にもstaticメソッドを定義できるようになりました。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-02-9-2-p01.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "9-2. ネストクラス",
+      "heading": "第8章 ラムダ式 - ネストクラスの定義と特徴",
+      "text": "これまでに説明してきた全てのクラスは、トップレベルクラスと呼ばれるカテゴリに分類されます。Javaでは、トップレベルクラスの内部にクラスを定義することもできます。このような種類のクラスをネストクラスと呼びます。\nネストクラスは、他のクラスのメンバ（変数やメソッドと同様）です。また、ネストクラスと外部クラスに同じ名前を付けることはできません。\n\n●メソッドのコードブロック内で宣言されたネストクラスは、ローカルクラスとも呼ばれ、ブロックのスコープ内の任意のfinalなローカル変数にアクセスできる。\n●ネストクラスは、自身が外部クラスのメンバであるため、privateメンバを含めて外部クラスのメンバに制限なくアクセスできる。\n●staticなネストクラスは、staticなメンバやstaticイニシャライザを持つことができるが、ローカルクラスは持つことができない。\n●ネストクラスは、他のクラスと同様、かつ同じ意味で、abstractまたはfinalとして宣言できる。",
+      "codeBlocks": [
+        "class <外部クラス名> {\n  // 外部クラスの変数とメソッド\n  ...\n  class <ネストクラス名> {\n    // ネストクラスの変数とメソッド\n    ...\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-02-9-2-p02.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "9-2. ネストクラス",
+      "heading": "第8章 ラムダ式 - 非staticなネストクラスの使用例 (Sample8_1.java 前半)",
+      "text": "非staticなネストクラスの使用例（Sample8_1.java 前半）。外部クラスのインスタンス `mt` を使って `MyTopLevel.MyInner inner = mt.new MyInner();` のようにインスタンス化する。",
+      "codeBlocks": [
+        "public class Sample8_1 {\n  public static void main(String[] args) {\n    String ext = \"From external class\";\n    // 外部クラスのインスタンス化\n    MyTopLevel mt = new MyTopLevel();\n    // 外部クラスのメソッド呼び出し\n    mt.createNested();\n    // 外部クラスが持つネストクラスのインスタンス化\n    MyTopLevel.MyInner inner = mt.new MyInner();\n    // ネストクラスのメソッド呼び出し\n    inner.accessInner(ext);\n  }\n}\nclass MyTopLevel { // 外部クラス\n  private String top = \"From Top level class\";\n  MyInner minn = new MyInner();\n  public void createNested() {\n    // ネストクラスのメソッド呼び出し\n    minn.accessInner(top);\n  }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-02-9-2-p03.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "9-2. ネストクラス",
+      "heading": "第8章 ラムダ式 - 非staticなネストクラスの使用例 実行結果 (Sample8_1.java 後半)",
+      "text": "Sample8_1.java 後半および実行結果：\nFrom Top level class\nFrom external class",
+      "codeBlocks": [
+        "  // ネストクラスの定義\n  class MyInner {\n    public void accessInner(String st) {\n      System.out.println(st);\n    }\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-02-9-2-p04.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "9-2. ネストクラス",
+      "heading": "第8章 ラムダ式 - staticなネストクラスの使用例 (Sample8_2.java)",
+      "text": "staticなネストクラスの使用例（Sample8_2.java）。外部クラスをインスタンス化せずに `new MyTopLevelS.StaticNested()` で直接インスタンス化できる。\n\n○実行結果\nFrom Top level class\nFrom external class",
+      "codeBlocks": [
+        "public class Sample8_2 {\n  public static void main(String[] args) {\n    String ext = \"From external class\";\n    MyTopLevelS.gateToStatic();\n    MyTopLevelS.StaticNested sn =\n        new MyTopLevelS.StaticNested();\n    sn.accessStaticNested(ext);\n  }\n}\nclass MyTopLevelS {\n  private static String top = \"From top level class\";\n  public static void gateToStatic() {\n    StaticNested s = new StaticNested();\n    s.accessStaticNested(top);\n  }\n  // staticなネストクラスの定義\n  static class StaticNested {\n    public void accessStaticNested(String st) {\n      System.out.println(st);\n    }\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-02-9-2-p05.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "9-3. ローカルクラス",
+      "heading": "第8章 ラムダ式 - ローカルクラス",
+      "text": "ローカルクラスとは、あるクラスのメソッド内に定義したネストクラスのことです。\n特定のメソッドでしか使用されないクラスを定義する場合など、ローカルクラスを定義すると、コードの可読性が向上します。\n\n・ローカルクラスは、メソッド内で定義されるため、メソッド内でのみ有効になります。\n・ローカルクラスは外部クラスのメンバという扱いではないため、アクセス修飾子を付けることはできず、staticにすることもできません。\n・ローカルクラスで定義したメソッドの中から外部クラスのどの変数にもアクセス可能です。\n・ローカルクラスが定義されているメソッド内の変数や引数は、final指定されていなければアクセスできません。\n・JDK 8ではfinal指定が無くても値が変更されなければ事実上final（effectively final）とみなされ、ローカルクラスが定義されているメソッド内の変数や引数にもアクセスできるようになりました。ただし、その変数や引数が変更されるとコンパイルエラーとなります。",
+      "codeBlocks": [
+        "class <外部クラス名> {\n  void funcX(...) {\n    class <ネストクラス名> {\n      void funcX(...) { ... }\n    }\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-03-9-3-p01.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "9-3. ローカルクラス",
+      "heading": "第8章 ラムダ式 - ローカルクラスの使用例 (Sample8_3.java 前半)",
+      "text": "ローカルクラスの使用例（Sample8_3.java 前半）。外部クラスのフィールド `outerVal`、finalな引数 `param1`・変数 `x`、事実上finalな引数 `param2`・変数 `y` にローカルクラス `LocalInner` からアクセスしている。",
+      "codeBlocks": [
+        "public class Sample8_3 {\n  public static void main(String[] args) {\n    LocalOuter outer = new LocalOuter();\n    outer.method(\"param1\", \"param2\");\n  }\n}\nclass LocalOuter {\n  private String outerVal = \"outerVal\";\n  public void method(final String param1, String param2) {\n    final int x = 10;\n    int y = 20;\n    // ローカルクラスの定義\n    class LocalInner {\n      void method() {\n        System.out.println(\"outerVal : \" + outerVal);\n        System.out.println(\"x        : \" + x);\n        System.out.println(\"y        : \" + y);\n        System.out.println(\"param1   : \" + param1);\n        System.out.println(\"param2   : \" + param2);"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-03-9-3-p02.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "9-3. ローカルクラス",
+      "heading": "第8章 ラムダ式 - ローカルクラスの使用例 実行結果 (Sample8_3.java 後半)",
+      "text": "Sample8_3.java 後半および実行結果：\nouterVal : outerVal\nx        : 10\ny        : 20\nparam1   : param1\nparam2   : param2\n\n27行目や28行目のコメントアウトを外すとLocalInnerクラスのmethod()メソッド内でコンパイルエラーが発生します。事実上finalとみなせていた y や param2 の値が変更されたことで、finalとみなせなくなってしまうためです（一方、外部クラスのインスタンス変数 outerVal は変更してもエラーにならない）。",
+      "codeBlocks": [
+        "      }\n    }\n    LocalInner inner = new LocalInner();\n    inner.method();\n    outerVal = \"hello\"; // LocalOuterクラスのインスタンス変数は変更してもエラーが出ない\n    // y = 10; // ここのコメントを外すと18行目でコンパイルエラー\n    // param2 = \"hello\"; // ここのコメントを外すと21行目でコンパイルエラー\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-03-9-3-p03.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "9-4. 匿名クラス",
+      "heading": "第8章 ラムダ式 - 匿名クラス (Sample8_4.java 1/3)",
+      "text": "匿名クラスとは、名前を持たないネストクラスのことです。\nメソッド内でクラスを定義しつつ、そのままインスタンス化し利用します。\n\n構文：\nnew <クラス名>() { ... }\nnew <インタフェース名>() { ... }\n\n匿名クラスはあるクラスを1度だけ定義し、それ以降で定義・利用する必要がない場合に有効です。\n既存クラスのサブクラスか、インタフェースを実装するクラスとして定義します。",
+      "codeBlocks": [
+        "public class Sample8_4 {\n  public static void main(String[] args) {\n    // 外部クラスのオブジェクト生成\n    AnonymityOuter outer = new AnonymityOuter();\n    // 外部クラスメソッドから匿名クラスのオブジェクト生成\n    System.out.println(\"Create the Inner class object.\");\n    outer.makeTheInner();\n  }\n}\nclass AnonymitySuper {"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-04-9-4-p01.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "9-4. 匿名クラス",
+      "heading": "第8章 ラムダ式 - 匿名クラスの使用例 (Sample8_4.java 2/3)",
+      "text": "Sample8_4.java 2/3。AnonymitySuperをスーパークラスとした匿名クラスを定義し、display()メソッドをオーバーライドしている。",
+      "codeBlocks": [
+        "  private int i = 0;\n  public void display() {\n    System.out.println(\"This is MySuper Class.\");\n    System.out.println(\"i = \" + i);\n  }\n}\n// 外部クラス\nclass AnonymityOuter {\n  private int size = 5;\n  public void makeTheInner() {\n    // ローカル変数\n    String str = \"local variable\";\n    final String finalStr = \"final variable.\";\n    // AnonymitySuperをスーパークラスとした匿名クラスを定義\n    (new AnonymitySuper() {\n      // 匿名クラスのメソッド定義（オーバーライド）\n      public void display() {"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-04-9-4-p02.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "9-4. 匿名クラス",
+      "heading": "第8章 ラムダ式 - 匿名クラスの使用例 実行結果 (Sample8_4.java 3/3)",
+      "text": "Sample8_4.java 3/3 および実行結果：\nCreate the Inner class object.\nThis is Anonymous Class.\nfinalStr : final variable.\nsize     : 5\nstr : local variable\n\n※ローカル変数 str は final 指定ではないが、値が変更されていないため（事実上final）JDK 8以降は実行可能。",
+      "codeBlocks": [
+        "        System.out.println(\"This is Anonymous Class.\");\n        System.out.println(\"finalStr : \" + finalStr);\n        System.out.println(\"size     : \" + size);\n        // 以下はfinal指定ではないが、変数strの値が変更されていないため実行可能(JDK 8)\n        System.out.println(\"str : \" + str);\n      }\n    }).display(); // 匿名クラス内のメソッド呼び出し\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-04-9-4-p03.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "9-5. 関数型インタフェース",
+      "heading": "第8章 ラムダ式 - 関数型インタフェース",
+      "text": "関数型インタフェースとはインタフェースの一種で、抽象メソッドが1つだけ定義されています。\nstaticメソッドやdefaultメソッドが含まれていても構いません。また、Objectクラスに定義されているpublicメソッドがインタフェース内に抽象メソッドとして定義されていても構いません。\nOracleが提供しているjava.util.functionパッケージには多数の関数型インタフェースが定義されています。\n\njava.util.functionパッケージに定義されている関数型インタフェース（一部）：\n・Consumer<T>：単一の入力引数を受け取って結果を返さないオペレーションを表します。\n・Predicate<T>：1つの引数の述語（boolean値関数）を表します。\n・Supplier<T>：結果のサプライヤを表します。\n\nOracleのJava SE 8 Programmer I（日本語）のテスト内容チェックリストには「Predicate式を返す簡単なラムダ式を記述する」と書かれているため、Predicateインタフェースの使い方を押さえておくと良い。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-05-9-5-p01.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "9-6. ラムダ式",
+      "heading": "第8章 ラムダ式 - ラムダ式とPredicateインタフェース",
+      "text": "ラムダ式とは、Java 8から利用できるようになった記述方法です。ラムダ式で記述できるのは関数型インタフェースの形をしているものです。\njava.util.function.Predicate<T> インタフェースの抽象メソッドは `boolean test(T t);` 1つであり、他にも以下のdefaultメソッドやstaticメソッドが定義されている：\n・default Predicate<T> and(Predicate<? super T> other)：短絡論理積を表す合成述語を返す\n・static <T> Predicate<T> isEqual(Object targetRef)：Objects.equals(Object, Object)に従って等しいかテストする述語を返す\n・default Predicate<T> negate()：論理否定を表す述語を返す\n・default Predicate<T> or(Predicate<? super T> other)：短絡論理和を表す合成述語を返す\n・boolean test(T t)：指定された引数でこの述語を評価する",
+      "codeBlocks": [
+        "public interface Predicate<T> {\n  boolean test(T t);\n  // (省略)\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-06-9-6-p01.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "9-6. ラムダ式",
+      "heading": "第8章 ラムダ式 - ラムダ式の基本構文と使用例 (Sample8_5.java)",
+      "text": "関数型インタフェースをラムダ式で実装する基本構文：\n(引数の型名 抽象メソッドの引数名) -> {\n  処理内容;\n  return 戻り値;\n}\n\nlambda式を利用して実装した例（Sample8_5.java）の実行結果：\ntrue\nfalse",
+      "codeBlocks": [
+        "import java.util.function.*;\npublic class Sample8_5 {\n  public static void main(String[] args) {\n    Predicate<String> pre = (String t) -> {\n      return t.equals(\"Hello\");\n    };\n    System.out.println(pre.test(\"Hello\"));\n    System.out.println(pre.test(\"1\"));\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-06-9-6-p02.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "9-7. ラムダ式の省略記法",
+      "heading": "第8章 ラムダ式 - ラムダ式の省略記法①（引数の型名省略）",
+      "text": "ラムダ式には記述を省略する方法があります。\n・引数の型名を省略することが可能：` (抽象メソッドの引数名) -> { return 戻り値; } `\n・ただし、引数が2つ以上ある場合には、一部の引数の型名のみ省略することは不可能です。省略する場合は、すべての引数の型名を省略します。\n例：`(int a, b) -> { 処理内容 }` はコンパイルエラー。",
+      "codeBlocks": [
+        "// aの型名は省略せず、bの型名のみ省略しているのでエラー\n// (int a, b) -> {\n//   処理内容\n// }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-07-9-7-p01.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "9-7. ラムダ式の省略記法",
+      "heading": "第8章 ラムダ式 - ラムダ式の省略記法②（{}とreturnの同時省略）",
+      "text": "・処理内容がreturn文のみの場合、{}とreturnキーワードを同時に省略してもよい：\n  `(抽象メソッドの引数名) -> 戻り値;`\n・注意点として、処理がreturn文だけの場合でもreturnキーワードだけを省略したり、{}だけを省略することはできません。省略を行う場合、必ず{}とreturnの両方を省略する必要があります。\n  - `(抽象メソッドの引数名) -> { 戻り値; }` → returnが無いためエラー\n  - `(抽象メソッドの引数名) -> return 戻り値;` → {}が無いのにreturnがあるためエラー",
+      "codeBlocks": [
+        "// 省略OK:\n// (抽象メソッドの引数名) -> 戻り値;\n// エラー例1（{}があるのにreturnが無い）:\n// (抽象メソッドの引数名) -> { 戻り値; }\n// エラー例2（{}が無いのにreturnがある）:\n// (抽象メソッドの引数名) -> return 戻り値;"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-07-9-7-p02.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "9-7. ラムダ式の省略記法",
+      "heading": "第8章 ラムダ式 - ラムダ式の省略記法③（void・1行処理・引数の()省略）",
+      "text": "・戻り値が無い場合（戻り値がvoid型の場合）はreturn文を省略できる。\n・抽象メソッドの処理内容が1行だけの場合、{}は省略してもよい：`(抽象メソッドの引数名) -> 処理内容;`\n・引数が1つだけの場合、引数の部分の()は省略してもよい。その場合、型名は必ず省略する。（ただし、引数が2つ以上の場合や引数が無い場合は()の省略はできない。）\n  - `a, b -> { 処理内容 }` → 引数が2つ以上なのでエラー\n  - `int a -> { 処理内容 }` → ()を省略したのに型名を書いているのでエラー",
+      "codeBlocks": [
+        "// 引数が1つだけのとき()省略OK（型名も必ず省略）:\n// 抽象メソッドの引数名 -> { 処理内容; }\n// エラー例:\n// a, b -> { 処理内容 }\n// int a -> { 処理内容 }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-07-9-7-p03.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "9-7. ラムダ式の省略記法",
+      "heading": "第8章 ラムダ式 - ラムダ式の省略記法まとめと使用例 (Sample8_6.java)",
+      "text": "省略記法のまとめ：\n・{}があるときは、複数の処理を記述できる。戻り値を戻すためにはreturnキーワードが必須。\n・{}がないときは、1つの処理しか書けない。戻り値を戻す場合、returnキーワードは省略する。記述するとコンパイルエラー。\n・引数の型名は省略可能。省略する場合はすべての引数の型名を省略する。\n・引数が1つしかない場合、()を省略可能で、その場合は型名は必ず省略する。それ以外の場合は()は必ず書く。\n\nSample8_6.java の実行結果：\ntrue\nfalse",
+      "codeBlocks": [
+        "import java.util.function.*;\npublic class Sample8_6 {\n  public static void main(String[] args) {\n    // Predicate<String> pre = (String t) -> { return t.equals(\"Hello\"); };\n    Predicate<String> pre = t -> t.equals(\"Hello\");\n    System.out.println(pre.test(\"Hello\"));\n    System.out.println(pre.test(\"1\"));\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-07-9-7-p04.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "9-8. まとめ",
+      "heading": "第8章 ラムダ式 - 第8章のまとめ",
+      "text": "第8章のまとめ\n\n・ネストクラス － トップレベルクラスの中に定義されたクラスのこと。\n・匿名クラス － 名前を持たないネストクラス。使うときにその場で実装する。\n・関数型インタフェース － 抽象メソッドを1つだけ持っているインタフェースのこと。\n・ラムダ式 － 関数型インタフェースを実装するための方法のひとつ。\n・ラムダ式の省略記法 － ラムダ式を記述する際に可能な省略。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/09-lambda-expressions/09-08-9-8-p01.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "9-1. ポイント",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/09-lambda-expressions/09-01-9-1-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "9-2. ネストクラス",
+      "pageCount": 5,
+      "slides": [
+        "raw/java-silver/slides/09-lambda-expressions/09-02-9-2-p01.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-02-9-2-p02.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-02-9-2-p03.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-02-9-2-p04.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-02-9-2-p05.png"
+      ]
+    },
+    {
+      "sectionTitle": "9-3. ローカルクラス",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/09-lambda-expressions/09-03-9-3-p01.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-03-9-3-p02.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-03-9-3-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "9-4. 匿名クラス",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/09-lambda-expressions/09-04-9-4-p01.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-04-9-4-p02.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-04-9-4-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "9-5. 関数型インタフェース",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/09-lambda-expressions/09-05-9-5-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "9-6. ラムダ式",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/09-lambda-expressions/09-06-9-6-p01.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-06-9-6-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "9-7. ラムダ式の省略記法",
+      "pageCount": 4,
+      "slides": [
+        "raw/java-silver/slides/09-lambda-expressions/09-07-9-7-p01.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-07-9-7-p02.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-07-9-7-p03.png",
+        "raw/java-silver/slides/09-lambda-expressions/09-07-9-7-p04.png"
+      ]
+    },
+    {
+      "sectionTitle": "9-8. まとめ",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/09-lambda-expressions/09-08-9-8-p01.png"
+      ]
+    }
+  ],
+  "slideCount": 20,
+  "fullText": "9. ラムダ式\nネストクラス（非static・static）、メソッド内に定義するローカルクラス（アクセス修飾子・static不可、finalまたは事実上finalなローカル変数にアクセス可能）、名前を持たない匿名クラス（new クラス名/インタフェース名() {...}）を経て、Java 8で導入された関数型インタフェース（抽象メソッドが1つだけのインタフェース：Predicate<T>, Consumer<T>, Supplier<T>等）とラムダ式の基本構文・省略記法（型名省略は全引数まとめて、{}とreturnは両方同時に省略、引数1つのみ()省略可・型名も必ず省略）を学ぶ。",
+  "studyMeta": {
+    "summary": "Java 8で導入されたラムダ式を理解するための前提知識として、ネストクラス（非static/static）、ローカルクラス、匿名クラス、関数型インタフェース（Predicate/Consumer/Supplier等）を順に学ぶ単元です。さらに、ラムダ式の基本構文とJava Silver試験で頻出の省略記法ルール（型名省略・()省略・{}とreturnの同時省略）を正確に押さえます。",
+    "keyPoints": [
+      "ネストクラスは外部クラスのprivateメンバにもアクセス可能。非staticは `mt.new MyInner()`、staticは `new MyTopLevelS.StaticNested()` でインスタンス化する",
+      "ローカルクラスはメソッド内でのみ有効で、アクセス修飾子やstaticは付与不可。メソッド内のローカル変数・引数はfinalまたは事実上final（JDK 8以降）のみアクセス可能",
+      "匿名クラスは名前を持たないネストクラスで、`new クラス名/インタフェース名() { ... }` の形で定義と同時にインスタンス化する",
+      "関数型インタフェースは抽象メソッドが1つだけのインタフェース（default/staticメソッドやObjectクラスのpublicメソッドは含まれてよい）",
+      "java.util.functionの代表例：Predicate<T>（boolean test(T t)）、Consumer<T>（引数を受け取り戻り値なし）、Supplier<T>（結果を供給）",
+      "ラムダ式の型名省略：省略する場合はすべての引数の型名を省略する必要がある（一部だけ省略はエラー）",
+      "ラムダ式の{}とreturn：処理がreturn文1行のみのとき{}とreturnを両方同時に省略できる（片方だけの省略はエラー）",
+      "ラムダ式の()省略：引数が1つだけのとき()を省略できるが、その場合は型名も必ず省略する（引数0個・2個以上は()必須）"
+    ],
+    "terms": [
+      {
+        "term": "ネストクラス",
+        "meaning": "トップレベルクラスの内部に定義されたクラス。外部クラスのprivateメンバにもアクセスでき、非staticとstaticがある。"
+      },
+      {
+        "term": "ローカルクラス",
+        "meaning": "メソッド内に定義されたネストクラス。アクセス修飾子・staticは付けられず、finalまたは事実上finalなローカル変数・引数にアクセスできる。"
+      },
+      {
+        "term": "事実上final（effectively final）",
+        "meaning": "JDK 8以降、finalキーワードが無くても一度も値が変更されないローカル変数・引数はfinalとみなされ、ローカルクラスや匿名クラスから参照可能。"
+      },
+      {
+        "term": "匿名クラス",
+        "meaning": "名前を持たないネストクラス。`new クラス名() { ... }` や `new インタフェース名() { ... }` の形で定義と同時にインスタンス化する。"
+      },
+      {
+        "term": "関数型インタフェース",
+        "meaning": "抽象メソッドが1つだけ定義されているインタフェース。defaultメソッドやstaticメソッドはいくつ含まれていてもよい。"
+      },
+      {
+        "term": "Predicate<T>",
+        "meaning": "java.util.functionパッケージの関数型インタフェース。1つの引数を受け取りbooleanを返す抽象メソッド `boolean test(T t)` を持つ。"
+      },
+      {
+        "term": "Consumer<T> / Supplier<T>",
+        "meaning": "java.util.functionの関数型インタフェース。Consumer<T>は引数を受け取り結果を返さない操作、Supplier<T>は結果を供給する操作を表す。"
+      },
+      {
+        "term": "ラムダ式",
+        "meaning": "Java 8で導入された関数型インタフェースを簡潔に実装するための記法。基本形は `(型 引数) -> { 処理; return 戻り値; }`。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "関数型インタフェースの定義として正しいものはどれか？",
+        "choices": [
+          "A. メソッドを1つだけ持つインタフェース（default/staticメソッドも不可）",
+          "B. 抽象メソッドが1つだけ定義されているインタフェース（default/staticメソッドは複数可）",
+          "C. abstractクラスを継承したインタフェース",
+          "D. 引数が1つだけのメソッドを持つインタフェース"
+        ],
+        "answer": "B. 抽象メソッドが1つだけ定義されているインタフェース（default/staticメソッドは複数可）",
+        "explanation": "関数型インタフェースは抽象メソッドが1つだけのインタフェースです。defaultメソッドやstaticメソッド、Objectクラスのpublicメソッドは含まれていても構いません。"
+      },
+      {
+        "type": "選択",
+        "question": "次のラムダ式の記述のうち、コンパイルエラーになるものはどれか？",
+        "choices": [
+          "A. Predicate<String> p = (String t) -> { return t.equals(\"Hello\"); };",
+          "B. Predicate<String> p = (t) -> t.equals(\"Hello\");",
+          "C. Predicate<String> p = t -> t.equals(\"Hello\");",
+          "D. Predicate<String> p = String t -> t.equals(\"Hello\");"
+        ],
+        "answer": "D. Predicate<String> p = String t -> t.equals(\"Hello\");",
+        "explanation": "引数の `()` を省略できるのは引数が1つだけのときで、その場合は引数の型名も必ず省略する必要があります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "ラムダ式の処理内容がreturn文1行だけの場合、中括弧 `{}` と [ ____ ] キーワードは必ず両方同時に省略する必要がある。",
+        "answer": "return",
+        "explanation": "`{}` だけ、または `return` だけの片方省略はコンパイルエラーになります。"
+      },
+      {
+        "type": "選択",
+        "question": "メソッド内に定義するローカルクラスから、そのメソッド内のローカル変数 `y` にアクセスする場合のルールとして正しいものはどれか（JDK 8以降）？",
+        "choices": [
+          "A. どんなローカル変数でも自由に参照・変更できる",
+          "B. final指定されているか、値が変更されない（事実上final）変数であれば参照できる",
+          "C. static修飾子が付いたローカル変数のみ参照できる",
+          "D. ローカル変数には一切アクセスできない"
+        ],
+        "answer": "B. final指定されているか、値が変更されない（事実上final）変数であれば参照できる",
+        "explanation": "JDK 8以降はfinal指定がなくても値が変更されなければ事実上finalとみなされてアクセスできますが、値を変更するとコンパイルエラーになります。"
+      },
+      {
+        "type": "記述",
+        "question": "匿名クラスとラムダ式で、`Predicate<String>` の `test` メソッドを「引数が \"Hello\" と等しいか判定する」処理として最も短いラムダ式で記述せよ。",
+        "answer": "Predicate<String> pre = t -> t.equals(\"Hello\");",
+        "explanation": "引数が1つなので型名と `()` を省略し、処理がreturn文1行なので `{}` と `return` を同時に省略して `t -> t.equals(\"Hello\")` と書けます。"
+      }
+    ]
+  }
+}

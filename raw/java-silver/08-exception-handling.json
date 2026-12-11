@@ -1,0 +1,448 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    9
+  ],
+  "unitId": "8",
+  "unitTitle": "8. 例外処理",
+  "unitSlug": "08-exception-handling",
+  "fetchedAt": "2026-12-10T07:25:09.611Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "8-1. ポイント",
+      "heading": "第7章 例外処理 - この章のポイント",
+      "text": "第7章では、例外処理を学びます。\n例外処理は、アプリケーション実行中に予期せぬ現象を事前に制御しておくことです。\n\nポイント!!\n・例外とは\n・try - catchブロック\n・finallyブロック\n・throwsとthrow",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-01-8-1-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "8-2. 例外とは",
+      "heading": "第7章 例外処理 - Javaの例外の仕組み（例外とは）",
+      "text": "例外とは、アプリケーションの実行中に発生する予期せぬ現象です。\n例外が発生することを「例外がスローされる」といい、例外により、プログラムの標準の実行制御フローが変更されています。\nこのようなメカニズムの主なメリットは、以下の通りです。\n・プログラムの実行時に起こり得るエラーによって異常終了することを未然に防ぐこと\n・正常処理と異常処理に分離することにより可読性が向上する\n\n例外は、checked例外（チェック処理）とunchecked例外（非チェック処理）の2つに分けられます。\nchecked例外（チェック処理）は、データベースなどのJava実行環境以外での処理が原因で発生する例外のことです。この場合、例外処理を必ず行わなければなりません。\nunchecked例外（非チェック処理）は、実行中のプログラム内で起きうる処理が原因で発生する例外のことです。この場合の例外処理は、必須ではありません。\n\n[図解] 存在しないファイルにアクセスしようとしたプログラムに対し、ファイル側から矢印が返り「そんなファイルないよ!!」と例外が通知される様子。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-02-8-2-p01.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "8-3. Javaの例外ツリー",
+      "heading": "第7章 例外処理 - Javaの例外ツリー",
+      "text": "すべての例外クラスは階層ツリーにまとめられたクラスで表されます。\n例外クラスは、3種類に分類されています。\n\n[図解] 例外クラスの階層ツリー：\n・Throwableクラス（例外クラスのルートクラス）\n  ├ Errorクラス（unchecked例外・例外処理は任意）：Errorとそのサブクラス。アプリケーション側で処理できないエラー。\n  └ Exceptionクラス\n      ├ RuntimeExceptionクラス（unchecked例外・例外処理は任意）：RuntimeExceptionとそのサブクラス。配列要素数などのJVM内部で発生する例外クラスを継承。\n      └ その他（checked例外・例外処理は必須）：ExceptionのサブクラスのうちRuntimeExceptionおよびそのサブクラス以外のクラス。ファイルの有無などをチェックし例外処理は必須になる。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-03-8-3-java-p01.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "8-4. Javaの例外の仕組み",
+      "heading": "第7章 例外処理 - Javaでの例外の仕組み",
+      "text": "Throwableクラスは例外ツリーのルートで、Javaにおけるすべての例外の基本クラスです。\nErrorクラスはJVM（Java仮想マシン）で発生します。通常、Errorクラスは、アプリケーション実行時のメモリ不足などの致命的なエラーを表現します。\nExceptionクラスはThrowableクラスから直接派生するサブクラスです。例外とはアプリケーション実行時にこのクラスの中で内部エラーが発生した場合に例外処理コードを記述しておくことで異常終了を回避します。\nエラーの内容は数多く、ネットワークトラブルや配列の要素外にアクセスしてしまった場合、ファイルが指定したディレクトリに配置されていなかった場合などに発生します。\n\nただし、全ての例外処理に対し、必ず記述しなければいけない訳ではなく、処理した結果、発生する可能性のある例外のクラスが何かにより決定されます。\n・コンパイル時に例外処理が必須：チェックされる例外\n・実行時に発生する可能性が有り：実行時例外\n\n■チェックされる例外\n必ず例外処理をしなければならない例外のこと。例外処理はthrows句で宣言するかメソッドの本体内部でキャッチするか、またはその両方。\n\n■実行時例外\nRuntimeExceptionクラスの例外はプログラムのバグなどによって実行時に発生する例外。この場合、間違ったコードの結果発生するので正しいコードを作成する方が先決となります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-04-8-4-java-p01.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "8-4. Javaの例外の仕組み",
+      "heading": "第7章 例外処理 - 標準例外（表7-1 チェックされる例外と実行時例外のクラスの例）",
+      "text": "表7-1 チェックされる例外と実行時例外のクラスの例\n\n【Errorのサブクラス（実行時の例外・例外処理は任意）】\n・ExceptionInInitializerError：staticイニシャライザで予想外の処理が行われた場合に発生します。\n・StackOverflowError：アプリケーションでの再帰の回数が多すぎる場合に発生します。\n・NoClassDefFoundError：読み込もうとしたクラスファイルが見つからない場合に発生します。\n\n【RuntimeExceptionのサブクラス（実行時例外・例外処理は任意）】\n・ArrayIndexOutOfBoundsException：不正なインデックスで要素にアクセスしようとした場合に発生します。\n・ClassCastException：参照変数において間違ったキャストを行った場合に発生します。\n・IllegalArgumentException：メソッドの引数に不正なものを使用した場合に発生します。\n・IllegalStateException：メソッドの呼び出しが正しくない状態で行われた場合に発生します。\n・NullPointerException：nullが代入されている参照変数に対して、メソッド呼び出しなどを行った場合に発生します。\n・NumberFormatException：整数を表さない文字列を整数に変換しようとした場合などに発生します。\n・IndexOutOfBoundsException：配列などのインデックスが範囲外の場合に発生します。\n・ArithmeticException：ゼロで除算するなど算術計算で例外的条件になった場合に発生します。\n\n【RuntimeException以外のExceptionのサブクラス（チェックされる例外・例外処理は必須）】\n・IOException：入出力を行う場合に発生します。\n・ClassNotFoundException：クラス名を表す文字列を引数にメソッドを使用して、クラスを読み込もうとしたが、そのクラスファイルが見つからない場合に発生します。\n\nチェックされる例外は、例外を処理するためのコードを作成しなければなりません。実行時例外を処理するためのコードは任意です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-04-8-4-java-p02.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "8-5. 独自例外クラス",
+      "heading": "第7章 例外処理 - 独自例外クラスの定義",
+      "text": "独自で例外クラスを定義することも可能です。一般的には、Exceptionクラスを継承したpublicなクラスとして定義します。\n基本書式：【修飾子】 class クラス名 extends Exception {}\n\nExceptionクラスを継承することによって、スーパークラスのThrowableクラスが提供しているメソッドを引き継ぐことになります。Throwableクラスには例外からエラーメッセージを取り出すメソッド、エラーを追跡し発生箇所を特定するメソッドなどが提供されています。\n\n表7-2 Throwableクラスのメソッド\n・void printStackTrace()：エラーを追跡し発生箇所を特定します。\n・String getMessage()：エラーメッセージを出力します。",
+      "codeBlocks": [
+        "【修飾子】 class クラス名 extends Exception {}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-05-8-5-p01.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "8-6. try-catchブロック",
+      "heading": "第7章 例外処理 - tryブロックとcatchブロック",
+      "text": "例外の原因となる操作（メソッド）が実行されると、例外がスローされます。\nこの例外をキャッチして処理する場合は、tryブロックとcatchブロックを使います。\n\ntryブロックは例外が発生しそうな処理を囲みます。\ncatchブロックが実行されるのは対応するtryブロックの内側で発生した例外をキャッチする場合だけです。\nチェックされる例外では、対応するcatchブロックがなく（tryブロックのみ）、メソッドがthrows句（後述）を使って例外をスローもしていないと、コンパイルエラーになります。",
+      "codeBlocks": [
+        "try {\n  // 例外が発生する可能性がある文;\n  ...\n} catch (例外クラス 変数名) {\n  // 例外が発生したときに行う処理\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-06-8-6-try-catch-p01.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "8-6. try-catchブロック",
+      "heading": "第7章 例外処理 - try-catchブロックの使用例 (Sample7_1.java)",
+      "text": "tryブロックとcatchブロックの使用例（Sample7_1.java）\n\n○ Sample7_1.javaの実行結果\n発生した例外: java.lang.ArithmeticException: / by zero\nx - y: 15\n\nArithmeticExceptionとは0での除算等、計算で問題が発生した場合に投げられる例外です。\nRuntimeExceptionクラスのサブクラスであるため、明示的にcatchやthrows指定する必要はありません。",
+      "codeBlocks": [
+        "public class Sample7_1 {\n  public static void main(String[] args) {\n    int x = 15;\n    int y = 0;\n    try {\n      System.out.println(\"x / y: \" + x / y); // ArithmeticExceptionが発生します。\n      System.out.println(\"x * y: \" + x * y); // この処理は実行されません。\n    } catch (ArithmeticException ae) {\n      System.out.println(\"発生した例外: \" + ae);\n    }\n    System.out.println(\"x - y: \" + (x - y)); // try-catch範囲外なので実行されます\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-06-8-6-try-catch-p02.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "8-7. finallyブロック",
+      "heading": "第7章 例外処理 - finallyブロック",
+      "text": "例外が発生しても必ず実行したい処理を行う際に使用します。\n例）クリーンアップ処理でのリソース解放など\n\ntry-catchによる例外処理では、例外が発生しなければtryブロックの中の文が1行ずつ実行されcatchブロックに制御が移ることがありません。\nしかし、例外が発生するとtryブロック内の残りの文はスキップされ、catchブロックに制御が移ります。\nもし例外が発生してもしなくても、必ず行いたい処理がある場合、finallyブロックに記述するようにします。\n\nfinallyブロックの使用例（Sample7_2.java 前半）",
+      "codeBlocks": [
+        "finally {\n  // 必ず実行したい処理;\n  ...\n}",
+        "public class Sample7_2 {\n  public static void main(String[] args) {\n    int x = 15;\n    int y = 0;\n    try {\n      System.out.println(\"x / y: \" + x / y); // ArithmeticExceptionが発生します。\n      System.out.println(\"x * y: \" + x * y); // 実行されません"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-07-8-7-finally-p01.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "8-7. finallyブロック",
+      "heading": "第7章 例外処理 - finallyブロックの使用例と例外ケース (Sample7_2.java)",
+      "text": "Sample7_2.java 後半および実行結果：\n発生した例外: java.lang.ArithmeticException: / by zero\nfinallyブロック。必ず実行されます。\nx - y: 15\n\nfinallyブロックは実行されない場合もあります。\n・例外がfinallyブロックの内側で発生する\n・finallyブロックの実行前にSystem.exit()メソッドが呼び出される\n\n※System.exit()メソッドとは、現在実行しているJVM（Java仮想マシン）を終了させるSystemクラスのメソッドです。引数が0なら通常終了、0以外の引数なら異常終了とします。",
+      "codeBlocks": [
+        "    } catch (ArithmeticException ae) {\n      System.out.println(\"発生した例外: \" + ae);\n    } finally {\n      System.out.println(\"finallyブロック。必ず実行されます。 \");\n    }\n    System.out.println(\"x - y: \" + (x - y));\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-07-8-7-finally-p02.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "8-8. 複数のcatchブロック",
+      "heading": "第7章 例外処理 - 複数のcatchブロック",
+      "text": "複数のcatchブロックが定義されている場合、発生した例外と同じクラスもしくはそのスーパークラスがあるかないかを上から順に比較します。\nここでの注意点は、発生した例外をcatchブロックでキャッチする際にその例外クラスのスーパークラスでもキャッチできるということです。ただし、発生した例外ごとに適切な対応が異なる場合には不向きです。\n\ncatchブロックの規則：\n・特定の例外に対しては、実行制御が最初に検出した1つの関連するcatchブロックしか実行されない。\n・catchブロックで指定した例外クラス間に継承関係がある場合、記述する順番はサブクラスからとする。この規則から外れるとコンパイルエラーとなる。\n\n[図解] Throwable → Exception / Error、Exception → RuntimeException / IOExceptionなど、RuntimeException → IndexOutOfBoundsException / NullPointerException の階層図と、下（サブクラス）から上（スーパークラス）へ向かう矢印で「catchはサブクラスからスーパークラスに向かって順番に行うこと」を示している。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-08-8-8-catch-p01.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "8-8. 複数のcatchブロック",
+      "heading": "第7章 例外処理 - 複数のcatchブロックの使用例 (Sample7_3.java)",
+      "text": "複数のcatchブロックの使用例（Sample7_3.java）。\nArithmeticException、ArrayIndexOutOfBoundsException（サブクラス）、IndexOutOfBoundsException（スーパークラス）の順にcatchブロックを記述している。",
+      "codeBlocks": [
+        "public class Sample7_3 {\n  public static void main(String[] args) {\n    int[] x = { 0, 1, 2, 3, 4 };\n    try {\n      System.out.println(\"x[6]: \" + x[6]);\n      System.out.println(\"x[3]: \" + x[3]);\n    } catch (ArithmeticException ae) { // 算術演算の例外\n      System.out.println(\"発生した例外: \" + ae);\n    } catch (ArrayIndexOutOfBoundsException oe) {\n      // 配列の例外（要素数やインデックスが負など）\n      System.out.println(\"Array index out of bound! \");\n    } catch (IndexOutOfBoundsException ie) { // 配列などで範囲外である\n      System.out.println(\"Some kind of index out of bound! \");\n    } finally {\n      System.out.println(\"Finally block must be executed!\");\n    }\n    System.out.println(\"x[0]: \" + x[0]);\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-08-8-8-catch-p02.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "8-8. 複数のcatchブロック",
+      "heading": "第7章 例外処理 - 複数のcatchブロック 実行結果",
+      "text": "○ Sample7_3.javaの実行結果\nArray index out of bound!\nFinally block must be executed!\nx[0]: 0",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-08-8-8-catch-p03.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "8-9. throws",
+      "heading": "第7章 例外処理 - throwsキーワードの使用方法",
+      "text": "プログラムの中では、各メソッドの中でそれぞれ例外処理をするのではなく、メソッドの呼び出し元に例外処理を任すことができます。さらにtry-catchが各メソッドで同じ例外（重複）をさせないプログラムコードを記述するときにも使われます。\n使用するキーワードがthrowsです。\n\nメソッド内の処理によって複数の例外が発生する可能性があれば、throwsキーワードの後にクラス名をカンマ（,）区切りで記述します。\n注意点としては、メソッドで例外を宣言しても、そのメソッドから必ず例外が発生しなくてはならないわけではない点です。しかし、チェックされる例外、もしくは明示的に例外をスローする場合は宣言しなければなりません。\n\nメソッドが呼び出す別のメソッドがチェックされる例外をスローする場合は、呼び出し側のメソッドでチェックされる例外を「逃れる」か「キャッチする」かのいずれかを行います。\n・例外を逃れる：メソッド本体内部にはtry-catchブロックがないという意味（throwsで呼び出し元へ転送）\n・例外をキャッチする：メソッド本体内部にtry-catchブロックがあるという意味",
+      "codeBlocks": [
+        "【修飾子】 戻り値の型 メソッド名 (引数リスト) throws 例外クラス1, 例外クラス2 {\n  // 処理\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-09-8-9-throws-p01.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "8-9. throws",
+      "heading": "第7章 例外処理 - throwsの転送ルール",
+      "text": "以下のコードでは、callingMethod() メソッドはIOException の宣言もキャッチもしないにも関わらず、IOExceptionをスローする記述がある為に、コンパイルエラーとなります。\n\nこの問題の1つの修正方法としては、1行目を `void callingMethod() throws IOException {` に変更する方法があります。\nそうすると、5行目で発生したIOExceptionはcallingMethod()メソッド側に転送され、さらにcallingMethod()メソッドの呼び出し元へIOExceptionを転送します。\n\nメソッドがスローする可能性がある例外はすべて、throwsキーワードを使って宣言しなければなりません。\nメソッドが呼び出す別のメソッドが例外をスローする場合、呼び出し元のメソッドはその例外をキャッチするかスローするか、またはその両方を行わなければなりません。",
+      "codeBlocks": [
+        "void callingMethod() throws IOException {\n  calledMethod();\n}\nvoid calledMethod() throws IOException {\n  throw new IOException();\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-09-8-9-throws-p02.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "8-10. throw",
+      "heading": "第7章 例外処理 - throwキーワード",
+      "text": "例外オブジェクトを作成し、例外を明示的に発生させたい（スローしたい）ときはthrowキーワードを使用します。\nthrowキーワードは例外クラスや独自例外クラスのどちらも任意の場所でスローすることができます。\n\n構文：\nthrow new <例外クラス名>();\nthrow 例外オブジェクト;",
+      "codeBlocks": [
+        "throw new IOException();",
+        "IOException e = new IOException();\nthrow e;"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-10-8-10-throw-p01.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "8-10. throw",
+      "heading": "第7章 例外処理 - throwキーワードの使用例 (Sample7_4.java 前半)",
+      "text": "throwキーワードの使用例（Sample7_4.java）。doubleDivideメソッド内で y == 0.0 のときに `throw new ArithmeticException(\"数字は0では割れません。 \");` で明示的に例外をスローしている。",
+      "codeBlocks": [
+        "public class Sample7_4 {\n  public static void main(String[] args) {\n    double x = 15.0;\n    double y = 0.0;\n    try {\n      Sample7_4 obj = new Sample7_4();\n      double z = obj.doubleDivide(x, y);\n      System.out.println(\"x / y: \" + z);\n    } catch (ArithmeticException ae) {\n      System.out.println(\"----発生した例外----\");\n      System.out.println(ae);\n    }\n    System.out.println(\"x - y: \" + (x - y));\n  }\n  double doubleDivide(double x, double y) {\n    if (y == 0.0) {\n      throw new ArithmeticException( // 例外のオブジェクトを作成します。\n        \"数字は0では割れません。 \");\n    } else {"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-10-8-10-throw-p02.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "8-10. throw",
+      "heading": "第7章 例外処理 - throwキーワードの使用例 実行結果 (Sample7_4.java 後半)",
+      "text": "Sample7_4.java 後半および実行結果：\n----発生した例外----\njava.lang.ArithmeticException: 数字は0では割れません。\nx - y: 15.0",
+      "codeBlocks": [
+        "      return x / y;\n    }\n  }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-10-8-10-throw-p03.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "8-11. ライブラリ利用時の注意",
+      "heading": "第7章 例外処理 - ライブラリ利用時の注意",
+      "text": "使用するクラスによっては、例外処理の必須または任意かを判断することができます。\n\n表7-3 ライブラリで提供されているコンストラクタ・メソッド\n・(java.io) FileReaderクラスのコンストラクタ → FileNotFoundException（例外処理：必須）：ファイルを読み込むときに使用するコンストラクタです。このExceptionはRuntimeExceptionをスーパークラスに持たないため例外処理が必須です。\n・(java.lang) Integerクラスのメソッド `public static int parseInt(String s)` → NumberFormatException（例外処理：任意）：整数を表す文字列をint型に変換するときに使用するメソッドです。\n・(java.lang) Stringクラスのメソッド `public String repeat(int count)` → IllegalArgumentException（例外処理：任意）：文字列の内容を指定回数繰り返すときに使用するメソッドです。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-11-8-11-p01.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "8-12. 例外の宣言",
+      "heading": "第7章 例外処理 - オーバーライドするメソッドでの例外の宣言",
+      "text": "クラスはスーパークラスから継承したメソッドをオーバーライドできますが、その場合は、throwsで指定できる例外クラスに制限が課せられます。\nサブクラスでスーパークラスのメソッドをオーバーライドする場合、元のメソッドがスローする例外（②）かそのサブクラス（①）でなければなりません。\n\n[図解] スーパークラスの `メソッドA() throws 例外クラスX` に対し、サブクラスでは ①`throws 例外クラスXのサブクラス`、②`throws 例外クラスX`、③`throwsなし` の3パターンが許可される。\n\nthrowsの使用にあたってのルール：\n・throwsは、スーパークラスのメソッドに指定した例外クラスとそのサブクラスに指定できます。\n・RuntimeExceptionクラスとRuntimeExceptionのサブクラスは制約なしにthrowsに指定できます。\n・スーパークラスのメソッドにthrowsがあっても、throwsを記述しなくても可能です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-12-8-12-p01.png"
+    },
+    {
+      "pageNumber": 21,
+      "sectionTitle": "8-12. 例外の宣言",
+      "heading": "第7章 例外処理 - オーバーライドするメソッドでの例外の使用例 (Sample7_5.java 前半)",
+      "text": "オーバーライドするメソッドでの例外の使用例（Sample7_5.java 前半）。\n親クラスの `someMethod() throws IOException` に対して、同じ `IOException`（OK）、`throws` なし（OK）、サブクラスの `EOFException, FileNotFoundException`（OK）の例。",
+      "codeBlocks": [
+        "import java.io.*;\nclass Sample7_5 {\n  // オーバーライド対象メソッド\n  // IOExceptionをthrowsしていることに注意する\n  public void someMethod() throws IOException {}\n}\nclass Sample7_5_1 extends Sample7_5 {\n  // スーパークラスと同じIOExceptionをthrowsしているのでOK\n  public void someMethod() throws IOException {}\n}\nclass Sample7_5_2 extends Sample7_5 {\n  // throwsをしていないのでOK\n  public void someMethod() {}\n}\nclass Sample7_5_3 extends Sample7_5 {\n  // EOFExceptionとFileNotFoundExceptionはIOExceptionのサブクラスであるためOK\n  public void someMethod() throws EOFException, FileNotFoundException {}\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-12-8-12-p02.png"
+    },
+    {
+      "pageNumber": 22,
+      "sectionTitle": "8-12. 例外の宣言",
+      "heading": "第7章 例外処理 - オーバーライドするメソッドでの例外の使用例 (Sample7_5.java 後半)",
+      "text": "Sample7_5.java 後半。\n継承関係のない `ClassNotFoundException`（NG）、スーパークラスの `Exception`（NG）、`IOException, ClassNotFoundException`（NG）、および実行時例外の `RuntimeException`（OK）の例。",
+      "codeBlocks": [
+        "class Sample7_5_4 extends Sample7_5 {\n  // ClassNotFoundExceptionはIOExceptionと継承関係がないためNG\n  public void someMethod() throws ClassNotFoundException {}\n}\nclass Sample7_5_5 extends Sample7_5 {\n  // ExceptionはIOExceptionのスーパークラスであるためNG\n  public void someMethod() throws Exception {}\n}\nclass Sample7_5_6 extends Sample7_5 {\n  // ClassNotFoundExceptionはIOExceptionと継承関係がないためNG\n  public void someMethod() throws IOException, ClassNotFoundException {}\n}\nclass Sample7_5_7 extends Sample7_5 {\n  // 実行時例外は許可\n  public void someMethod() throws RuntimeException {}\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-12-8-12-p03.png"
+    },
+    {
+      "pageNumber": 23,
+      "sectionTitle": "8-12. 例外の宣言",
+      "heading": "第7章 例外処理 - 例外処理のマルチキャッチ",
+      "text": "JavaSE 7 から、複数の例外をまとめてキャッチする「マルチキャッチ」が可能となりました。\nひとつのcatchブロックで各例外を「|」（パイプ）区切ることによって複数の例外をキャッチすることが可能です。\n\nただし、継承関係がある例外クラスを列記することはできません。\n※IOException と FileNotFoundException は継承関係にあるため、`|` で列記するとコンパイルエラーとなります。",
+      "codeBlocks": [
+        "public class Sample {\n  public static void main(String args[]) {\n    try {\n      System.out.println( 10 / 0 );              // ArithmeticException 発生\n      FileReader rf = new FileReader(\"aaa\");   // FileNotFoundException 発生\n    } catch (FileNotFoundException | ArithmeticException e) {\n      System.out.println(e.getMessage());\n    }\n  }\n}",
+        "try {\n  // 途中省略\n} catch (FileNotFoundException | IOException | ArithmeticException e) {  } // コンパイルエラー"
+      ],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-12-8-12-p04.png"
+    },
+    {
+      "pageNumber": 24,
+      "sectionTitle": "8-13. まとめ",
+      "heading": "第7章 例外処理 - 第7章のまとめ",
+      "text": "第7章のまとめ\n\n・例外 － アプリケーションの実行中に発生する予期せぬ現象のこと。\n・try - catchブロック － 例外が発生しそうな処理を事前に囲み、回避処理を行う方法。\n・finallyブロック － 例外処理を行っても必ず実行する処理を記述するところ。\n・throwsキーワード － 重複した例外処理をさせないためのキーワード。\n・throwキーワード － 例外処理を行わせるためのキーワード。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/08-exception-handling/08-13-8-13-p01.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "8-1. ポイント",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-01-8-1-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-2. 例外とは",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-02-8-2-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-3. Javaの例外ツリー",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-03-8-3-java-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-4. Javaの例外の仕組み",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-04-8-4-java-p01.png",
+        "raw/java-silver/slides/08-exception-handling/08-04-8-4-java-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-5. 独自例外クラス",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-05-8-5-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-6. try-catchブロック",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-06-8-6-try-catch-p01.png",
+        "raw/java-silver/slides/08-exception-handling/08-06-8-6-try-catch-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-7. finallyブロック",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-07-8-7-finally-p01.png",
+        "raw/java-silver/slides/08-exception-handling/08-07-8-7-finally-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-8. 複数のcatchブロック",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-08-8-8-catch-p01.png",
+        "raw/java-silver/slides/08-exception-handling/08-08-8-8-catch-p02.png",
+        "raw/java-silver/slides/08-exception-handling/08-08-8-8-catch-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-9. throws",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-09-8-9-throws-p01.png",
+        "raw/java-silver/slides/08-exception-handling/08-09-8-9-throws-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-10. throw",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-10-8-10-throw-p01.png",
+        "raw/java-silver/slides/08-exception-handling/08-10-8-10-throw-p02.png",
+        "raw/java-silver/slides/08-exception-handling/08-10-8-10-throw-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-11. ライブラリ利用時の注意",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-11-8-11-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-12. 例外の宣言",
+      "pageCount": 4,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-12-8-12-p01.png",
+        "raw/java-silver/slides/08-exception-handling/08-12-8-12-p02.png",
+        "raw/java-silver/slides/08-exception-handling/08-12-8-12-p03.png",
+        "raw/java-silver/slides/08-exception-handling/08-12-8-12-p04.png"
+      ]
+    },
+    {
+      "sectionTitle": "8-13. まとめ",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/08-exception-handling/08-13-8-13-p01.png"
+      ]
+    }
+  ],
+  "slideCount": 24,
+  "fullText": "8. 例外処理\nJavaの例外はThrowableをルートとし、Error・RuntimeException（unchecked例外・処理任意）とその他のException（checked例外・処理必須）に分類される。例外処理にはtry-catch-finallyブロック、複数catch（サブクラスから先に記述）、マルチキャッチ（継承関係のあるクラスは列記不可）、呼び出し元へ転送するthrows、明示的に例外を発生させるthrowを使用する。オーバーライド時のthrowsは親メソッドと同じ例外・そのサブクラス・省略・RuntimeException系のみ許可される。",
+  "studyMeta": {
+    "summary": "Javaにおける例外の仕組みと階層構造（Throwable、Error、Exception、RuntimeException）およびchecked例外とunchecked例外の違いを学ぶ単元です。try-catch-finallyブロック、複数catchの記述順、throws/throwの使い方、オーバーライド時のthrows制約、Java SE 7以降のマルチキャッチまで、Java Silver試験で頻出のルールを網羅します。",
+    "keyPoints": [
+      "例外クラスのルートはThrowableで、Error・RuntimeException系はunchecked例外（処理任意）、それ以外のException系はchecked例外（処理必須）",
+      "代表的な標準例外：Error系（StackOverflowError等）、RuntimeException系（NullPointerException, ArithmeticException, ArrayIndexOutOfBoundsException等）、checked系（IOException, ClassNotFoundException等）",
+      "try-catchで例外を捕捉し、finallyブロックには例外発生の有無にかかわらず必ず実行したい処理（リソース解放等）を記述する（ただしSystem.exit()呼出時などは実行されない）",
+      "複数のcatchブロックで継承関係がある場合は、必ずサブクラスからスーパークラスの順に記述する（逆順はコンパイルエラー）",
+      "throwsはメソッド宣言に記述して例外処理を呼び出し元に委譲し、throwはメソッド内で例外オブジェクトを明示的にスローする",
+      "オーバーライド時のthrowsは、親メソッドと同じ例外・そのサブクラス・throwsなし・RuntimeException系のみ許可（親より広いchecked例外や無関係なchecked例外はNG）",
+      "マルチキャッチ（catch (A | B e)）では、継承関係のある例外クラス同士を | で列記するとコンパイルエラーになる"
+    ],
+    "terms": [
+      {
+        "term": "Throwable",
+        "meaning": "Javaのすべての例外・エラークラスのルート（基底）クラス。printStackTrace()やgetMessage()を提供する。"
+      },
+      {
+        "term": "checked例外（チェックされる例外）",
+        "meaning": "RuntimeException以外のExceptionのサブクラス（IOException, FileNotFoundException等）。コンパイル時にtry-catchまたはthrowsが必須。"
+      },
+      {
+        "term": "unchecked例外（非チェック例外）",
+        "meaning": "ErrorおよびRuntimeExceptionとそのサブクラス。例外処理の記述は任意。"
+      },
+      {
+        "term": "RuntimeException（実行時例外）",
+        "meaning": "NullPointerException, ArithmeticException, ArrayIndexOutOfBoundsException, ClassCastException, NumberFormatExceptionなどの基底クラス。"
+      },
+      {
+        "term": "try-catchブロック",
+        "meaning": "例外が発生し得る処理をtryで囲み、発生した例外をcatchで捕捉して回避処理を行う構文。"
+      },
+      {
+        "term": "finallyブロック",
+        "meaning": "例外発生の有無にかかわらず必ず実行されるブロック。リソース解放などに使う（System.exit()時は実行されない）。"
+      },
+      {
+        "term": "throws",
+        "meaning": "メソッド宣言に記述し、メソッド内で発生し得る例外の処理を呼び出し元へ委譲（転送）するキーワード。"
+      },
+      {
+        "term": "throw",
+        "meaning": "メソッド内で `throw new 例外クラス();` のように明示的に例外オブジェクトをスローするキーワード。"
+      },
+      {
+        "term": "マルチキャッチ",
+        "meaning": "Java SE 7以降で導入された、1つのcatchブロックで `|`（パイプ）区切りで複数例外を捕捉する構文。継承関係のある例外は併記不可。"
+      },
+      {
+        "term": "printStackTrace() / getMessage()",
+        "meaning": "Throwableクラスが提供するメソッド。printStackTrace()は発生箇所の追跡情報を出力し、getMessage()はエラーメッセージを返す。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "次の例外クラスのうち、コンパイル時に例外処理（try-catch または throws）が必須である「チェックされる例外（checked例外）」はどれか？",
+        "choices": [
+          "A. NullPointerException",
+          "B. ArithmeticException",
+          "C. IOException",
+          "D. StackOverflowError"
+        ],
+        "answer": "C. IOException",
+        "explanation": "IOExceptionはRuntimeException以外のExceptionのサブクラスであり、checked例外です。A・BはRuntimeException系、DはError系のためunchecked例外です。"
+      },
+      {
+        "type": "選択",
+        "question": "複数のcatchブロックを記述する際、継承関係にある例外クラス（例：ArrayIndexOutOfBoundsException と IndexOutOfBoundsException）の正しい記述順はどれか？",
+        "choices": [
+          "A. スーパークラスを先に、サブクラスを後に記述する",
+          "B. サブクラスを先に、スーパークラスを後に記述する",
+          "C. どちらの順番でもコンパイルできる",
+          "D. 継承関係のある例外は複数catchに記述できない"
+        ],
+        "answer": "B. サブクラスを先に、スーパークラスを後に記述する",
+        "explanation": "catchは上から順に評価されるため、スーパークラスを先に書くとサブクラスのcatchに到達できずコンパイルエラーになります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "try-catch-finally構造において、finallyブロックの実行前に [ ____ ] メソッドが呼び出された場合は、finallyブロックは実行されない。",
+        "answer": "System.exit()",
+        "explanation": "System.exit()はJVM自体を終了させるため、後続のfinallyブロックは実行されません。"
+      },
+      {
+        "type": "選択",
+        "question": "スーパークラスのメソッド `public void someMethod() throws IOException` をサブクラスでオーバーライドするとき、コンパイルエラーになる宣言はどれか？",
+        "choices": [
+          "A. public void someMethod() {}",
+          "B. public void someMethod() throws FileNotFoundException {}",
+          "C. public void someMethod() throws RuntimeException {}",
+          "D. public void someMethod() throws Exception {}"
+        ],
+        "answer": "D. public void someMethod() throws Exception {}",
+        "explanation": "オーバーライド時は親メソッドの例外（IOException）と同じかサブクラス（FileNotFoundException）、throws省略、またはRuntimeException系のみ許可されます。スーパークラスであるExceptionはNGです。"
+      },
+      {
+        "type": "記述",
+        "question": "マルチキャッチで `catch (FileNotFoundException | IOException e)` と記述するとコンパイルエラーになる理由を簡潔に述べよ。",
+        "answer": "FileNotFoundExceptionとIOExceptionは継承関係にあるため、マルチキャッチで列記できないから。",
+        "explanation": "マルチキャッチ（`|` 区切り）では、継承関係にある例外クラスを並べて記述することは禁止されています。"
+      }
+    ]
+  }
+}

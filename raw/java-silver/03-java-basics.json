@@ -1,0 +1,762 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    1
+  ],
+  "unitId": "3",
+  "unitTitle": "3. Java基礎",
+  "unitSlug": "03-java-basics",
+  "fetchedAt": "2026-12-10T07:00:14.368Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "3-1. ポイント",
+      "heading": "第2章 Java基礎 — ポイント",
+      "text": "この章のポイント\n第2章ではJavaの概要や基本的なプログラムの構造を学んでいきます。\nポイント!!\n・Javaの概要（-JVM）\n・プログラム実行の流れ\n・Javaプログラムの構造（-コメント / -リテラル / -識別子、予約語 / -変数、演算子、文字列）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-01-3-1-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "3-2. Javaの概要",
+      "heading": "第2章 Java基礎 — Javaの概要",
+      "text": "■Javaの概要\nSun MicroSystems社（2010/01にOracle社が買収）が開発したプログラミング言語です。\n特徴としては以下の3つがあります。\n・プログラムとOSとの間に依存性がない\n・JVM（Java仮想マシン）上で実行する\n・オブジェクト指向に適している\n\n作成したプログラム（ソースコード）は、OS毎に用意しそのメモリ上で実行できるように作成する必要がありました。\n[図解] 従来はWindows用プログラム・Linux用プログラムをそれぞれコンパイルして各OS向けの実行ファイルを作成していた。\n上の図のようにOSの形が違うためその形に合わせたプログラムを作成していました。しかし、JavaはどのOSでも1つのプログラムで実行することができます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-02-3-2-java-p01.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "3-2. Javaの概要",
+      "heading": "第2章 Java基礎 — Javaの概要",
+      "text": "■Javaの概要\nまず、プログラムをコンパイルするとJavaバイトコードという中間形式のソースコードに変換されます。そこから各OSにインストールされたJVM（Java仮想マシン）が解釈してJavaバイトコードを実行します。\n\n[図解] プログラム → コンパイラ → Javaバイトコード（中間形式）→ 各OS上のJVMが違いを吸収し、1つの実行ファイルで動作できる。\nJVMがOSの違いを吸収し、1つの実行ファイルで動作できるようにしてくれます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-02-3-2-java-p02.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "3-2. Javaの概要",
+      "heading": "第2章 Java基礎 — Javaの概要",
+      "text": "■Javaの概要\n○ JRE（Java Runtime Environment）\nJREとは、Oracle社が配布しているJavaプログラムの実行環境のランタイムライブラリ（実行時ライブラリ）のことです。Javaで作成されたプログラムを実行するために必要なJVM（Java仮想マシン）やクラスライブラリが含まれています。\nしかし、コンパイラやデバッガなどは付属されていません。JDKをインストールするとJREもインストールされます。\n\n○ コンパイル\nJavaのプログラムを実行するためのコードに変換する作業のことをいいます。（詳しくは後述）\n\n○ コンパイラ\nコンパイルをするソフトウェアのことを指します。\n\n○ Java API\nJava言語が提供するライブラリ（言語規約）のことです。（詳しくは第6章で説明します。）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-02-3-2-java-p03.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "3-3. プログラム実行の流れ",
+      "heading": "第2章 Java基礎 — プログラム実行の流れ",
+      "text": "■プログラム実行の流れ\n人が、コンピュータを使用して何か作業する際には、プログラムを作成して指示を与えます。\nここでは、Java言語によるプログラムの作成から、実行までの一連の流れを説明します。\n\n[図解] プログラムを作成 → コンパイル → クラスファイルの生成 → プログラムの実行\n\nなお、プログラムのコンパイルや実行を行う環境には、CUIのコマンドプロンプトやGUIの開発ツールなどがあります。\nここでは、コマンドプロンプト（Windows）を使用したコンパイルおよび、実行方法について説明していきます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-03-3-3-p01.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "3-4. プログラム作成",
+      "heading": "第2章 Java基礎 — プログラム作成",
+      "text": "1. プログラム作成\nJava言語でのプログラミングでは、任意のテキストエディタを使用して作成します。\nプログラムが書かれたファイルをソースファイルといいます。\nこのソースファイルは、レイアウトの情報や修飾情報を持たない、純粋に文字のみで構成されるプレーンテキストで保存しなくてはなりません。\nこのファイルを保存するときに、ファイル名の拡張子を「.java」とします。\n\n2. コンパイル\nソースファイルは、あくまでもJava言語の文法に則って、人に解るように書かれたものです。\nコンピュータは、2進数（0と1のみ）の機械語しか理解する事ができません。\nそこで、ソースファイルをコンピュータが理解できるものに変換しなければなりません。この作業をコンパイルといいます。\nコンパイルは、javac コマンドを使用して行います。\njavacコマンドの構文は以下の通りです。\n指定するソースファイルの名前は、大文字と小文字を区別します。また、必ず、拡張子の.javaを指定してください。",
+      "codeBlocks": [
+        "javac ソースファイル名.java"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-04-3-4-p01.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "3-4. プログラム作成",
+      "heading": "第2章 Java基礎 — コンパイル",
+      "text": "コンパイルの例\n① コマンドプロンプトを開き、ソースプログラムが置いてある場所に移動しましょう。\n「C:\\」は今いるディレクトリ（場所）です。そこから「C:\\ocjp」に移動します。\n② ソースプログラムをコンパイルします。クラスファイルを生成します。\n[図解] ソースファイル → コンパイル → クラスファイル → コンピュータ（0と1で解釈して「こんにちは」を表示）\n③ コンパイルエラーが表示されなければ完了です。",
+      "codeBlocks": [
+        "cd C:\\ocjp",
+        "javac Sample2_1.java"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-04-3-4-p02.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "3-4. プログラム作成",
+      "heading": "第2章 Java基礎 — クラスファイルの生成",
+      "text": "3. クラスファイルの生成\n「2.」の例の時、コンパイルが成功するとソースファイルが保存されていた場所に Sample2_1.class という名前のファイルが生成されます。この生成ファイルはクラスファイルといいます。\nクラスファイルは、コンピュータが理解できるものにソースファイルを変換したものです。\nコンパイル実行時、ソースファイル内のプログラムに入力ミス等があると、どのようなエラーがあったかエラーメッセージが、表示されます。これをコンパイルエラーといいます。\nコンパイルエラーが起こったときは、ソースファイルを修正した上、もう一度、コンパイルしなおす必要があります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-04-3-4-p03.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "3-4. プログラム作成",
+      "heading": "第2章 Java基礎 — プログラムの実行",
+      "text": "4. プログラムの実行\nプログラムの実行には、java コマンド を使用して行います。\njavaコマンドの構文は以下の通りです。\n指定するクラスファイルの名前は、大文字と小文字を区別します。また、拡張子の.class を指定する必要はありません。\n\n[図解] 実行例：\nC:\\>cd C:\\ocjp（クラスファイルが保存されている場所まで移動）\nC:\\ocjp>java Sample2_1（プログラムを実行する）\nHello!!（プログラムの実行結果が表示）\n\nJava言語で作成したクラスファイルは、今回の例のようにWindowsの環境で作成したものでも再度コンパイルせずに他のOS上でも実行が可能です。",
+      "codeBlocks": [
+        "java クラス名",
+        "java Sample2_1"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-04-3-4-p04.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "3-5. プログラムの構造",
+      "heading": "第2章 Java基礎 — プログラムの構造",
+      "text": "■Javaプログラムの構造\nJava言語ではプログラムを書くときは、Java言語で決められた文法に従って記述していく必要があります。\n下の図2-1は、ディスプレイに Hello!! と表示するプログラムの例です。\n[図解] 図2-1 プログラム全体像：外側の `public class Sample2_1 { ... }` がクラスブロック（クラス名: Sample2_1）、内側の `public static void main(String[] args) { ... }` がメソッドブロック（メソッド名: main）。",
+      "codeBlocks": [
+        "public class Sample2_1 {\n    public static void main(String[] args) {\n        System.out.println(\"Hello!!\");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-05-3-5-p01.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "3-6. 記号",
+      "heading": "第2章 Java基礎 — 記号一覧",
+      "text": "■記号\nプログラムを作成する際に、様々な記号を使用します。記号の名称と主な用途を確認します。\n\n表2-1 記号一覧\n| 記号 | 読み方 | 用途 |\n|---|---|---|\n| ( ) | 括弧 | キャスト、引数 |\n| { } | 中括弧 | クラスブロック、メソッドブロック |\n| < > | 山括弧 | ジェネリックス |\n| [ ] | かぎ括弧 | 配列の要素、インデックス |\n| ; | セミコロン | 処理の末尾に付ける |\n| : | コロン | ラベル、switch文のcase部分 |\n| . | ドット、ピリオド | メソッドの呼び出し |\n| , | カンマ | 引数、配列の要素等を複数記述する際の区切り |\n| \" | ダブルクォーテーション | \" \"で囲んだ文字は文字列として表される |\n| ' | シングルクォーテーション | ' 'で囲んだ文字はchar型の文字を表される |\n| * | アスタリスク、アスター | 算術演算の掛け算 |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-06-3-6-p01.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "3-7. クラスブロック",
+      "heading": "第2章 Java基礎 — クラスブロック",
+      "text": "■クラスブロック\nプログラムの一番外側の「{」「}」は、クラスブロックといいます。\nクラスブロックとは、クラスを定義するものです。この中に属性や操作などを記述していきます。\nまた、ソースファイルには、必ずひとつ以上のクラスを記述する必要があります。\nクラスブロックの開始を表す「{」の前に、「class」と記述し、その後ろにクラス名を書きます。\nコンパイルした際に生成されるクラスファイルの名前は、コード中のクラス名を基にしています。ひとつのソースファイル内に複数のクラスがあった場合は、その数だけクラスファイルが生成されます。\n\n■メソッドブロック\nメソッドブロックは、クラスブロックの内側に「{」「}」を使用して定義します。\nJavaにおいてmain()メソッドは特別なメソッドとなります。Javaプログラムを実行するとmain()メソッドが一番最初に呼び出される決まりになっています。\nmain()メソッドは名前などを変えたりすることはできず、このまま一言一句間違いなく書かなければいけません。",
+      "codeBlocks": [
+        "[修飾子] class クラス名 { …… }",
+        "public static void main(String[] args) {\n    ・・・実行する処理・・・\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-07-3-7-p01.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "3-7. クラスブロック",
+      "heading": "第2章 Java基礎 — メソッドブロック",
+      "text": "main()メソッド構文の正否の例：\n・正しい例：`public static void main(String args[]) { }`、`public static void main(String[] args) { }`\n・間違った例：\n  - `public static void main(string args[]) { }` → コンパイルエラー（「s」が小文字）\n  - `public static void main(String args) { }` → 実行時エラー（[]がない）\n  - `static void main(String args[]) { }` → 実行時エラー（「public」がない）\n\n`System.out.println` と `System.out.print` はどちらもデータをディスプレイに表示する命令で、出力後改行する（println）かしない（print）かの違いだけです。\n文字列を指定する場合は、二重引用符 \" で文字列を区切る必要があります。",
+      "codeBlocks": [
+        "public static void main(String args[]) { }",
+        "public static void main(String[] args) { }",
+        "System.out.println(\"出力したいデータ\"); // 出力後改行する",
+        "System.out.print(\"出力したいデータ\"); // 出力後改行しない"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-07-3-7-p02.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "3-8. 引数",
+      "heading": "第2章 Java基礎 — 引数",
+      "text": "■引数\nメソッドに渡す情報（値）のことを引数といいます。渡された情報はそのメソッド内で処理をすることができます。\nたとえば、メソッドA内で宣言された引数は、メソッドB内では使用することができません。\nさらに、引数は型が等しくなくてはいけません。\n\n[図解] クラス内のメソッドA(データ型 引数A)はメソッドBでは使用できない。また `int i` に対して `int 123` は○だが、`String \"こんにちは\"` は渡す型と受け取る型が一致しないためコンパイルエラー（×）。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-08-3-8-p01.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "3-8. 引数",
+      "heading": "第2章 Java基礎 — 戻り値",
+      "text": "■戻り値\nメソッドから呼び出し元へ返す情報（値）を戻り値といいます。引数では、複数の値を受け取ることができましたが、戻り値は1つの値しか返すことができません。さらに、メソッド宣言の際に指定した戻り値の型で返します。\n[図解] int型の戻り値→int型（○）、String型の戻り値→int型（×）。\n\nなお、メソッド宣言する際には戻り値が必ず必要となりますが、戻り値がない場合があります。そのときは、voidを使用します。voidは「戻り値はありません」ということを表します。\n`public static void main(String[] args){}` のvoidも戻り値はありません。",
+      "codeBlocks": [
+        "public static void main(String[] args){}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-08-3-8-p02.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "3-9. コメント",
+      "heading": "第2章 Java基礎 — コメント",
+      "text": "■コメント\nコメントは、ソースファイルに記述したものがコンパイル時にプログラムの一部と認識されてコンパイルエラーとならないようにする方法です。\nJava言語のコメント記述方法3つ：\n① 複数行コメント：`/* ... */`\n② Javadocコメント：`/** ... */`（HTML化できる形式）\n③ 単一行コメント：`// ...`（`//` から改行までがコメント。`//` 以前の部分はプログラムの一部として解釈される）",
+      "codeBlocks": [
+        "/* ①ここはコメントです。\n   複数行でもかまいません。 */\n/**\n * ②Javadocコマンド。HTML化できる形式です。\n */\nclass Sample2_1 {\n    // ③この行はコメント\n    public static void main(String[] args) {\n        System.out.println(\"Hello!!\"); // ③ここから後ろだけコメント\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-09-3-9-p01.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "3-10. リテラル",
+      "heading": "第2章 Java基礎 — リテラル",
+      "text": "■リテラル\nソースコード内に直接記述された具体的な固定値をリテラルといいます。Javaでは6種類あります。\n\n表2-2 リテラルの種類\n- 整数リテラル：10進数（0〜9）、2進数（先頭に `0b` / `0B`）、8進数（先頭に `0`）、16進数（先頭に `0x` / `0X`）\n- 浮動小数点リテラル：小数部を持つ10進数と指数（例：`3e4` → 3.0×10の4乗）\n- 文字リテラル：1つの文字を `'` で囲む。Unicode（例：`\\u3012` → 「〒」）やエスケープシーケンスも当てはまる。\n- 文字列リテラル：複数の文字の集合体。`\"` で囲む（例：`\"Hello!!\"`）。\n- 論理値リテラル：真偽値（`true` または `false`）。\n- nullリテラル：参照型のデータを表現する際「なにもない」ことを表す。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-10-3-10-p01.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "3-10. リテラル",
+      "heading": "第2章 Java基礎 — リテラル",
+      "text": "■リテラル\nリテラルの例（Sample2_2.java）：10進数（255）、2進数（0b11111111）、8進数（0377）、16進数（0xff）、指数（3e4）、1文字（'A'）、Unicode（'\\u3012'）、文字列（\"Hello\"）、論理値（true）を出力するサンプル。",
+      "codeBlocks": [
+        "public class Sample2_2 {\n    public static void main(String[] args) {\n        System.out.println(255);        // 10進数\n        System.out.println(0b11111111); // 2進数\n        System.out.println(0377);       // 8進数\n        System.out.println(0xff);       // 16進数\n        System.out.println(3e4);        // 指数\n        System.out.println('A');        // 1文字\n        System.out.println('\\u3012');   // Unicode\n        System.out.println(\"Hello\");    // 文字列\n        System.out.println(true);       // 論理値\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-10-3-10-p02.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "3-10. リテラル",
+      "heading": "第2章 Java基礎 — リテラル",
+      "text": "○ Sample2_2.javaの実行結果\n255\n255\n255\n255\n30000.0\nA\n〒\nHello\ntrue",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-10-3-10-p03.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "3-11. 識別子",
+      "heading": "第2章 Java基礎 — 識別子",
+      "text": "■識別子\n識別子とは、変数名・メソッド名・クラス名などを個々に識別するためにつける名前のことです。\n長さの制限はありませんが、大文字・小文字は区別されます。以下の3つの規則があります。\n① キーワードおよびリテラル（true・false・null）はそのままでは使用できない（例：`puBlic` や `public_3` などはOK）。\n② 使用できる文字は、数字（0〜9）、アルファベットの大文字（A〜Z）、小文字（a〜z）、アンダースコア（_）、ドルマーク（$）に限られる。\n③ 数字は先頭では使用できない（例：`3test` や `1Mondai` などはNG）。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-11-3-11-p01.png"
+    },
+    {
+      "pageNumber": 21,
+      "sectionTitle": "3-11. 識別子",
+      "heading": "第2章 Java基礎 — キーワード（予約語）",
+      "text": "■キーワード（予約語）\nキーワード（予約語）とは、プログラミング言語上で、すでに使用が予約されているもので、識別子としては使用できません。Java 9 から「_」アンダースコア単体が追加されています。\n一覧：abstract, assert, boolean, break, byte, case, catch, char, class, const, continue, default, do, double, else, enum, extends, final, finally, float, for, goto, if, implements, import, instanceof, int, interface, long, native, new, package, private, protected, public, return, short, static, strictfp, super, switch, synchronized, this, throw, throws, transient, try, void, volatile, while, _（アンダースコア）\n\nまた以下はJava言語で使用されている名前ですが、キーワードではないため識別子として使用可能です。\n・ローカル変数型推論で使用される var\n・モジュール機能で使用される open, module, requires, transitive, exports, opens, to, uses, provides, with",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-11-3-11-p02.png"
+    },
+    {
+      "pageNumber": 22,
+      "sectionTitle": "3-12. 変数",
+      "heading": "第2章 Java基礎 — 変数",
+      "text": "■変数\n変数とは値を入れる箱のようなものです。変数を使用するには、変数の宣言をします。\n構文：`データ型 変数名;`\n宣言の末尾をセミコロン「;」で区切ります。\n例：`int num;`（変数numという箱にはint型の値しか入らない目印をつけるイメージ）。",
+      "codeBlocks": [
+        "int num;"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-12-3-12-p01.png"
+    },
+    {
+      "pageNumber": 23,
+      "sectionTitle": "3-12. 変数",
+      "heading": "第2章 Java基礎 — 変数",
+      "text": "宣言した変数には新しい値を代入することができます。\n「=」は右辺を左辺に代入するという意味で、算数でいう等しいという意味ではありません。宣言したデータ型以外の値を代入すると、コンパイルエラーになります。\n構文：`変数名 = 値;`（例：`num = 10;`）\n変数の宣言時に値を代入することを「変数の初期化」といいます。\n構文：`データ型 変数名 = 値;`（例：`int num = 10;`）",
+      "codeBlocks": [
+        "num = 10;",
+        "int num = 10;"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-12-3-12-p02.png"
+    },
+    {
+      "pageNumber": 24,
+      "sectionTitle": "3-12. 変数",
+      "heading": "第2章 Java基礎 — 変数",
+      "text": "変数の使用例（Sample2_3.java）と実行結果（100, 300, 200）。\n`a = 3.14;` や `a = \"abc\";` などの異なる型の代入は不可。",
+      "codeBlocks": [
+        "public class Sample2_3 {\n    public static void main(String[] args) {\n        int a; // 変数の宣言\n        a = 100; // 値の代入\n        int b = 300; // 変数の宣言と代入\n        System.out.println(a);\n        System.out.println(b);\n        a = 200; // 値の代入\n        System.out.println(a);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-12-3-12-p03.png"
+    },
+    {
+      "pageNumber": 25,
+      "sectionTitle": "3-13. データ型",
+      "heading": "第2章 Java基礎 — データ型",
+      "text": "■データ型\nJava言語では、大きく分けて基本データ型（プリミティブ型）とオブジェクト参照型（リファレンス型）の2種類があります。\n・基本データ型：整数、浮動小数点数、文字、真偽値など（全8種類）。\n・オブジェクト参照型：配列、列挙、クラス、インタフェースなど（基本データ型以外の全て）。\n\nchar型はシングルクォーテーション「'」で囲んだ一文字を保持できます。Unicode採用のため全角文字も格納でき、`\\uXXXX` で指定可能。複数文字の文字列はオブジェクト参照型のStringクラスを使用します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-13-3-13-p01.png"
+    },
+    {
+      "pageNumber": 26,
+      "sectionTitle": "3-13. データ型",
+      "heading": "第2章 Java基礎 — 基本データ型",
+      "text": "■基本データ型（表2-3 基本データ型）\n| データ型 | 種類 | 名称 | データの幅 | データの表現範囲 |\n|---|---|---|---|---|\n| int | 整数 | 符号付き単精度整数 | 32ビット | -2^31 〜 2^31-1 (-2,147,483,648 〜 2,147,483,647) |\n| long | 整数 | 符号付き倍精度整数 | 64ビット | -2^63 〜 2^63-1 |\n| short | 整数 | 符号付き半精度整数 | 16ビット | -2^15 〜 2^15-1 (-32,768 〜 32,767) |\n| byte | 整数 | 符号付きバイト型整数 | 8ビット | -128 〜 127 |\n| double | 実数 | 符号付き倍精度浮動小数点数 | 64ビット | IEEE 754 規格の倍精度浮動小数点数 |\n| float | 実数 | 符号付き単精度浮動小数点数 | 32ビット | IEEE 754 規格の単精度浮動小数点数 |\n| char | 文字 | 文字型 | 16ビット | Unicode規格の1文字（\\u0000〜\\uFFFF） |\n| boolean | 論理値 | 論理型 | 1ビット | true又はfalse |\n\n※long型の数値を代入する場合は末尾に「L/l」、float型は「F/f」を付けます（デフォルトは整数がint型、浮動小数点数がdouble型のため）。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-13-3-13-p02.png"
+    },
+    {
+      "pageNumber": 27,
+      "sectionTitle": "3-13. データ型",
+      "heading": "第2章 Java基礎 — 基本データ型",
+      "text": "基本データ型の例（Sample2_4.java）：8種類すべての基本データ型（int, byte, short, long, float, double, char, boolean）を宣言・初期化して出力するサンプル。",
+      "codeBlocks": [
+        "public class Sample2_4 {\n    public static void main(String[] args) {\n        int i = 100;\n        byte b = 10;\n        short s = 20;\n        long l = 30L;\n        float f = 1.15F;\n        double d = 2.25;\n        char c = 'A';\n        boolean bo = true;\n        System.out.println(\"int     : \" + i);\n        System.out.println(\"byte    : \" + b);\n        System.out.println(\"short   : \" + s);\n        System.out.println(\"long    : \" + l);\n        System.out.println(\"float   : \" + f);\n        System.out.println(\"double  : \" + d);\n        System.out.println(\"char    : \" + c);\n        System.out.println(\"boolean : \" + bo);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-13-3-13-p03.png"
+    },
+    {
+      "pageNumber": 28,
+      "sectionTitle": "3-13. データ型",
+      "heading": "第2章 Java基礎 — 基本データ型",
+      "text": "○ Sample2_4.javaの実行結果（int: 100, byte: 10, short: 20, long: 30, float: 1.15, double: 2.25, char: A, boolean: true）\n`System.out.println(\"データ型 : \" + 変数名)` のように、文字列に対して `+` 演算子を使用すると文字列が結合し、数値に対して使用すると足し算となります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-13-3-13-p04.png"
+    },
+    {
+      "pageNumber": 29,
+      "sectionTitle": "3-13. データ型",
+      "heading": "第2章 Java基礎 — 基本データ型（アンダースコア数値リテラル）",
+      "text": "■アンダースコア「_」を使用した数値リテラル\nJavaSE 7より、桁数が大きい数値リテラルの可読性を上げるため、数字の途中に「_」（アンダースコア）を使用できます。以下のルールに従う必要があります。\n・リテラルの先頭、末尾には使用できない\n・記号の前後には使用できない（小数点、long値の「L, l」、float値の「F, f」）\n・16進数の「0x」、2進数の「0b」の前後および途中には使用できない。8進数の「0」の直後は使用可。",
+      "codeBlocks": [
+        "int a = 123_456_789; // OK\nint b = 1_2___3;     // OK（_の使用回数に制限はない）\nint c = _123;        // NG（先頭・末尾は不可）\ndouble d = 123_.456; // NG（小数点の前後不可）\nlong e = 12345_L;    // NG（Lの直前不可）\nfloat f = 123.45_F;  // NG（Fの直前不可）\nint g = 0_b10110;    // NG（0bの前後・途中不可）\nint h = 0_7610;      // OK（8進数0の直後は可）\nint i = 0x_12AF;     // NG（0xの前後・途中不可）"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-13-3-13-p05.png"
+    },
+    {
+      "pageNumber": 30,
+      "sectionTitle": "3-14. オブジェクト参照型（文字列）",
+      "heading": "第2章 Java基礎 — オブジェクト参照型（文字列）",
+      "text": "■オブジェクト参照型（文字列）\n文字列を扱うためのデータ型はString型で、Stringクラスとして提供されており参照型として扱います。\n構文：`String 変数 = \"値\";`（Stringクラスなので「S」は大文字。変数は参照変数ともいう）。\n[図解] `String str1 = \"ライオン\"; String str2 = \"ライオン\";` と書いた場合、変数str1とstr2は同じ参照先「ライオン」を参照している。",
+      "codeBlocks": [
+        "String str1 = \"ライオン\";\nString str2 = \"ライオン\";"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-14-3-14-p01.png"
+    },
+    {
+      "pageNumber": 31,
+      "sectionTitle": "3-14. オブジェクト参照型（文字列）",
+      "heading": "第2章 Java基礎 — オブジェクト参照型（文字列）",
+      "text": "代入も基本データ型とはイメージが異なります。\n`String str1 = \"ライオン\"; str1 = \"ペンギン\";` の場合、上書きではなく参照先が「ライオン」から「ペンギン」へ変更されます。\n[図解] ①str1→ライオン、②str1の矢印が新しい参照先「ペンギン」へ切り替わる図。",
+      "codeBlocks": [
+        "String str1 = \"ライオン\";\nstr1 = \"ペンギン\";"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-14-3-14-p02.png"
+    },
+    {
+      "pageNumber": 32,
+      "sectionTitle": "3-14. オブジェクト参照型（文字列）",
+      "heading": "第2章 Java基礎 — オブジェクト参照型（文字列）",
+      "text": "char型とString型の違いの使用例（Sample2_5.java）と実行結果（char型 : Hello / String型 : Hello）。",
+      "codeBlocks": [
+        "public class Sample2_5 {\n    public static void main(String args[]) {\n        char c1 = 'H'; char c2 = 'e'; char c3 = 'l'; char c4 = 'l'; char c5 = 'o';\n        String str = \"Hello\";\n        System.out.println(\"char型   : \" + c1 + c2 + c3 + c4 + c5);\n        System.out.println(\"String型 : \" + str);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-14-3-14-p03.png"
+    },
+    {
+      "pageNumber": 33,
+      "sectionTitle": "3-14. オブジェクト参照型（文字列）",
+      "heading": "第2章 Java基礎 — オブジェクト参照型（文字列）",
+      "text": "文字列の参照先の例（Sample2_6.java）：`str2 = str1;` で同じ「ライオン」を参照した後、`str1 = \"ゾウ\";` でstr1の参照先だけを変更してもstr2は「ライオン」のままになることを確認するコード。",
+      "codeBlocks": [
+        "public class Sample2_6 {\n    public static void main(String args[]) {\n        String str1 = \"ライオン\";\n        String str2 = \"ペンギン\";\n        System.out.println(\"str1 : \" + str1);\n        System.out.println(\"str2 : \" + str2);\n        str2 = str1;\n        System.out.println(\"str2 = str1; を行いました。\");\n        System.out.println(\"str1 : \" + str1);\n        System.out.println(\"str2 : \" + str2);\n        str1 = \"ゾウ\";\n        System.out.println(\"str1の文字列を変更しました。\");\n        System.out.println(\"str1 : \" + str1);\n        System.out.println(\"str2 : \" + str2);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-14-3-14-p04.png"
+    },
+    {
+      "pageNumber": 34,
+      "sectionTitle": "3-14. オブジェクト参照型（文字列）",
+      "heading": "第2章 Java基礎 — オブジェクト参照型（文字列）",
+      "text": "○ Sample2_6.javaの実行結果\nstr1 : ライオン / str2 : ペンギン\nstr2 = str1; を行いました。→ str1 : ライオン / str2 : ライオン\nstr1の文字列を変更しました。→ str1 : ゾウ / str2 : ライオン",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-14-3-14-p05.png"
+    },
+    {
+      "pageNumber": 35,
+      "sectionTitle": "3-15. 演算子",
+      "heading": "第2章 Java基礎 — 演算子",
+      "text": "■演算子\n演算子は数値計算や比較などの操作を行う記号です。優先順位と結合規則（同じ優先順位の演算子をどの順番で計算するか）があります。\n\n表2-4 演算子の優先順位（高い→低い）：\n1. `. [] ()`（右結合）\n2. `++ -- + - ~ ! (キャスト)`（右結合）\n3. `* / %`（左結合）\n4. `+ -`（左結合）\n5. `<< >> >>>`（左結合）\n6. `< > <= >= instanceof`（左結合）\n7. `== !=`（左結合）\n8. `&`（左結合）\n9. `^`（左結合）\n10. `|`（左結合）\n11. `&&`（左結合）\n12. `||`（左結合）\n13. `?:`（右結合）\n14. `= *= /= %= += -= <<= >>= >>>= &= ^= |=`（右結合）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-15-3-15-p01.png"
+    },
+    {
+      "pageNumber": 36,
+      "sectionTitle": "3-16. 算術演算子",
+      "heading": "第2章 Java基礎 — 算術演算子",
+      "text": "■算術演算子\n四則演算を行うための演算子です。`+` 演算子は左右オペランド（演算対象となる数値や変数）のどちらかに文字列が入った場合は文字列結合となります。\n表2-5 算術演算子：`+`（加算）、`-`（減算）、`*`（乗算）、`/`（除算）、`%`（剰余）、`-x`（符号反転）、`++x`（1足した後に評価）、`x++`（評価後に1足す）、`--x`（1引いた後に評価）、`x--`（評価後に1引く）。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-16-3-16-p01.png"
+    },
+    {
+      "pageNumber": 37,
+      "sectionTitle": "3-16. 算術演算子",
+      "heading": "第2章 Java基礎 — 算術演算子",
+      "text": "算術演算子の使用例（Sample2_7.java）と実行結果（a=10, b=2 のとき a+b=12, a-b=8, a*b=20, a/b=5, a%b=0, -a=-10）。",
+      "codeBlocks": [
+        "public class Sample2_7 {\n    public static void main(String[] args) {\n        int a = 10;\n        int b = 2;\n        System.out.println(\"a + b = \" + (a + b));\n        System.out.println(\"a - b = \" + (a - b));\n        System.out.println(\"a * b = \" + (a * b));\n        System.out.println(\"a / b = \" + (a / b));\n        System.out.println(\"a % b = \" + (a % b));\n        System.out.println(\"-a    = \" + (-a));\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-16-3-16-p02.png"
+    },
+    {
+      "pageNumber": 38,
+      "sectionTitle": "3-17. インクリメントとデクリメント",
+      "heading": "第2章 Java基礎 — インクリメントとデクリメント",
+      "text": "■インクリメントとデクリメント\n変数の値を1増やす `++` をインクリメント、1減らす `--` をデクリメントといいます。オペランドの前後どちらに付けても構いませんが、実行結果が異なります（Sample2_8.java）。",
+      "codeBlocks": [
+        "public class Sample2_8 {\n    public static void main(String args[]) {\n        int num;\n        System.out.println(\"後置の場合\");\n        num = 10;\n        System.out.println(num++);\n        System.out.println(num);\n        System.out.println(\"前置の場合\");\n        num = 10;\n        System.out.println(++num);\n        System.out.println(num);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-17-3-17-p01.png"
+    },
+    {
+      "pageNumber": 39,
+      "sectionTitle": "3-17. インクリメントとデクリメント",
+      "heading": "第2章 Java基礎 — インクリメントとデクリメント",
+      "text": "○ Sample2_8.javaの実行結果\n後置の場合：10 → 11\n前置の場合：11 → 11",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-17-3-17-p02.png"
+    },
+    {
+      "pageNumber": 40,
+      "sectionTitle": "3-18. 代入演算子",
+      "heading": "第2章 Java基礎 — 代入演算子と複合代入演算子",
+      "text": "■代入演算子と複合代入演算子\n代入演算子は変数にデータを格納するための演算子、複合代入演算子は演算と代入を1つにまとめたものです。\n表2-6：`=`、`+=`、`-=`、`*=`、`/=`、`%=`、`>>>=`（符号なし右シフト代入）、`>>=`（符号付き右シフト代入）、`<<=`（左シフト代入）、`&=`（論理積代入）、`|=`（論理和代入）、`^=`（排他的論理和代入）。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-18-3-18-p01.png"
+    },
+    {
+      "pageNumber": 41,
+      "sectionTitle": "3-19. 関係演算子",
+      "heading": "第2章 Java基礎 — 関係演算子",
+      "text": "■関係演算子\nif文などの条件判定で比較するときに使用します。等しいか判定するときは必ず `==` を使います。文字列の比較は関係演算子ではなく `equals()` などを使用します。\n表2-7 関係演算子：`>`、`>=`、`<`、`<=`、`==`、`!=`、`instanceof`（xがyと同じクラスかyのサブクラスである場合にtrueを返す）。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-19-3-19-p01.png"
+    },
+    {
+      "pageNumber": 42,
+      "sectionTitle": "3-19. 関係演算子",
+      "heading": "第2章 Java基礎 — 関係演算子",
+      "text": "関係演算子の使用例（Sample2_9.java）と実行結果（a=10, b=20 のとき a==b: false, a!=b: true, a>b: false, a>=b: false, a<b: true, a<=b: true）。",
+      "codeBlocks": [
+        "public class Sample2_9 {\n    public static void main(String args[]) {\n        int a = 10;\n        int b = 20;\n        System.out.println(\"a == b : \" + (a == b));\n        System.out.println(\"a != b : \" + (a != b));\n        System.out.println(\"a > b  : \" + (a > b));\n        System.out.println(\"a >= b : \" + (a >= b));\n        System.out.println(\"a < b  : \" + (a < b));\n        System.out.println(\"a <= b : \" + (a <= b));\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-19-3-19-p02.png"
+    },
+    {
+      "pageNumber": 43,
+      "sectionTitle": "3-20. Stringクラス",
+      "heading": "第2章 Java基礎 — Stringクラス",
+      "text": "■Stringクラス（表2-8 Stringクラスメソッド）\n- `char charAt(int i)`：iの位置にある文字を返す（iは0番目から開始）。\n- `int indexOf(String str)`：strが最初に出現する位置を返す（0番目から）。\n- `int length()`：文字列の文字の数を返す。\n- `String toString()`：オブジェクトが保持する文字を返す。",
+      "codeBlocks": [
+        "char charAt(int i)",
+        "int indexOf(String str)",
+        "int length()",
+        "String toString()"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-20-3-20-string-p01.png"
+    },
+    {
+      "pageNumber": 44,
+      "sectionTitle": "3-20. Stringクラス",
+      "heading": "第2章 Java基礎 — Stringクラス",
+      "text": "Stringクラスの例（Sample2_10.java）と実行結果（\"きつね\" に対し charAt(0〜2)→き/つ/ね、indexOf(\"つ\")→1、length()→3、toString()→きつね）。",
+      "codeBlocks": [
+        "public class Sample2_10 {\n    public static void main(String[] args) {\n        String str = \"きつね\";\n        System.out.println(str.charAt(0));\n        System.out.println(str.charAt(1));\n        System.out.println(str.charAt(2));\n        System.out.println(str.indexOf(\"つ\"));\n        System.out.println(\"何文字？>>>> \" + str.length());\n        System.out.println(str.toString());\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-20-3-20-string-p02.png"
+    },
+    {
+      "pageNumber": 45,
+      "sectionTitle": "3-21. 文字列（StringBuilderクラス）",
+      "heading": "第2章 Java基礎 — 文字列（StringBuilderクラス）",
+      "text": "■文字列（StringBuilderクラス）\nStringクラスは参照先が変更されますが、StringBuilderクラスを使用すると文字列の追加や置き換えなどの変更が可能になります。\n表2-9 StringBuilderクラス：\n- `StringBuilder append(String str)`：文字列を現在の文字列に追加\n- `StringBuilder insert(int offset, String str)`：offset位置の文字の前に挿入\n- `StringBuilder reverse()`：逆の並び順に置換\n- `void setCharAt(int index, char ch)`：指定位置の文字を置換\n- `StringBuilder delete(int start, int end)`：startからend-1までを削除\n- `StringBuilder replace(int start, int end, String str)`：startからend-1までをstrに置換\n- `String substring(int start, int end)`：startからend-1までの部分文字列を返す\n- `String substring(int start)`：startから最後までの部分文字列を返す",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-21-3-21-stringbuilder-p01.png"
+    },
+    {
+      "pageNumber": 46,
+      "sectionTitle": "3-21. 文字列（StringBuilderクラス）",
+      "heading": "第2章 Java基礎 — 文字列（StringBuilderクラス）",
+      "text": "StringBuilderクラスの例（Sample2_11.java）：append / insert / reverse / delete / replace / substring を順に実行するサンプル。",
+      "codeBlocks": [
+        "public class Sample2_11 {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder();\n        System.out.println(sb.append(\"きつね\"));\n        System.out.println(sb.insert(0, \"きた\"));\n        System.out.println(sb.reverse());\n        System.out.println(sb.delete(3, 5));\n        System.out.println(sb.replace(1, 2, \"ま\"));\n        System.out.println(sb.substring(0, 2));\n        System.out.println(sb.substring(0));\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-21-3-21-stringbuilder-p02.png"
+    },
+    {
+      "pageNumber": 47,
+      "sectionTitle": "3-21. 文字列（StringBuilderクラス）",
+      "heading": "第2章 Java基礎 — 文字列（StringBuilderクラス）",
+      "text": "○ Sample2_11.javaの実行結果\nきつね\nきたきつね\nねつきたき\nねつき\nねまき\nねま\nねまき",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-21-3-21-stringbuilder-p03.png"
+    },
+    {
+      "pageNumber": 48,
+      "sectionTitle": "3-22. まとめ",
+      "heading": "第2章 Java基礎 — まとめ",
+      "text": "第2章のまとめ\n・Java — 「OSに依存しない」「JVM上で実行」「オブジェクト指向」\n・プログラム実行の流れ — プログラム作成→コンパイル→クラスファイルの生成→プログラムの実行\n・プログラムの構成 — 「クラスブロック」「メソッドブロック」\n・コメント — 注釈をプログラムに書き込むが、コンパイルエラーにならない。\n・リテラル — 固定値。「整数」「浮動小数点」「文字」「文字列」「論理値」「NULL」\n・識別子 — 個々の名を識別する。「キーワード（予約語）」\n・変数 — 基本データ型（プリミティブ型）、オブジェクト参照型（リファレンス型）\n・演算子 — 「算術演算子」「代入演算子」「複合代入演算子」「関係演算子」\n・文字列 — String型。Stringクラス、StringBuilderクラス",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/03-java-basics/03-22-3-22-p01.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "3-1. ポイント",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-01-3-1-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-2. Javaの概要",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-02-3-2-java-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-02-3-2-java-p02.png",
+        "raw/java-silver/slides/03-java-basics/03-02-3-2-java-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-3. プログラム実行の流れ",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-03-3-3-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-4. プログラム作成",
+      "pageCount": 4,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-04-3-4-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-04-3-4-p02.png",
+        "raw/java-silver/slides/03-java-basics/03-04-3-4-p03.png",
+        "raw/java-silver/slides/03-java-basics/03-04-3-4-p04.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-5. プログラムの構造",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-05-3-5-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-6. 記号",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-06-3-6-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-7. クラスブロック",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-07-3-7-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-07-3-7-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-8. 引数",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-08-3-8-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-08-3-8-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-9. コメント",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-09-3-9-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-10. リテラル",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-10-3-10-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-10-3-10-p02.png",
+        "raw/java-silver/slides/03-java-basics/03-10-3-10-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-11. 識別子",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-11-3-11-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-11-3-11-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-12. 変数",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-12-3-12-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-12-3-12-p02.png",
+        "raw/java-silver/slides/03-java-basics/03-12-3-12-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-13. データ型",
+      "pageCount": 5,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-13-3-13-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-13-3-13-p02.png",
+        "raw/java-silver/slides/03-java-basics/03-13-3-13-p03.png",
+        "raw/java-silver/slides/03-java-basics/03-13-3-13-p04.png",
+        "raw/java-silver/slides/03-java-basics/03-13-3-13-p05.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-14. オブジェクト参照型（文字列）",
+      "pageCount": 5,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-14-3-14-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-14-3-14-p02.png",
+        "raw/java-silver/slides/03-java-basics/03-14-3-14-p03.png",
+        "raw/java-silver/slides/03-java-basics/03-14-3-14-p04.png",
+        "raw/java-silver/slides/03-java-basics/03-14-3-14-p05.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-15. 演算子",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-15-3-15-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-16. 算術演算子",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-16-3-16-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-16-3-16-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-17. インクリメントとデクリメント",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-17-3-17-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-17-3-17-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-18. 代入演算子",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-18-3-18-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-19. 関係演算子",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-19-3-19-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-19-3-19-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-20. Stringクラス",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-20-3-20-string-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-20-3-20-string-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-21. 文字列（StringBuilderクラス）",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-21-3-21-stringbuilder-p01.png",
+        "raw/java-silver/slides/03-java-basics/03-21-3-21-stringbuilder-p02.png",
+        "raw/java-silver/slides/03-java-basics/03-21-3-21-stringbuilder-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "3-22. まとめ",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/03-java-basics/03-22-3-22-p01.png"
+      ]
+    }
+  ],
+  "slideCount": 48,
+  "fullText": "第2章 Java基礎\nJavaの概要（OS非依存・JVM・Javaバイトコード・JRE/JDK）、プログラム実行の流れ（.java作成→javacコンパイル→.class生成→java実行）、クラスブロックとmain()メソッド、引数・戻り値（void）、コメント3種、リテラル6種（2/8/10/16進数・指数・Unicode・アンダースコア規則）、識別子とキーワード（予約語・Java 9の_・var等は識別子可）、変数と基本データ型8種（byte/short/int/long/float/double/char/boolean）、オブジェクト参照型（Stringの参照先変更）、演算子（優先順位・算術・前置/後置インクリメント・複合代入・関係演算子・instanceof）、StringクラスとStringBuilderクラスの主要メソッドを網羅。",
+  "studyMeta": {
+    "summary": "Java言語の特徴（OS非依存・JVM・バイトコード）と、`javac`によるコンパイルから`java`コマンドでの実行までの基本手順を学ぶ単元です。さらにクラスブロック・`main()`メソッド・コメント・リテラル（アンダースコア規則含む）・識別子と予約語・基本データ型8種とオブジェクト参照型の違い・各種演算子（前置/後置インクリメント、優先順位）・`String`および`StringBuilder`クラスの主要メソッドまでを網羅します。",
+    "keyPoints": [
+      "JavaはソースコードをJavaバイトコード（.class）にコンパイルし、各OSのJVMが解釈実行するためOSに依存しない",
+      "実行手順は「.java作成 → javac ソースファイル名.java → .class生成 → java クラス名（拡張子不要）」",
+      "main()メソッドは `public static void main(String[] args)`（または `String args[]`）で記述する必要がある",
+      "識別子は英数字・`_`・`$`が使え、数字先頭不可・予約語（Java 9から`_`単体も含む）と `true/false/null` は不可。ただし `var` 等は識別子として使用可能",
+      "基本データ型は8種類（byte/short/int/long/float/double/char/boolean）。longは末尾L、floatは末尾Fを付ける",
+      "数値リテラルのアンダースコア `_` は先頭・末尾・小数点やL/Fの前後・`0x`/`0b`の前後途中は不可だが、8進数 `0` の直後は可",
+      "Stringはオブジェクト参照型であり、再代入は上書きではなく参照先の変更になる。文字列自体の編集にはStringBuilderを使う",
+      "後置（`num++`）は式評価後に加算、前置（`++num`）は加算後に式評価。文字列比較には `==` ではなく `equals()` を使う"
+    ],
+    "terms": [
+      {
+        "term": "JVM（Java仮想マシン） / JRE / JDK",
+        "meaning": "JVMはJavaバイトコードを各OS上で実行する仮想マシン。JREは実行環境（JVM+クラスライブラリ）、JDKはコンパイラ等を含む開発キット。"
+      },
+      {
+        "term": "javac / java コマンド",
+        "meaning": "`javac ファイル名.java` でソースをコンパイルして.classを生成し、`java クラス名`（拡張子なし）で実行する。"
+      },
+      {
+        "term": "main()メソッド",
+        "meaning": "Javaプログラム実行時に最初に呼び出される特別なメソッド。`public static void main(String[] args)` の形式で記述する。"
+      },
+      {
+        "term": "リテラル",
+        "meaning": "ソースコード内に直接記述する固定値。整数（2/8/10/16進数）・浮動小数点・文字・文字列・論理値・nullの6種類がある。"
+      },
+      {
+        "term": "識別子 / キーワード（予約語）",
+        "meaning": "識別子は変数・メソッド・クラス名。予約語（Java 9から `_` 単体含む）や `true/false/null` は使えないが、`var` 等は使用可能。"
+      },
+      {
+        "term": "基本データ型（プリミティブ型）",
+        "meaning": "Javaの8種類の基本型：byte(8bit), short(16bit), int(32bit), long(64bit), float(32bit), double(64bit), char(16bit), boolean(1bit)。"
+      },
+      {
+        "term": "オブジェクト参照型（リファレンス型）",
+        "meaning": "配列・列挙・クラス（Stringなど）・インタフェースなど基本データ型以外のすべて。値そのものではなく参照先を保持する。"
+      },
+      {
+        "term": "前置・後置インクリメント（++x / x++）",
+        "meaning": "変数を1増やす演算子。前置（++x）は1足した後に式を評価し、後置（x++）は式を評価した後に1足す。"
+      },
+      {
+        "term": "instanceof",
+        "meaning": "`x instanceof y` の形で、xがyと同じクラスまたはサブクラスの場合にtrueを返す関係演算子。"
+      },
+      {
+        "term": "String クラス",
+        "meaning": "文字列を表す不変の参照型クラス。`charAt()`, `indexOf()`, `length()`, `toString()` などのメソッドを持つ。"
+      },
+      {
+        "term": "StringBuilder クラス",
+        "meaning": "文字列の追加・挿入・削除・置換が可能な可変文字列クラス。`append()`, `insert()`, `reverse()`, `delete()`, `replace()`, `substring()` 等を持つ。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "コンパイル済みの `Sample2_1.class` をコマンドプロンプトから実行する正しいコマンドはどれか。",
+        "choices": [
+          "A. javac Sample2_1.java",
+          "B. javac Sample2_1.class",
+          "C. java Sample2_1",
+          "D. java Sample2_1.class"
+        ],
+        "answer": "C. java Sample2_1",
+        "explanation": "コンパイルには `javac ソースファイル名.java`、実行には拡張子 `.class` を付けずに `java クラス名` を使います。"
+      },
+      {
+        "type": "選択",
+        "question": "数値リテラルにおけるアンダースコア「_」の使い方として、コンパイルエラーにならず正しいものはどれか。",
+        "choices": [
+          "A. int c = _123;",
+          "B. double d = 123_.456;",
+          "C. int h = 0_7610;",
+          "D. int i = 0x_12AF;"
+        ],
+        "answer": "C. int h = 0_7610;",
+        "explanation": "先頭・末尾、小数点前後、0x/0bの前後途中には使えませんが、8進数を表す `0` の直後（`0_7610`）は使用可能です。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "`int num = 10; System.out.println(num++);` を実行すると画面には [ ____ ] と表示され、その直後の `num` の値は 11 になる。",
+        "answer": "10",
+        "explanation": "後置インクリメント `num++` は式を評価（10を出力）した後に1を足すため、出力は10になります。"
+      },
+      {
+        "type": "選択",
+        "question": "次のうち、Javaの識別子（変数名など）として使用できるものはどれか。",
+        "choices": [
+          "A. 3test",
+          "B. _",
+          "C. var",
+          "D. null"
+        ],
+        "answer": "C. var",
+        "explanation": "数字先頭（3test）、Java 9以降の予約語（_単体）、nullリテラルは識別子に使えませんが、`var` は予約語ではないため識別子として使用可能です。"
+      },
+      {
+        "type": "選択",
+        "question": "`StringBuilder sb = new StringBuilder(\"ねつきたき\"); sb.delete(3, 5);` を実行した後の `sb` の内容はどれか。",
+        "choices": [
+          "A. ねつき",
+          "B. ねつきた",
+          "C. ねたき",
+          "D. つきた"
+        ],
+        "answer": "A. ねつき",
+        "explanation": "`delete(start, end)` は start位置（3番目「た」）から endの1つ前（4番目「き」）までを削除するため、「ねつき」になります。"
+      },
+      {
+        "type": "記述",
+        "question": "Javaの基本データ型（プリミティブ型）8種類をすべて挙げよ。",
+        "answer": "byte, short, int, long, float, double, char, boolean",
+        "explanation": "整数4種（byte/short/int/long）、実数2種（float/double）、文字（char）、論理値（boolean）の計8種類です。"
+      }
+    ]
+  }
+}

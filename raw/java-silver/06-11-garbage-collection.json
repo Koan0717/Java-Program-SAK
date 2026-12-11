@@ -1,0 +1,138 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    6
+  ],
+  "unitId": "6-11",
+  "unitTitle": "6-11. ガベージコレクション",
+  "unitSlug": "06-11-garbage-collection",
+  "fetchedAt": "2026-12-10T07:12:40.014Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "6-11. ガベージコレクション",
+      "heading": "第5章 クラス定義 ガベージコレクション",
+      "text": "■ ガベージコレクション\nプログラムを実行するとメモリが使用されます。\nそのため、メモリ管理はどのプログラミング言語にとっても、非常に重大な問題となります。しかし、Javaはメモリ管理をプログラマが行うのではなく、実行環境（JVM：Java仮想マシン）が行います。\n\nJavaにはプログラムの中でどこからも利用されていない（参照されていない）オブジェクトを探し、メモリを解放する機能が備わっています。この機能をガベージコレクションと呼んでいます。\n\n[図解] 図5-8 ガベージコレクション：プログラムで `String str = new String(\"こんにちは\");` と `String name = new String(\"鈴木\");` がそれぞれメモリ上のオブジェクトを参照している状態から、`str = null;` を代入すると「こんにちは」への参照が切れて「ガベージコレクションの対象」になり、参照が残る「鈴木」は「ガベージコレクションの対象でない」状態になる。",
+      "codeBlocks": [
+        "String str = new String(\"こんにちは\");\nstr = null;\nString name = new String(\"鈴木\");"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "6-11. ガベージコレクション",
+      "heading": "第5章 クラス定義 ガベージコレクション",
+      "text": "メモリの解放とは。\n\n[図解] 図5-9 ガベージコレクション（メモリの解放）：\n- 上段：オブジェクトにはnullが代入されていたり、オブジェクトを参照していないだけでメモリには存在しています（参照が切れるだけでは即解放されない）。\n- 下段：ガベージコレクションを行い、はじめてメモリが解放されます。解放されたところには新たにオブジェクトを生成することができます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "6-11. ガベージコレクション",
+      "heading": "第5章 クラス定義 ガベージコレクション",
+      "text": "なぜ、オブジェクトだけなのでしょうか。基本データ型と参照型の変数についてもう一度確認してみましょう。\n\n○基本データ型\n変数numがあります。変数numは箱です。\nint num = 5;\nと宣言した場合、numの箱の中には「5」が入ります。\n次に、\nnum = 10;\nとnumに10を代入します。すると、numの箱の中は10になります。\nこのように箱の中身が変わっていきます。\n\n[図解] 図5-10 ガベージコレクション（基本データ型）：numという箱の中身が 5 から 10 へ上書きされるイメージ。\n\nでは、次に、参照型を確認しましょう。",
+      "codeBlocks": [
+        "int num = 5;\nnum = 10;"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "6-11. ガベージコレクション",
+      "heading": "第5章 クラス定義 ガベージコレクション",
+      "text": "○参照型\n参照型の変数str1があるとします。\nString str1 = \"こんにちは\";\nと、変数str1は「こんにちは」という文字列を参照しています。\nstr1 = \"Hello!!\";\nとすると、str1は「Hello!!」という文字列を参照しています。\nこのように、参照型は参照先を変えます。\n\n基本データ型のように、箱の中身が変化するのではなく、参照型は参照先を次々と変えていくため、新しい参照先を生成するたびオブジェクトを作り出します。参照されなくなるオブジェクトが増えてしまいます。そのため、メモリ解放、ガベージコレクションという機能が必要になります。\n\n[図解] 図5-11・図5-12 ガベージコレクション（参照型1・2）：str1の参照先が「こんにちは」→「Hello!!」→「こんばんは。」→「コレクション」と切り替わることで、参照されなくなった古いオブジェクトがメモリ上に溜まり、ガベージコレクションの対象になる様子。",
+      "codeBlocks": [
+        "String str1 = \"こんにちは\";\nstr1 = \"Hello!!\";"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "6-11. ガベージコレクション",
+      "heading": "第5章 クラス定義 ガベージコレクション",
+      "text": "■ガベージコレクタ\nガベージコレクタは、使われなくなったオブジェクトをメモリから解放します。この仕組みの利点は、自分でメモリ管理用のコードを書いてアプリケーションに組み込む必要がないことです。しかし、難点があります。それは、この機能はいつガベージコレクタを実行するかを制御できないことです。そこで、メモリ管理に役立つ処理をコードに記述する方法としては、次の2つがあります。\n\n●オブジェクトをガベージコレクションの対象とする\n●ガベージコレクタが実行されるように促す\n\nガベージコレクタの実行を促すには、以下のメソッドを使用します。\nSystem.gc();\n\nまた、Runtimeクラスのオブジェクトを使うという方法もあります。\nRuntime rt = Runtime.getRuntime();\nrt.gc();\nrt.totalMemory(); // JVM（Java仮想マシン）に割り当てられた合計メモリ容量を戻す\nrt.freeMemory(); // JVMの空きメモリ容量を戻す",
+      "codeBlocks": [
+        "System.gc();",
+        "Runtime rt = Runtime.getRuntime();\nrt.gc();\nrt.totalMemory(); // JVM（Java仮想マシン）に割り当てられた合計メモリ容量を戻す\nrt.freeMemory(); // JVMの空きメモリ容量を戻す"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "6-11. ガベージコレクション",
+      "heading": "第5章 クラス定義 ガベージコレクション",
+      "text": "ガベージコレクションの使用例(Sample5_10.java)\n\n○ Sample5_10.javaの実行結果\nJVM free memory before running gc:1823448\nJVM free memory after running gc :1881360\n\n※状況によって数値は変わらないこともある。",
+      "codeBlocks": [
+        "public class Sample5_10 {\n    public static void main(String[] args) {\n        // ↓newによるインスタンス化はできない\n        // Runtime rt = new Runtime();\n        Runtime rt = Runtime.getRuntime();\n        System.out.println(\"JVM free memory before running gc:\" + rt.freeMemory());\n        rt.gc();\n        System.out.println(\"JVM free memory after running gc :\" + rt.freeMemory());\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p06.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "6-11. ガベージコレクション",
+      "pageCount": 6,
+      "slides": [
+        "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p01.png",
+        "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p02.png",
+        "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p03.png",
+        "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p04.png",
+        "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p05.png",
+        "raw/java-silver/slides/06-11-garbage-collection/06-11-6-11-p06.png"
+      ]
+    }
+  ],
+  "slideCount": 6,
+  "fullText": "第5章 クラス定義 ガベージコレクション\n■ ガベージコレクション\nプログラムを実行するとメモリが使用されます。\nそのため、メモリ管理はどのプログラミング言語にとっても、非常に重大な問題となります。しかし、Javaはメモリ管理をプログラマが行うのではなく、実行環境（JVM：Java仮想マシン）が行います。\n\nJavaにはプログラムの中でどこからも利用されていない（参照されていない）オブジェクトを探し、メモリを解放する機能が備わっています。この機能をガベージコレクションと呼んでいます。\n\n[図解] 図5-8 ガベージコレクション：プログラムで `String str = new String(\"こんにちは\");` と `String name = new String(\"鈴木\");` がそれぞれメモリ上のオブジェクトを参照している状態から、`str = null;` を代入すると「こんにちは」への参照が切れて「ガベージコレクションの対象」になり、参照が残る「鈴木」は「ガベージコレクションの対象でない」状態になる。\nString str = new String(\"こんにちは\");\nstr = null;\nString name = new String(\"鈴木\");\n\n第5章 クラス定義 ガベージコレクション\nメモリの解放とは。\n\n[図解] 図5-9 ガベージコレクション（メモリの解放）：\n- 上段：オブジェクトにはnullが代入されていたり、オブジェクトを参照していないだけでメモリには存在しています（参照が切れるだけでは即解放されない）。\n- 下段：ガベージコレクションを行い、はじめてメモリが解放されます。解放されたところには新たにオブジェクトを生成することができます。\n\n第5章 クラス定義 ガベージコレクション\nなぜ、オブジェクトだけなのでしょうか。基本データ型と参照型の変数についてもう一度確認してみましょう。\n\n○基本データ型\n変数numがあります。変数numは箱です。\nint num = 5;\nと宣言した場合、numの箱の中には「5」が入ります。\n次に、\nnum = 10;\nとnumに10を代入します。すると、numの箱の中は10になります。\nこのように箱の中身が変わっていきます。\n\n[図解] 図5-10 ガベージコレクション（基本データ型）：numという箱の中身が 5 から 10 へ上書きされるイメージ。\n\nでは、次に、参照型を確認しましょう。\nint num = 5;\nnum = 10;\n\n第5章 クラス定義 ガベージコレクション\n○参照型\n参照型の変数str1があるとします。\nString str1 = \"こんにちは\";\nと、変数str1は「こんにちは」という文字列を参照しています。\nstr1 = \"Hello!!\";\nとすると、str1は「Hello!!」という文字列を参照しています。\nこのように、参照型は参照先を変えます。\n\n基本データ型のように、箱の中身が変化するのではなく、参照型は参照先を次々と変えていくため、新しい参照先を生成するたびオブジェクトを作り出します。参照されなくなるオブジェクトが増えてしまいます。そのため、メモリ解放、ガベージコレクションという機能が必要になります。\n\n[図解] 図5-11・図5-12 ガベージコレクション（参照型1・2）：str1の参照先が「こんにちは」→「Hello!!」→「こんばんは。」→「コレクション」と切り替わることで、参照されなくなった古いオブジェクトがメモリ上に溜まり、ガベージコレクションの対象になる様子。\nString str1 = \"こんにちは\";\nstr1 = \"Hello!!\";\n\n第5章 クラス定義 ガベージコレクション\n■ガベージコレクタ\nガベージコレクタは、使われなくなったオブジェクトをメモリから解放します。この仕組みの利点は、自分でメモリ管理用のコードを書いてアプリケーションに組み込む必要がないことです。しかし、難点があります。それは、この機能はいつガベージコレクタを実行するかを制御できないことです。そこで、メモリ管理に役立つ処理をコードに記述する方法としては、次の2つがあります。\n\n●オブジェクトをガベージコレクションの対象とする\n●ガベージコレクタが実行されるように促す\n\nガベージコレクタの実行を促すには、以下のメソッドを使用します。\nSystem.gc();\n\nまた、Runtimeクラスのオブジェクトを使うという方法もあります。\nRuntime rt = Runtime.getRuntime();\nrt.gc();\nrt.totalMemory(); // JVM（Java仮想マシン）に割り当てられた合計メモリ容量を戻す\nrt.freeMemory(); // JVMの空きメモリ容量を戻す\nSystem.gc();\nRuntime rt = Runtime.getRuntime();\nrt.gc();\nrt.totalMemory(); // JVM（Java仮想マシン）に割り当てられた合計メモリ容量を戻す\nrt.freeMemory(); // JVMの空きメモリ容量を戻す\n\n第5章 クラス定義 ガベージコレクション\nガベージコレクションの使用例(Sample5_10.java)\n\n○ Sample5_10.javaの実行結果\nJVM free memory before running gc:1823448\nJVM free memory after running gc :1881360\n\n※状況によって数値は変わらないこともある。\npublic class Sample5_10 {\n    public static void main(String[] args) {\n        // ↓newによるインスタンス化はできない\n        // Runtime rt = new Runtime();\n        Runtime rt = Runtime.getRuntime();\n        System.out.println(\"JVM free memory before running gc:\" + rt.freeMemory());\n        rt.gc();\n        System.out.println(\"JVM free memory after running gc :\" + rt.freeMemory());\n    }\n}",
+  "studyMeta": {
+    "summary": "JVM（Java仮想マシン）が不要になったオブジェクトのメモリを自動解放する「ガベージコレクション」と、それを実行する「ガベージコレクタ」の仕組みを学ぶ単元です。基本データ型と参照型のメモリ管理の違い、参照が切れたオブジェクトがGC対象になる流れ、および `System.gc()` や `Runtime.getRuntime().gc()` で実行を促す方法（ただし実行タイミングの強制制御は不可）を確認します。",
+    "keyPoints": [
+      "Javaのメモリ管理はJVMが行い、どこからも参照されていないオブジェクトを解放する機能をガベージコレクションという",
+      "参照変数に `null` を代入したり別の参照先に切り替えたりすると、元のオブジェクトへの参照が切れてGCの対象になる",
+      "参照が切れただけではメモリは即座に解放されず、ガベージコレクションが実行されて初めて解放される",
+      "ガベージコレクタの実行タイミングはプログラマが強制制御できない",
+      "`System.gc()` または `Runtime.getRuntime().gc()` でガベージコレクタの実行を「促す」ことができる（`Runtime` は `new` 不可）"
+    ],
+    "terms": [
+      {
+        "term": "ガベージコレクション（GC）",
+        "meaning": "プログラム中でどこからも参照されていないオブジェクトを探し、JVMが自動的にメモリを解放する機能。"
+      },
+      {
+        "term": "ガベージコレクタ",
+        "meaning": "使われなくなったオブジェクトをメモリから解放する実行主体。実行タイミングの強制制御はできない。"
+      },
+      {
+        "term": "System.gc()",
+        "meaning": "ガベージコレクタの実行を促すためのメソッド。"
+      },
+      {
+        "term": "Runtime.getRuntime()",
+        "meaning": "newでインスタンス化できない Runtime クラスのインスタンスを取得するstaticメソッド。`gc()`, `totalMemory()`, `freeMemory()` 等を利用できる。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "ガベージコレクションに関する説明として正しいものはどれか？",
+        "choices": [
+          "A. System.gc() を呼び出すとガベージコレクタの実行を促せるが、実行タイミングを完全に制御することはできない",
+          "B. 参照変数に null を代入した瞬間に必ずメモリが解放される",
+          "C. 基本データ型の変数もガベージコレクションの対象になる",
+          "D. Runtime rt = new Runtime(); でRuntimeオブジェクトを生成して rt.gc() を呼ぶ"
+        ],
+        "answer": "A. System.gc() を呼び出すとガベージコレクタの実行を促せるが、実行タイミングを完全に制御することはできない",
+        "explanation": "GCの実行はJVM任せであり、`System.gc()` や `Runtime.getRuntime().gc()` は実行を「促す」だけです。また `Runtime` は `new` できません。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "JVMの空きメモリ容量を取得するには、`Runtime rt = Runtime.[ ____ ]();` でインスタンスを取得し、`rt.freeMemory()` を呼び出す。",
+        "answer": "getRuntime",
+        "explanation": "Runtimeクラスは `Runtime.getRuntime()` でインスタンスを取得します。"
+      }
+    ]
+  }
+}

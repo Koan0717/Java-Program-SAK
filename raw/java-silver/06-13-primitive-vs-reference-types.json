@@ -1,0 +1,108 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    6
+  ],
+  "unitId": "6-13",
+  "unitTitle": "6-13. 基本データ型と参照型の違い",
+  "unitSlug": "06-13-primitive-vs-reference-types",
+  "fetchedAt": "2026-12-10T07:13:14.230Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "6-13. 基本データ型と参照型の違い",
+      "heading": "第5章 クラス定義 - 引数と戻り値での基本データ型とオブジェクト参照型の違い",
+      "text": "■ 引数と戻り値での基本データ型とオブジェクト参照型の違い\nメソッドの引数と戻り値には、基本データ型とオブジェクト参照型のどちらも渡すことができますが、値の扱われ方に大きく違いがあります。基本データ型の値はコピーが渡され、オブジェクト参照型の値は、オブジェクトへの参照が渡されます。\nメソッドの引数に基本データ型を渡した場合、メソッドの定義側にて引数の値の変更を行っても、呼び出した側の変数の値は変わりません。ですが、オブジェクト参照型のデータを渡した場合は、メソッドの定義側にて引数の値の変更を行うと、呼び出した側の変数の値も変更されます。\n\n基本データ型と参照型の違い(Sample5_11.java)",
+      "codeBlocks": [
+        "class RefTest {\n    void metTest1(int num) {\n        num += 30;\n        System.out.println(\"int型定義側は \" + num);\n    }\n    void metTest2(int[] array) {\n        array[0] += 30;\n        System.out.println(\"配列定義側は \" + array[0]);\n    }\n    void metTest3(String str) {\n        str += 30;\n        System.out.println(\"String型定義側は\" + str);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-13-primitive-vs-reference-types/06-13-6-13-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "6-13. 基本データ型と参照型の違い",
+      "heading": "第5章 クラス定義 - 基本データ型と参照型の違い（Sample5_11.java 続き）",
+      "text": "Sample5_11クラスのmainメソッド。int型変数 `num`、配列（オブジェクト参照型）`array`、String型（参照型）`str` をそれぞれ `RefTest` の各メソッドへ渡し、呼び出し側の値の変化を確認するコード。",
+      "codeBlocks": [
+        "public class Sample5_11 {\n    public static void main(String[] args) {\n        int num = 20;\n        int[] array = {20, 40}; // 配列はオブジェクト参照型\n        String str = \"20\"; // String型も参照型\n        RefTest obj = new RefTest();\n\n        obj.metTest1(num);\n        System.out.println(\"int型呼び出し側は \" + num);\n        obj.metTest2(array);\n        System.out.println(\"配列呼び出し側は \" + array[0]);\n        obj.metTest3(str);\n        System.out.println(\"String型呼び出し側は\" + str);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-13-primitive-vs-reference-types/06-13-6-13-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "6-13. 基本データ型と参照型の違い",
+      "heading": "第5章 クラス定義 - 基本データ型と参照型の違い（実行結果）",
+      "text": "○ Sample5_11.javaの実行結果\nint型定義側は 50\nint型呼び出し側は 20\n配列定義側は 50\n配列呼び出し側は 50\nString型定義側は2030\nString型呼び出し側は20",
+      "codeBlocks": [
+        "int型定義側は 50\nint型呼び出し側は 20\n配列定義側は 50\n配列呼び出し側は 50\nString型定義側は2030\nString型呼び出し側は20"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-13-primitive-vs-reference-types/06-13-6-13-p03.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "6-13. 基本データ型と参照型の違い",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/06-13-primitive-vs-reference-types/06-13-6-13-p01.png",
+        "raw/java-silver/slides/06-13-primitive-vs-reference-types/06-13-6-13-p02.png",
+        "raw/java-silver/slides/06-13-primitive-vs-reference-types/06-13-6-13-p03.png"
+      ]
+    }
+  ],
+  "slideCount": 3,
+  "fullText": "第5章 クラス定義 - 引数と戻り値での基本データ型とオブジェクト参照型の違い\n■ 引数と戻り値での基本データ型とオブジェクト参照型の違い\nメソッドの引数と戻り値には、基本データ型とオブジェクト参照型のどちらも渡すことができますが、値の扱われ方に大きく違いがあります。基本データ型の値はコピーが渡され、オブジェクト参照型の値は、オブジェクトへの参照が渡されます。\nメソッドの引数に基本データ型を渡した場合、メソッドの定義側にて引数の値の変更を行っても、呼び出した側の変数の値は変わりません。ですが、オブジェクト参照型のデータを渡した場合は、メソッドの定義側にて引数の値の変更を行うと、呼び出した側の変数の値も変更されます。\n\n基本データ型と参照型の違い(Sample5_11.java)\n\nclass RefTest {\n    void metTest1(int num) {\n        num += 30;\n        System.out.println(\"int型定義側は \" + num);\n    }\n    void metTest2(int[] array) {\n        array[0] += 30;\n        System.out.println(\"配列定義側は \" + array[0]);\n    }\n    void metTest3(String str) {\n        str += 30;\n        System.out.println(\"String型定義側は\" + str);\n    }\n}\n\n第5章 クラス定義 - 基本データ型と参照型の違い（Sample5_11.java 続き）\nSample5_11クラスのmainメソッド。int型変数 `num`、配列（オブジェクト参照型）`array`、String型（参照型）`str` をそれぞれ `RefTest` の各メソッドへ渡し、呼び出し側の値の変化を確認するコード。\n\npublic class Sample5_11 {\n    public static void main(String[] args) {\n        int num = 20;\n        int[] array = {20, 40}; // 配列はオブジェクト参照型\n        String str = \"20\"; // String型も参照型\n        RefTest obj = new RefTest();\n\n        obj.metTest1(num);\n        System.out.println(\"int型呼び出し側は \" + num);\n        obj.metTest2(array);\n        System.out.println(\"配列呼び出し側は \" + array[0]);\n        obj.metTest3(str);\n        System.out.println(\"String型呼び出し側は\" + str);\n    }\n}\n\n第5章 クラス定義 - 基本データ型と参照型の違い（実行結果）\n○ Sample5_11.javaの実行結果\nint型定義側は 50\nint型呼び出し側は 20\n配列定義側は 50\n配列呼び出し側は 50\nString型定義側は2030\nString型呼び出し側は20\n\nint型定義側は 50\nint型呼び出し側は 20\n配列定義側は 50\n配列呼び出し側は 50\nString型定義側は2030\nString型呼び出し側は20",
+  "studyMeta": {
+    "summary": "メソッドの引数や戻り値として基本データ型とオブジェクト参照型を渡した際の挙動の違いを学ぶ単元。基本データ型は値のコピーが渡されるため呼び出し側に影響しないが、配列などのオブジェクト参照型は参照が渡されるため要素の変更が呼び出し側にも反映されること（およびString型は不変のため呼び出し側が変わらないこと）をサンプルコードと実行結果で確認する。",
+    "keyPoints": [
+      "基本データ型をメソッドに渡すと「値のコピー」が渡されるため、メソッド内で変更しても呼び出し側の変数は変わらない",
+      "配列などのオブジェクト参照型を渡すと「オブジェクトへの参照」が渡されるため、メソッド内で要素を変更すると呼び出し側にも反映される",
+      "String型は参照型だが、メソッド内で `str += 30;` のように再代入すると新しい文字列オブジェクトを参照するため、呼び出し側の値は元のまま（\"20\"）になる"
+    ],
+    "terms": [
+      {
+        "term": "基本データ型（値渡し）",
+        "meaning": "intなどのプリミティブ型。メソッドへ渡す際は値のコピーが渡される。"
+      },
+      {
+        "term": "オブジェクト参照型",
+        "meaning": "配列やクラスインスタンスなどの型。メソッドへ渡す際はオブジェクトへの参照（アドレス情報）が渡される。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "int型の変数 `num = 20` をメソッドに渡し、メソッド内で `num += 30` とした場合、呼び出し側の `num` の値はどうなるか？",
+        "choices": [
+          "A. 20 のまま変わらない",
+          "B. 50 に変更される",
+          "C. コンパイルエラーになる",
+          "D. 0 に初期化される"
+        ],
+        "answer": "A. 20 のまま変わらない",
+        "explanation": "int型は基本データ型であり値のコピーが渡されるため、メソッド内での変更は呼び出し側に影響しません。"
+      },
+      {
+        "type": "選択",
+        "question": "`int[] array = {20, 40}` をメソッドに渡し、メソッド内で `array[0] += 30` とした場合、呼び出し側の `array[0]` の値はどうなるか？",
+        "choices": [
+          "A. 20 のまま変わらない",
+          "B. 50 に変更される",
+          "C. 70 に変更される",
+          "D. 実行時エラーになる"
+        ],
+        "answer": "B. 50 に変更される",
+        "explanation": "配列はオブジェクト参照型でありオブジェクトへの参照が渡されるため、メソッド内での要素変更が呼び出し側にも反映されます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "メソッドの引数に基本データ型を渡すと値の [ ____ ] が渡され、オブジェクト参照型を渡すとオブジェクトへの参照が渡される。",
+        "answer": "コピー",
+        "explanation": "基本データ型は値のコピーが渡されるため、呼び出し側の変数は変更されません。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    8
+  ],
+  "unitId": "7-16",
+  "unitTitle": "7-16. Java API",
+  "unitSlug": "07-16-java-api",
+  "fetchedAt": "2026-12-10T07:21:35.025Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "7-16. Java API",
+      "heading": "Java APIとjava.lang.Objectクラス",
+      "text": "■ Java API\nJava API（Application Program Interface）とは、Java言語が提供するライブラリ（言語規約）のことです。\nプログラムを効率よく作成できるよう、機能を部品化し提供しています。\n※今回は、Silverで出題率の高いクラスとメソッドを説明します。\n\n○ Java.lang.Objectクラスのメソッド\nJavaクラス階層を構成するルートとなるクラスです（ルートとはルートディレクトリの略称です。階層構造にて最上階層を指します。）全てのクラスはObjectクラスの配下に位置します。extendsは使用する必要はありません。独自に定義したクラスは、Objectクラスを継承したクラスとなります。\nObjectクラスで定義されているメソッドはどのクラスでも使用できます。\n\n[図解] 階層構造（ツリー構造）：最上階層のルート「Java.lang.Object」から下へ枝分かれして、独自に定義した「クラスA」「クラスB」「クラスC」がぶら下がる構造図。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "7-16. Java API",
+      "heading": "Objectクラスの主なメソッドとequals()使用例（前半）",
+      "text": "■ Java API\nObjectクラスの主なメソッドは以下のとおりです。\n\n[表6-3 Objectクラス]\n・boolean equals(Object obj)：自オブジェクトとobjを比較し、同じオブジェクト（参照先）であればtrueで返します。\n・final Class<?> getClass()：このオブジェクトの実行時にクラスを返します。\n・int hashCode()：オブジェクトのハッシュコード値を返します。\n・String toString()：オブジェクトの文字列表現を返します。\n\n○ equals()メソッド\n2つのオブジェクトを比較するメソッドです。等しければtrueを返します。\nただし、「==」演算子との違いには注意が必要です。\n\nequals()メソッド使用例(Sample6_17.java) 前半",
+      "codeBlocks": [
+        "public class Sample6_17 {\n    public static void main(String[] args) {\n        String str1 = \"こんにちは\";\n        String str2 = \"こんにちは\";\n\n        System.out.println(\"str1 == str2\");\n        if (str1 == str2) {"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "7-16. Java API",
+      "heading": "equals()メソッド使用例（Sample6_17.java 中盤）",
+      "text": "Sample6_17.java の続き。リテラルで生成した str1・str2 を == と equals() で比較し、続いて new String() で別インスタンスとして生成した obj1・obj2 を == で比較するコード。",
+      "codeBlocks": [
+        "            System.out.println(\"等しい\");\n        } else {\n            System.out.println(\"等しくない\");\n        }\n        System.out.println(\"str1.equals(str2)\");\n        if (str1.equals(str2)) {\n            System.out.println(\"等しい\");\n        } else {\n            System.out.println(\"等しくない\");\n        }\n\n        System.out.println(); // 改行\n\n        String obj1 = new String(\"こんにちは\");\n        String obj2 = new String(\"こんにちは\");\n\n        System.out.println(\"obj1 == obj2\");\n        if (obj1 == obj2) {\n            System.out.println(\"等しい\");\n        } else {\n            System.out.println(\"等しくない\");\n        }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "7-16. Java API",
+      "heading": "equals()メソッド使用例（Sample6_17.java 後半・実行結果）",
+      "text": "obj1.equals(obj2) の比較コードと Sample6_17.java の実行結果。\n\n○ Sample6_17.javaの実行結果\nstr1 == str2\n等しい\nstr1.equals(str2)\n等しい\n\nobj1 == obj2\n等しくない\nobj1.equals(obj2)\n等しい",
+      "codeBlocks": [
+        "        System.out.println(\"obj1.equals(obj2)\");\n        if (obj1.equals(obj2)) {\n            System.out.println(\"等しい\");\n        } else {\n            System.out.println(\"等しくない\");\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "7-16. Java API",
+      "heading": "== と equals() の違いの解説",
+      "text": "① 21行目で、オブジェクトを生成しています。\nString obj1 = new String(\"こんにちは\");\nString obj2 = new String(\"こんにちは\");\n\n[図解] obj1 と obj2 がそれぞれ別々の「こんにちは」オブジェクトを参照している図（「それぞれオブジェクトを生成します。」）。\n\nそれぞれでオブジェクトを生成するため各変数が参照しているオブジェクトは異なります。\n\n② 「==」と「.equals()」では比較しているところが異なります。\n参照先のオブジェクトが異なるがサンプルプログラムの結果では、等しいと判断したものがありました。\nまず、\n  obj1 == obj2　：等しくない\nです。これは、文字列を比較しているのではなく、参照先を比較しています。そのため「等しくない」と表示されます。\n一方、\n  obj1.equals(obj2)：等しい\nは、文字列を比較しています。[equals()]は比較演算子ではなくStringクラスのメソッドです。\nequals()メソッドは、参照している文字列が同じかどうかを判断します。そのため、「等しい」と判断されました。\n参照型の文字列を比較する際は、「.equals()メソッド」を使うようにしましょう。",
+      "codeBlocks": [
+        "String obj1 = new String(\"こんにちは\");\nString obj2 = new String(\"こんにちは\");"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "7-16. Java API",
+      "heading": "java.lang.Mathクラスの定数とメソッド",
+      "text": "○ Java.lang.Mathクラスのメソッド\n指数関数、対数関数、三角関数など数学でよくみるような計算や定数をまとめた数学ライブラリのことです。\n定数とメソッドはすべてstaticになっているためインスタンス化せずに利用することが可能です。\nMathクラスの定数は以下の2つです。\n\n[表6-4 Mathクラスの定数一覧]\n・static final double E：自然対数の底eに最も近い値をdouble型で返します。\n・static final double PI：円周とその直径の比piをdouble型で返します。\n\n[表6-5 主なMathクラスのメソッド一覧]\n・static int max(int x, int y)：xとyの値のうち大きい方を返します。\n・static int min(int x, int y)：xとyの値のうち小さい方を返します。\n・static double random()：0.0以上で、1.0未満の正の符号のついたdouble値を返します。\n・static int abs(int a)：int型aの絶対値を返します。\n・static double pow(double x, double y)：xをyで累乗した値を返します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "7-16. Java API",
+      "heading": "Mathクラス使用例（Sample6_18.java）",
+      "text": "Mathクラス使用例(Sample6_18.java)\nMath.PI, Math.E, Math.max, Math.min, Math.random, Math.abs, Math.pow を呼び出して結果を表示する例。\n\n○ Sample6_18.javaの実行結果\nMath.PI = 3.141592653589793\nMath.E  = 2.718281828459045\nMath.max(a, b) = 10\nMath.min(a, b) = -5\nMath.random()  = 0.2872350461474047\nMath.abs(b) = 5\nMath.pow(a, b) = 1.0E-5\n※Math.random()メソッドは実行するたび値が変わります。",
+      "codeBlocks": [
+        "public class Sample6_18 {\n    public static void main(String[] args) {\n        int a = 10;\n        int b = -5;\n        System.out.println(\"Math.PI = \" + Math.PI);\n        System.out.println(\"Math.E  = \" + Math.E);\n        System.out.println(\"Math.max(a, b) = \" + Math.max(a, b));\n        System.out.println(\"Math.min(a, b) = \" + Math.min(a, b));\n        System.out.println(\"Math.random()  = \" + Math.random());\n        System.out.println(\"Math.abs(b) = \" + Math.abs(b));\n        System.out.println(\"Math.pow(a, b) = \" + Math.pow(a, b));\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "7-16. Java API",
+      "heading": "配列に関係するメソッド",
+      "text": "■ Java API\n○ 配列に関係するメソッド\nArrayListも含め配列に関連したメソッドがあります。主なものは以下の表の通りです。\n\n[表6-6 主な配列に関連するメソッド一覧]\n・System クラス｜static void arraycopy(Object src, int srcPos, Object dest, int destPos, int length)：指定した位置から開始する指定ソース配列から転送先の配列の指定位置に配列をコピーします。（Object src：コピーする配列、int srcPos：コピー開始する位置、Object dest：コピー先の配列、int destPos：コピー先の配列の貼り付け位置、int length：コピーする要素数の長さ）\n・Class クラス｜boolean isArray()：このClassオブジェクトが配列かどうかを判定します。配列の場合はtrueを返します。\n・ArrayList クラス｜Object[] toArray()：リスト内のすべての要素を元に配列を返します。",
+      "codeBlocks": [
+        "System.arraycopy(Object src, int srcPos, Object dest, int destPos, int length)"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p08.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "7-16. Java API",
+      "pageCount": 8,
+      "slides": [
+        "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p01.png",
+        "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p02.png",
+        "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p03.png",
+        "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p04.png",
+        "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p05.png",
+        "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p06.png",
+        "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p07.png",
+        "raw/java-silver/slides/07-16-java-api/07-16-7-16-java-api-p08.png"
+      ]
+    }
+  ],
+  "slideCount": 8,
+  "fullText": "【Java APIとjava.lang.Objectクラス】\n■ Java API\nJava API（Application Program Interface）とは、Java言語が提供するライブラリ（言語規約）のことです。\nプログラムを効率よく作成できるよう、機能を部品化し提供しています。\n※今回は、Silverで出題率の高いクラスとメソッドを説明します。\n\n○ Java.lang.Objectクラスのメソッド\nJavaクラス階層を構成するルートとなるクラスです（ルートとはルートディレクトリの略称です。階層構造にて最上階層を指します。）全てのクラスはObjectクラスの配下に位置します。extendsは使用する必要はありません。独自に定義したクラスは、Objectクラスを継承したクラスとなります。\nObjectクラスで定義されているメソッドはどのクラスでも使用できます。\n\n[図解] 階層構造（ツリー構造）：最上階層のルート「Java.lang.Object」から下へ枝分かれして、独自に定義した「クラスA」「クラスB」「クラスC」がぶら下がる構造図。\n\n【Objectクラスの主なメソッドとequals()使用例（前半）】\n■ Java API\nObjectクラスの主なメソッドは以下のとおりです。\n\n[表6-3 Objectクラス]\n・boolean equals(Object obj)：自オブジェクトとobjを比較し、同じオブジェクト（参照先）であればtrueで返します。\n・final Class<?> getClass()：このオブジェクトの実行時にクラスを返します。\n・int hashCode()：オブジェクトのハッシュコード値を返します。\n・String toString()：オブジェクトの文字列表現を返します。\n\n○ equals()メソッド\n2つのオブジェクトを比較するメソッドです。等しければtrueを返します。\nただし、「==」演算子との違いには注意が必要です。\n\nequals()メソッド使用例(Sample6_17.java) 前半\n\npublic class Sample6_17 {\n    public static void main(String[] args) {\n        String str1 = \"こんにちは\";\n        String str2 = \"こんにちは\";\n\n        System.out.println(\"str1 == str2\");\n        if (str1 == str2) {\n\n【equals()メソッド使用例（Sample6_17.java 中盤）】\nSample6_17.java の続き。リテラルで生成した str1・str2 を == と equals() で比較し、続いて new String() で別インスタンスとして生成した obj1・obj2 を == で比較するコード。\n\n            System.out.println(\"等しい\");\n        } else {\n            System.out.println(\"等しくない\");\n        }\n        System.out.println(\"str1.equals(str2)\");\n        if (str1.equals(str2)) {\n            System.out.println(\"等しい\");\n        } else {\n            System.out.println(\"等しくない\");\n        }\n\n        System.out.println(); // 改行\n\n        String obj1 = new String(\"こんにちは\");\n        String obj2 = new String(\"こんにちは\");\n\n        System.out.println(\"obj1 == obj2\");\n        if (obj1 == obj2) {\n            System.out.println(\"等しい\");\n        } else {\n            System.out.println(\"等しくない\");\n        }\n\n【equals()メソッド使用例（Sample6_17.java 後半・実行結果）】\nobj1.equals(obj2) の比較コードと Sample6_17.java の実行結果。\n\n○ Sample6_17.javaの実行結果\nstr1 == str2\n等しい\nstr1.equals(str2)\n等しい\n\nobj1 == obj2\n等しくない\nobj1.equals(obj2)\n等しい\n\n        System.out.println(\"obj1.equals(obj2)\");\n        if (obj1.equals(obj2)) {\n            System.out.println(\"等しい\");\n        } else {\n            System.out.println(\"等しくない\");\n        }\n    }\n}\n\n【== と equals() の違いの解説】\n① 21行目で、オブジェクトを生成しています。\nString obj1 = new String(\"こんにちは\");\nString obj2 = new String(\"こんにちは\");\n\n[図解] obj1 と obj2 がそれぞれ別々の「こんにちは」オブジェクトを参照している図（「それぞれオブジェクトを生成します。」）。\n\nそれぞれでオブジェクトを生成するため各変数が参照しているオブジェクトは異なります。\n\n② 「==」と「.equals()」では比較しているところが異なります。\n参照先のオブジェクトが異なるがサンプルプログラムの結果では、等しいと判断したものがありました。\nまず、\n  obj1 == obj2　：等しくない\nです。これは、文字列を比較しているのではなく、参照先を比較しています。そのため「等しくない」と表示されます。\n一方、\n  obj1.equals(obj2)：等しい\nは、文字列を比較しています。[equals()]は比較演算子ではなくStringクラスのメソッドです。\nequals()メソッドは、参照している文字列が同じかどうかを判断します。そのため、「等しい」と判断されました。\n参照型の文字列を比較する際は、「.equals()メソッド」を使うようにしましょう。\n\nString obj1 = new String(\"こんにちは\");\nString obj2 = new String(\"こんにちは\");\n\n【java.lang.Mathクラスの定数とメソッド】\n○ Java.lang.Mathクラスのメソッド\n指数関数、対数関数、三角関数など数学でよくみるような計算や定数をまとめた数学ライブラリのことです。\n定数とメソッドはすべてstaticになっているためインスタンス化せずに利用することが可能です。\nMathクラスの定数は以下の2つです。\n\n[表6-4 Mathクラスの定数一覧]\n・static final double E：自然対数の底eに最も近い値をdouble型で返します。\n・static final double PI：円周とその直径の比piをdouble型で返します。\n\n[表6-5 主なMathクラスのメソッド一覧]\n・static int max(int x, int y)：xとyの値のうち大きい方を返します。\n・static int min(int x, int y)：xとyの値のうち小さい方を返します。\n・static double random()：0.0以上で、1.0未満の正の符号のついたdouble値を返します。\n・static int abs(int a)：int型aの絶対値を返します。\n・static double pow(double x, double y)：xをyで累乗した値を返します。\n\n【Mathクラス使用例（Sample6_18.java）】\nMathクラス使用例(Sample6_18.java)\nMath.PI, Math.E, Math.max, Math.min, Math.random, Math.abs, Math.pow を呼び出して結果を表示する例。\n\n○ Sample6_18.javaの実行結果\nMath.PI = 3.141592653589793\nMath.E  = 2.718281828459045\nMath.max(a, b) = 10\nMath.min(a, b) = -5\nMath.random()  = 0.2872350461474047\nMath.abs(b) = 5\nMath.pow(a, b) = 1.0E-5\n※Math.random()メソッドは実行するたび値が変わります。\n\npublic class Sample6_18 {\n    public static void main(String[] args) {\n        int a = 10;\n        int b = -5;\n        System.out.println(\"Math.PI = \" + Math.PI);\n        System.out.println(\"Math.E  = \" + Math.E);\n        System.out.println(\"Math.max(a, b) = \" + Math.max(a, b));\n        System.out.println(\"Math.min(a, b) = \" + Math.min(a, b));\n        System.out.println(\"Math.random()  = \" + Math.random());\n        System.out.println(\"Math.abs(b) = \" + Math.abs(b));\n        System.out.println(\"Math.pow(a, b) = \" + Math.pow(a, b));\n    }\n}\n\n【配列に関係するメソッド】\n■ Java API\n○ 配列に関係するメソッド\nArrayListも含め配列に関連したメソッドがあります。主なものは以下の表の通りです。\n\n[表6-6 主な配列に関連するメソッド一覧]\n・System クラス｜static void arraycopy(Object src, int srcPos, Object dest, int destPos, int length)：指定した位置から開始する指定ソース配列から転送先の配列の指定位置に配列をコピーします。（Object src：コピーする配列、int srcPos：コピー開始する位置、Object dest：コピー先の配列、int destPos：コピー先の配列の貼り付け位置、int length：コピーする要素数の長さ）\n・Class クラス｜boolean isArray()：このClassオブジェクトが配列かどうかを判定します。配列の場合はtrueを返します。\n・ArrayList クラス｜Object[] toArray()：リスト内のすべての要素を元に配列を返します。\n\nSystem.arraycopy(Object src, int srcPos, Object dest, int destPos, int length)",
+  "studyMeta": {
+    "summary": "Java APIはJavaが提供する標準ライブラリです。すべてのクラスのルートである java.lang.Object クラス（equals, getClass, hashCode, toString）と、文字列比較における ==（参照先比較）と equals()（文字列内容比較）の違い、インスタンス化不要で使える java.lang.Math クラス（PI, E, max, min, random, abs, pow）、さらに System.arraycopy() などの配列関連メソッドを学びます。",
+    "keyPoints": [
+      "Java APIはJava言語が提供する標準ライブラリで、機能を部品化して提供している",
+      "すべてのクラスは extends を書かなくても暗黙的に java.lang.Object クラスを継承している",
+      "Stringの比較では、== は参照先（オブジェクトの同一性）を比較し、.equals() は文字列の内容を比較する",
+      "java.lang.Math クラスの定数（PI, E）やメソッド（max, min, random, abs, pow）はすべて static でインスタンス化不要",
+      "Math.random() は 0.0以上 1.0未満の double 値を返す",
+      "配列関連メソッドとして System.arraycopy()、Class.isArray()、ArrayList.toArray() がある"
+    ],
+    "terms": [
+      {
+        "term": "Java API",
+        "meaning": "Java言語が標準で提供するライブラリ群。"
+      },
+      {
+        "term": "java.lang.Object",
+        "meaning": "Javaのクラス階層の最上位（ルート）に位置するクラス。すべてのクラスが暗黙的に継承する。"
+      },
+      {
+        "term": "equals(Object obj)",
+        "meaning": "オブジェクト同士を比較するメソッド。Stringクラスでは文字列の内容が等しいかを比較する。"
+      },
+      {
+        "term": "java.lang.Math",
+        "meaning": "定数（PI, E）や数学計算メソッド（max, min, random, abs, pow）をすべてstaticで提供するクラス。"
+      },
+      {
+        "term": "System.arraycopy()",
+        "meaning": "コピー元配列の指定位置からコピー先配列の指定位置へ指定要素数をコピーするstaticメソッド。"
+      },
+      {
+        "term": "Class.isArray() / ArrayList.toArray()",
+        "meaning": "isArray()は配列かどうかを判定し、toArray()はArrayListの要素を配列（Object[]）に変換して返す。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "String obj1 = new String(\"こんにちは\"); String obj2 = new String(\"こんにちは\"); のとき、obj1 == obj2 と obj1.equals(obj2) の結果の組み合わせとして正しいものはどれか？",
+        "choices": [
+          "A. obj1 == obj2 は false、obj1.equals(obj2) は true",
+          "B. 両方とも true",
+          "C. 両方とも false",
+          "D. obj1 == obj2 は true、obj1.equals(obj2) は false"
+        ],
+        "answer": "A. obj1 == obj2 は false、obj1.equals(obj2) は true",
+        "explanation": "new String() で別オブジェクトを生成しているため、参照先を比べる == は false、文字列内容を比べる equals() は true になります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "Math.[ ____ ]() メソッドは、0.0以上 1.0未満の double 型の乱数を返す。",
+        "answer": "random",
+        "explanation": "Math.random() は 0.0 <= 値 < 1.0 の範囲の double 値を返します。"
+      },
+      {
+        "type": "選択",
+        "question": "java.lang.Object クラスの説明として正しいものはどれか？",
+        "choices": [
+          "A. すべてのクラスのルートであり、extends を書かなくても暗黙的に継承される",
+          "B. extends Object と明示的に書かないと toString() は使えない",
+          "C. Math クラスのようにインスタンス化できない",
+          "D. 配列関連の arraycopy() メソッドを持つ"
+        ],
+        "answer": "A. すべてのクラスのルートであり、extends を書かなくても暗黙的に継承される",
+        "explanation": "独自に定義したクラスはすべて暗黙的に Object クラスを継承するため、equals() や toString() などのメソッドを利用できます。"
+      }
+    ]
+  }
+}

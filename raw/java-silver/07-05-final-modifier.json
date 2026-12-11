@@ -1,0 +1,102 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    7
+  ],
+  "unitId": "7-5",
+  "unitTitle": "7-5. final修飾子",
+  "unitSlug": "07-05-final-modifier",
+  "fetchedAt": "2026-12-10T07:17:05.374Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "7-5. final修飾子",
+      "heading": "第6章 継承、ポリモフィズム - final修飾子",
+      "text": "■final修飾子\nfinal修飾子はクラス、メソッド、変数に適用することができます。\nただし、それぞれによって具体的な意味は少しずつ異なります。\n\n●クラスに使用：\nクラスにfinalを使用した場合、クラスを拡張できなくなる（継承禁止）。\n[アクセス修飾子] final class クラス名{ }\n\n●変数に使用：\n変数にfinalを使用した場合、変数の値は定数となり、変更できなくなる。\n\n●メソッドに使用：\nメソッドにfinalを使用した場合、オーバーライドできなくなる。\nつまり、finalメソッドは、オーバーライドさせないと宣言したメソッドとなる。\n[アクセス修飾子] final 戻り値の型 メソッド名(引数){ }",
+      "codeBlocks": [
+        "[アクセス修飾子] final class クラス名{ }",
+        "[アクセス修飾子] final 戻り値の型 メソッド名(引数){ }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-05-final-modifier/07-05-7-5-final-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "7-5. final修飾子",
+      "heading": "第6章 継承、ポリモフィズム - final変数の例（Sample6_5.java）",
+      "text": "final変数の例（Sample6_5.java 1〜17行目）",
+      "codeBlocks": [
+        "class FinTest {\n    final int a = 15; // final指定のインスタンス変数です\n    static final int b = 25; // final指定のstatic変数です\n    static int c = 35; // static変数です（変更可能）\n    int d = 45; // インスタンス変数です\n    int e; // インスタンス変数です（デフォルト値で初期化）\n\n    void method() {\n        int f; // ローカル変数（初期化されてません）\n        System.out.println(\"a  \" + a);\n        System.out.println(\"b  \" + b);\n        System.out.println(\"c  \" + c);\n        System.out.println(\"d  \" + d);\n        System.out.println(\"e  \" + e);\n        // System.out.println(\"f   \" +f); //初期化されてないのでコンパイルエラー\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-05-final-modifier/07-05-7-5-final-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "7-5. final修飾子",
+      "heading": "第6章 継承、ポリモフィズム - final変数の例（実行結果）",
+      "text": "Sample6_5.java（18〜26行目）と実行結果\n\n○ Sample6_5.javaの実行結果\na  15\nb  25\nc  50\nd  45\ne  0",
+      "codeBlocks": [
+        "public class Sample6_5 {\n    public static void main(String[] args) {\n        // FinTest.b=50;//b はfinalなので変更不可です\n        FinTest.c = 50; // c は変更可能\n\n        FinTest f = new FinTest();\n        f.method();\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-05-final-modifier/07-05-7-5-final-p03.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "7-5. final修飾子",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/07-05-final-modifier/07-05-7-5-final-p01.png",
+        "raw/java-silver/slides/07-05-final-modifier/07-05-7-5-final-p02.png",
+        "raw/java-silver/slides/07-05-final-modifier/07-05-7-5-final-p03.png"
+      ]
+    }
+  ],
+  "slideCount": 3,
+  "fullText": "## [P.1] 第6章 継承、ポリモフィズム - final修飾子\n■final修飾子\nfinal修飾子はクラス、メソッド、変数に適用することができます。\nただし、それぞれによって具体的な意味は少しずつ異なります。\n\n●クラスに使用：\nクラスにfinalを使用した場合、クラスを拡張できなくなる（継承禁止）。\n[アクセス修飾子] final class クラス名{ }\n\n●変数に使用：\n変数にfinalを使用した場合、変数の値は定数となり、変更できなくなる。\n\n●メソッドに使用：\nメソッドにfinalを使用した場合、オーバーライドできなくなる。\nつまり、finalメソッドは、オーバーライドさせないと宣言したメソッドとなる。\n[アクセス修飾子] final 戻り値の型 メソッド名(引数){ }\n```java\n[アクセス修飾子] final class クラス名{ }\n```\n```java\n[アクセス修飾子] final 戻り値の型 メソッド名(引数){ }\n```\n\n## [P.2] 第6章 継承、ポリモフィズム - final変数の例（Sample6_5.java）\nfinal変数の例（Sample6_5.java 1〜17行目）\n```java\nclass FinTest {\n    final int a = 15; // final指定のインスタンス変数です\n    static final int b = 25; // final指定のstatic変数です\n    static int c = 35; // static変数です（変更可能）\n    int d = 45; // インスタンス変数です\n    int e; // インスタンス変数です（デフォルト値で初期化）\n\n    void method() {\n        int f; // ローカル変数（初期化されてません）\n        System.out.println(\"a  \" + a);\n        System.out.println(\"b  \" + b);\n        System.out.println(\"c  \" + c);\n        System.out.println(\"d  \" + d);\n        System.out.println(\"e  \" + e);\n        // System.out.println(\"f   \" +f); //初期化されてないのでコンパイルエラー\n    }\n}\n```\n\n## [P.3] 第6章 継承、ポリモフィズム - final変数の例（実行結果）\nSample6_5.java（18〜26行目）と実行結果\n\n○ Sample6_5.javaの実行結果\na  15\nb  25\nc  50\nd  45\ne  0\n```java\npublic class Sample6_5 {\n    public static void main(String[] args) {\n        // FinTest.b=50;//b はfinalなので変更不可です\n        FinTest.c = 50; // c は変更可能\n\n        FinTest f = new FinTest();\n        f.method();\n    }\n}\n```",
+  "studyMeta": {
+    "summary": "`final`修飾子をクラス・変数・メソッドにそれぞれ適用したときの意味の違いを学びます。クラスでは継承禁止、変数では定数化（再代入不可）、メソッドではオーバーライド禁止となり、インスタンス変数とローカル変数の初期化ルールの違いもサンプルコードで確認します。",
+    "keyPoints": [
+      "クラスに `final` を付けると継承禁止（サブクラス作成不可）になる。",
+      "変数に `final` を付けると定数となり、後から値を変更できない。",
+      "メソッドに `final` を付けるとオーバーライド禁止になる。",
+      "インスタンス変数はデフォルト値（intなら0）で初期化されるが、ローカル変数は未初期化のまま参照するとコンパイルエラーになる。"
+    ],
+    "terms": [
+      {
+        "term": "finalクラス",
+        "meaning": "`final`修飾子が付いたクラス。他のクラスから継承することができない。"
+      },
+      {
+        "term": "final変数",
+        "meaning": "`final`修飾子が付いた変数。定数となり、一度代入した値を変更できない。"
+      },
+      {
+        "term": "finalメソッド",
+        "meaning": "`final`修飾子が付いたメソッド。サブクラスでオーバーライドすることができない。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "`final`修飾子の適用対象と意味の組み合わせとして正しいものはどれか？",
+        "choices": [
+          "A. クラス：インスタンス化禁止 / 変数：参照禁止 / メソッド：呼び出し禁止",
+          "B. クラス：継承禁止 / 変数：値の変更不可（定数化） / メソッド：オーバーライド禁止",
+          "C. クラス：オーバーロード禁止 / 変数：デフォルト値無効 / メソッド：引数変更禁止",
+          "D. クラス：パッケージ外公開禁止 / 変数：static化 / メソッド：継承禁止"
+        ],
+        "answer": "B. クラス：継承禁止 / 変数：値の変更不可（定数化） / メソッド：オーバーライド禁止",
+        "explanation": "`final`は対象ごとに「クラス＝継承禁止」「変数＝定数化」「メソッド＝オーバーライド禁止」を意味します。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "メソッドに `final` 修飾子を付けると、サブクラスでの [ ____ ] が禁止される。",
+        "answer": "オーバーライド",
+        "explanation": "`final`メソッドはサブクラスで再定義（オーバーライド）させたくない場合に使用します。"
+      }
+    ]
+  }
+}

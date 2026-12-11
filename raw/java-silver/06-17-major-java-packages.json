@@ -1,0 +1,80 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    6
+  ],
+  "unitId": "6-17",
+  "unitTitle": "6-17. Javaの主なパッケージ",
+  "unitSlug": "06-17-major-java-packages",
+  "fetchedAt": "2026-12-10T07:14:45.533Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "6-17. Javaの主なパッケージ",
+      "heading": "第5章 クラス定義 - Javaの主なパッケージ",
+      "text": "■ Javaの主なパッケージ\nJavaでは、開発者が頻繁に使用する機能などを纏めたクラスをパッケージ化して、クラスライブラリという形で提供しています。主なパッケージを以下の表5-2に示します。なお、クラスライブラリの詳細につきましては、https://docs.oracle.com/javase/jp/8/docs/api/ をご参照ください。\nなお、java.langパッケージは、基本パッケージですのでimport文がなくても使用できます。\n\n【表5-2 主なパッケージ】\n・java.lang：Java言語の設計にあたり基本的なクラスを提供します。（主なクラス：Stringクラス、Mathクラス、Integerクラス）\n・java.awt：ユーザインタフェースの作成およびグラフィックスとイメージのペイント用のすべてのクラスを含みます。（主なクラス：Buttonクラス、Canvasクラス、Checkboxクラス）\n・javax.swing：すべてのプラットフォームで可能な限り同じように機能する、「軽量」（Java共通言語）コンポーネントのセットを提供します。（主なクラス：JButtonクラス、JTreeクラス、JTableクラス）\n・java.io：データストリーム、直列化、およびファイルシステムを介したシステム入出力について規定します。（主なクラス：Fileクラス、PrintWriterクラス、BufferedWriterクラス）\n・java.net：ネットワークアプリケーションの実装のためのクラスを提供します。（主なクラス：Socketクラス、ServerSocketクラス、URLクラス）\n・java.util：コレクションフレームワーク、レガシーコレクションクラス、イベントモデル、日時機能、国際化、およびさまざまなユーティリティクラス(String Tokenizer、乱数ジェネレーター、およびビット配列)が含まれています。（主なクラス：HashSetクラス、ArrayListクラス、Vectorクラス）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/06-17-major-java-packages/06-17-6-17-java-p01.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "6-17. Javaの主なパッケージ",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/06-17-major-java-packages/06-17-6-17-java-p01.png"
+      ]
+    }
+  ],
+  "slideCount": 1,
+  "fullText": "第5章 クラス定義 - Javaの主なパッケージ\n■ Javaの主なパッケージ\nJavaでは、開発者が頻繁に使用する機能などを纏めたクラスをパッケージ化して、クラスライブラリという形で提供しています。主なパッケージを以下の表5-2に示します。なお、クラスライブラリの詳細につきましては、https://docs.oracle.com/javase/jp/8/docs/api/ をご参照ください。\nなお、java.langパッケージは、基本パッケージですのでimport文がなくても使用できます。\n\n【表5-2 主なパッケージ】\n・java.lang：Java言語の設計にあたり基本的なクラスを提供します。（主なクラス：Stringクラス、Mathクラス、Integerクラス）\n・java.awt：ユーザインタフェースの作成およびグラフィックスとイメージのペイント用のすべてのクラスを含みます。（主なクラス：Buttonクラス、Canvasクラス、Checkboxクラス）\n・javax.swing：すべてのプラットフォームで可能な限り同じように機能する、「軽量」（Java共通言語）コンポーネントのセットを提供します。（主なクラス：JButtonクラス、JTreeクラス、JTableクラス）\n・java.io：データストリーム、直列化、およびファイルシステムを介したシステム入出力について規定します。（主なクラス：Fileクラス、PrintWriterクラス、BufferedWriterクラス）\n・java.net：ネットワークアプリケーションの実装のためのクラスを提供します。（主なクラス：Socketクラス、ServerSocketクラス、URLクラス）\n・java.util：コレクションフレームワーク、レガシーコレクションクラス、イベントモデル、日時機能、国際化、およびさまざまなユーティリティクラス(String Tokenizer、乱数ジェネレーター、およびビット配列)が含まれています。（主なクラス：HashSetクラス、ArrayListクラス、Vectorクラス）",
+  "studyMeta": {
+    "summary": "Javaがクラスライブラリとして標準提供している代表的な6つのパッケージ（java.lang, java.awt, javax.swing, java.io, java.net, java.util）の役割と主なクラスを一覧で学ぶ単元。特に `java.lang` パッケージは基本パッケージのため `import` 文なしで利用できる点が重要。",
+    "keyPoints": [
+      "`java.lang` は基本パッケージであり、`import` 文を記述しなくても `String`, `Math`, `Integer` 等を使用できる",
+      "`java.util` には `ArrayList`, `HashSet`, `Vector` などのコレクションフレームワークやユーティリティクラスが含まれる",
+      "`java.io` はファイルやデータストリームの入出力、`java.net` はネットワーク、`java.awt` / `javax.swing` はGUIコンポーネントを提供する"
+    ],
+    "terms": [
+      {
+        "term": "java.lang",
+        "meaning": "Javaの基本クラス（String, Math, Integer等）を提供するパッケージ。import文なしで使用可能。"
+      },
+      {
+        "term": "java.util",
+        "meaning": "コレクション（ArrayList, HashSet等）やユーティリティクラスを提供するパッケージ。"
+      },
+      {
+        "term": "java.io",
+        "meaning": "データストリーム、直列化、ファイル入出力（File, PrintWriter, BufferedWriter等）を提供するパッケージ。"
+      },
+      {
+        "term": "java.net",
+        "meaning": "ネットワークアプリケーション用クラス（Socket, ServerSocket, URL等）を提供するパッケージ。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "穴埋め",
+        "question": "`String` や `Math` などの基本クラスを含む [ ____ ] パッケージは、`import` 文がなくても使用できる。",
+        "answer": "java.lang",
+        "explanation": "java.lang は基本パッケージのため、import文を省略してそのまま利用できます。"
+      },
+      {
+        "type": "選択",
+        "question": "`ArrayList` や `HashSet` などのコレクションクラスが含まれるパッケージはどれか？",
+        "choices": [
+          "A. java.lang",
+          "B. java.io",
+          "C. java.util",
+          "D. java.net"
+        ],
+        "answer": "C. java.util",
+        "explanation": "ArrayList, HashSet, Vector などのコレクションフレームワークは java.util パッケージに含まれます。"
+      }
+    ]
+  }
+}

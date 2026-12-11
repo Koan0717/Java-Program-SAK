@@ -1,0 +1,219 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    10
+  ],
+  "unitId": "11",
+  "unitTitle": "11. Java 11 追加内容",
+  "unitSlug": "11-java-11-additions",
+  "fetchedAt": "2026-12-10T07:30:35.767Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "11-1. ポイント",
+      "heading": "Java SE 11 追加内容 - ポイント",
+      "text": "JavaSE 11 の追加内容について:\n- 可変長引数\n- ローカル変数の型推論\n- クラスパス\n- モジュール・システム",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/11-java-11-additions/11-01-11-1-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "11-2. 可変長引数",
+      "heading": "可変長引数",
+      "text": "今まで定義してきたメソッドは引数の数が固定されていましたが、これを可変に扱えるように定義する方法として可変長引数があります。\n書式: [アクセス修飾子] 戻り値 メソッド名 (データ型... 変数名) { 処理 }\n\n可変長引数の使用に関するルール:\n- データ型の異なる引数を併用できる。併用した場合は必ず引数の最後に記述する。\n  例) void method (String s, int... a) { } // OK\n  例) void method (int... a, String s) { } // NG（可変長引数は最後に置く必要がある）\n- 可変長引数は1つしか使用できない\n  例) void method(String... s, int... a) { } // NG\n\nサンプル解説: 受け取った引数は配列として扱う（a[0]は20、a.lengthは2、存在しない要素a[3]では配列同様に例外が発生）。",
+      "codeBlocks": [
+        "public class Sample {\n    public static void main(String args[]) {\n        method(20, 40);\n    }\n    static void method(int... a) {\n        System.out.println(a[0]);      // 20(受け取った引数は配列として扱う)\n        System.out.println(a[3]);      // NG(配列同様、存在しない要素では例外が発生)\n        System.out.println(a.length);  // 2\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/11-java-11-additions/11-02-11-2-p01.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "11-3. ローカル変数の型推論",
+      "heading": "ローカル変数の型推論",
+      "text": "JDK10より、Local-Variable Type Inference（ローカル変数型推論）が使用できます。\nローカル変数の宣言時に特定のデータ型を指定せず、var を使用できます。初期化時の右辺の値から左辺のデータ型を推論することができます。\n例) var num = 10; （num は int型）\n\nfor文、拡張for文、try-with-resources文内を含めたローカル変数の初期化時にvarを使用することができますが、メソッドの引数、コンストラクタの引数、メソッドの戻り値、メンバ変数、catchブロックでは使用できません。\n\nサンプル解説:\n- var a = 123; / static var b = 456; → NG（メンバ変数では使用不可）\n- var c; → NG（初期化せず宣言のみでは使用不可）\n- var d = 789; / var e = \"Hello\"; → OK\n- var f = null; → NG（nullの初期化では型推論できないため使用不可）\n- final var g = 123; → OK（定数でも使用可）\n- var final h = 456; → NG（finalはvarの左側に記述）",
+      "codeBlocks": [
+        "public class Sample {\n    var a = 123;          // NG (メンバ変数(インスタンス変数)では使用不可)\n    static var b = 456;   // NG (メンバ変数(static変数)では使用不可)\n    public static void main(String args[]) {\n        var c;            // NG (初期化せず宣言のみでは使用不可)\n        var d = 789;      // OK\n        var e = \"Hello\";  // OK\n        var f = null;     // NG (null の初期化では型推論できないため使用不可)\n        final var g = 123;// OK (定数でも使用可)\n        var final h = 456;// NG (finalを使用する際はvarの左側に記述)\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/11-java-11-additions/11-03-11-3-p01.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "11-4. クラスパス",
+      "heading": "クラスパス",
+      "text": "ソースのコンパイル・実行コマンド:\n- コンパイル: javac -d クラスファイル出力先 ソースファイル名.java\n- 実行: java 完全修飾クラス名\n\njavacコマンドでは「-d」オプションを指定することで、パッケージ名に対応したディレクトリを必要に応じて作成します。また、コンパイルするソースファイルをスペース区切りで複数指定することも可能です。\njavaコマンドでは実行するクラス名を指定しますが、そのクラスの検索先（クラスパス）を指定することができます。\n- -classpath（または、-cp）: クラスファイルを検索する位置を指定（例: java -cp ..\\bin Main）\n\nJava 11 から「Launch Single-File Source-code Programs」が導入され、一定のルールに従って書かれたコードはコンパイルせずに実行することが可能になりました。\n例) java ソースファイル名.java\nソースファイル内の先頭に記述されたクラスのmainメソッドが実行されるため、先頭クラス（class Sample {}）にmainメソッドがなく2番目のクラス（class Main）にmainメソッドがある場合はエラーとなります。",
+      "codeBlocks": [
+        "javac -d クラスファイル出力先 ソースファイル名.java",
+        "java -cp ..\\bin Main",
+        "java ソースファイル名.java",
+        "class Sample { }\nclass Main {\n    public static void main(String args[]) { System.out.println(\"Hello\"); }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/11-java-11-additions/11-04-11-4-p01.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "11-5. モジュール・システム",
+      "heading": "モジュール・システム（目的と概要）",
+      "text": "Java 9 より、モジュール・システムが導入されました。プログラムの最小単位としてクラスが存在し、それをグループ化する役割としてパッケージが用意されています。モジュールはそのパッケージを更にグループ化する仕組みとなります。\n\nモジュール化の主な目的:\n- 信頼性の高い構成: モジュール間の依存性を明示的に宣言するメカニズムが提供されるため、コンパイル時と実行時の両方で依存性を認識できる\n- 強力なカプセル化: モジュール内のパッケージは、そのモジュールで明示的にエクスポートされた場合のみ他モジュールからアクセスが可能。セキュリティが向上する。\n- スケーラブルなJavaプラットフォーム: Java 9以降、基本的なAPIモジュールが分割されており、最適なモジュールの組み合わせでJREを構築できるためJREのサイズを大幅に削減できる。\n- プラットフォームの整合性向上: 内部APIは完全にカプセル化され、アプリケーションには非公開にすることができる。\n- パフォーマンスの向上: 必要なクラスが特定のモジュール内にしかないことでJVMの最適化手法によるパフォーマンスがさらに向上する。\n\nJava 9以降ではJava SEの基本APIもモジュールに分割されている（例: java.base モジュールには java.lang, java.text, java.util 等が含まれる）。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/11-java-11-additions/11-05-11-5-p01.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "11-5. モジュール・システム",
+      "heading": "モジュール・システム（module-info.javaの構文）",
+      "text": "モジュールの宣言は module-info.java というファイル内に記述し、このモジュールに含まれるクラスと module-info.java を併せてコンパイルすることでモジュールを作成できます。\nモジュール名にはパッケージ名と同じようにドットで区切った名前を使用できます。\n\n代表的なモジュールディレクティブ:\n- requires: このモジュール内のクラスで他のモジュールに含まれるクラスを参照している場合にそのモジュール名を記述する\n- exports: モジュール内に含まれる公開したいパッケージ名を記述することで、他モジュールからそのパッケージに含まれるクラスを参照可能にする\n\nまた、すべてのモジュールは「requires java.base;」を暗黙的に行っています。",
+      "codeBlocks": [
+        "module モジュール名 {\n    requires 依存しているモジュール名;\n    exports 公開するパッケージ名;\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/11-java-11-additions/11-05-11-5-p02.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "11-5. モジュール・システム",
+      "heading": "モジュール・システム（モジュールの種類とコマンド・オプション）",
+      "text": "モジュールの3種類:\n- 名前付きモジュール: 独自にモジュール名をつけ、依存するモジュールや公開するパッケージを指定している（module-info.classがある）モジュール。モジュールパス（--module-path）上に配置する。\n- 自動モジュール: モジュールパス上に存在し、モジュール名を持たない（module-info.classがない）モジュール。全てのパッケージをexportsし、モジュールパス上のすべてのモジュールをrequiresする。\n- 無名モジュール: クラスパス上に存在し、モジュール名を持たない（module-info.classがない）モジュール。全てのパッケージをexportsし、モジュールパス上のすべてのモジュールをrequiresする。\n\nモジュールに関するコマンド・オプション:\n- jdeps コマンド: 依存するモジュールや必要とするパッケージ名など、指定ファイルの依存関係を調べる（例: jdeps pkg\\sample\\main\\Main.class）\n- --module-path（または -p）: アプリケーション・モジュールを検索する位置を指定（例: javac -d . --module-path ..\\bin Main.java module-info.java）\n- --module（または -m）: モジュール名とエントリ・ポイントとなるクラス（mainクラス）を指定（例: java -p ..\\bin --module mod.main/pkg.sample.main.Main）\n- --describe-module: モジュール記述子（module-info.java）の情報を表示（例: java -p . --describe-module mod.main）\n- --show-module-resolution: モジュールの解決の様子を出力（例: java --show-module-resolution -p ..\\bin -m mod.main/pkg.sample.main.Main）",
+      "codeBlocks": [
+        "jdeps pkg\\sample\\main\\Main.class",
+        "javac -d . --module-path ..\\bin Main.java module-info.java",
+        "java -p ..\\bin --module mod.main/pkg.sample.main.Main",
+        "java -p . --describe-module mod.main",
+        "java --show-module-resolution -p ..\\bin -m mod.main/pkg.sample.main.Main"
+      ],
+      "screenshotPath": "raw/java-silver/slides/11-java-11-additions/11-05-11-5-p03.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "11-1. ポイント",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/11-java-11-additions/11-01-11-1-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "11-2. 可変長引数",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/11-java-11-additions/11-02-11-2-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "11-3. ローカル変数の型推論",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/11-java-11-additions/11-03-11-3-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "11-4. クラスパス",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/11-java-11-additions/11-04-11-4-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "11-5. モジュール・システム",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/11-java-11-additions/11-05-11-5-p01.png",
+        "raw/java-silver/slides/11-java-11-additions/11-05-11-5-p02.png",
+        "raw/java-silver/slides/11-java-11-additions/11-05-11-5-p03.png"
+      ]
+    }
+  ],
+  "slideCount": 7,
+  "fullText": "## Java SE 11 追加内容\n可変長引数（データ型... 変数名、引数の最後に1つのみ）、ローカル変数の型推論（var、初期化必須・null不可・メンバ変数や引数/戻り値不可・final varはOK）、クラスパス（-classpath / -cp）と単一ソースファイル実行（java ファイル名.java、先頭クラスのmainを実行）、モジュール・システム（module-info.javaのrequires/exports、暗黙的requires java.base、名前付き/自動/無名モジュール、jdeps / -p / -m / --describe-module / --show-module-resolution）を解説。",
+  "studyMeta": {
+    "summary": "Java SE 11試験で追加された4つの重要トピック（可変長引数、ローカル変数の型推論var、クラスパスと単一ファイル実行、モジュール・システム）を学ぶ単元です。varの使用可否ルールや、module-info.javaのrequires/exports、名前付き・自動・無名モジュールの違い、jdepsや--module-path/-mなどのコマンドオプションを整理しています。",
+    "keyPoints": [
+      "可変長引数（データ型... 変数名）はメソッド内で配列として扱われ、1メソッドに1つまで・必ず引数の最後に記述する",
+      "var（ローカル変数型推論）は初期化が必須で、null初期化・メンバ変数・メソッド引数/戻り値・catchブロックでは使用不可（final varは可、var finalは不可）",
+      "java -cp / -classpath でクラス検索先を指定でき、Java 11からは java ファイル名.java でコンパイルせず先頭クラスのmainを実行可能",
+      "モジュールはパッケージをさらにグループ化する仕組みで、module-info.java に requires（依存モジュール）と exports（公開パッケージ）を記述する",
+      "すべてのモジュールは requires java.base; を暗黙的に行っている",
+      "モジュールの3種類は「名前付きモジュール（module-infoあり・モジュールパス）」「自動モジュール（module-infoなし・モジュールパス）」「無名モジュール（module-infoなし・クラスパス）」",
+      "モジュール関連コマンド：jdeps（依存関係調査）、-p/--module-path、-m/--module（モジュール名/完全修飾クラス名）、--describe-module、--show-module-resolution"
+    ],
+    "terms": [
+      {
+        "term": "可変長引数 (データ型... 変数名)",
+        "meaning": "メソッドの引数を可変個受け取り、メソッド内で配列として扱える構文。引数リストの最後に1つだけ記述可能。"
+      },
+      {
+        "term": "var（ローカル変数の型推論）",
+        "meaning": "JDK 10で導入。ローカル変数宣言時に右辺の初期値から型を推論する。初期化必須・null不可・メンバ変数や引数には不可。"
+      },
+      {
+        "term": "-classpath / -cp",
+        "meaning": "javaコマンド等でクラスファイルの検索先（クラスパス）を指定するオプション。"
+      },
+      {
+        "term": "Launch Single-File Source-code Programs",
+        "meaning": "Java 11で導入された、java ソースファイル名.java でコンパイルせずに先頭クラスのmainを実行できる機能。"
+      },
+      {
+        "term": "module-info.java",
+        "meaning": "モジュールの宣言（module名、requires、exports等）を記述するファイル。"
+      },
+      {
+        "term": "requires / exports",
+        "meaning": "module-info.java内のディレクティブ。requiresは依存するモジュール名、exportsは外部に公開するパッケージ名を指定する。"
+      },
+      {
+        "term": "名前付き / 自動 / 無名モジュール",
+        "meaning": "名前付きはmodule-infoあり（モジュールパス）、自動はmodule-infoなし（モジュールパス）、無名はmodule-infoなし（クラスパス）。"
+      },
+      {
+        "term": "jdeps / -p / -m",
+        "meaning": "jdepsは依存関係を調べるコマンド、-p（--module-path）はモジュールパス指定、-m（--module）はモジュール名/mainクラス指定。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "ローカル変数の型推論 var を用いた記述のうち、コンパイルエラーにならないものはどれか？",
+        "choices": [
+          "A. var a = null;",
+          "B. var b; b = 10;",
+          "C. final var c = 123;",
+          "D. var final d = 456;"
+        ],
+        "answer": "C. final var c = 123;",
+        "explanation": "varは初期化必須かつnull不可であり、finalを付ける場合は var の左側に記述します。"
+      },
+      {
+        "type": "選択",
+        "question": "可変長引数のメソッド定義として正しいものはどれか？",
+        "choices": [
+          "A. void method(int... a, String s) {}",
+          "B. void method(String... s, int... a) {}",
+          "C. void method(String s, int... a) {}",
+          "D. void method(int a...) {}"
+        ],
+        "answer": "C. void method(String s, int... a) {}",
+        "explanation": "可変長引数は「データ型... 変数名」で記述し、1メソッドにつき1つまで・必ず引数リストの最後に配置します。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "すべてのモジュールは、java.langやjava.utilなどを含む [ ____ ] モジュールを暗黙的に requires している。",
+        "answer": "java.base",
+        "explanation": "java.baseはすべてのモジュールが暗黙的に依存する基本モジュールです。"
+      },
+      {
+        "type": "選択",
+        "question": "module-info.class を持たず、モジュールパス（--module-path）上に配置されたモジュールの名称はどれか？",
+        "choices": [
+          "A. 名前付きモジュール",
+          "B. 自動モジュール",
+          "C. 無名モジュール",
+          "D. 暗黙モジュール"
+        ],
+        "answer": "B. 自動モジュール",
+        "explanation": "module-info.classがなくモジュールパス上にあるのが自動モジュール、クラスパス上にあるのが無名モジュールです。"
+      }
+    ]
+  }
+}

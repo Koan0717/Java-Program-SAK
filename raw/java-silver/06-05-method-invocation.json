@@ -1,0 +1,129 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    4
+  ],
+  "unitId": "6-5",
+  "unitTitle": "6-5. メソッドの呼び出し",
+  "unitSlug": "06-05-method-invocation",
+  "fetchedAt": "2026-12-10T07:10:22.282Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "6-5. メソッドの呼び出し",
+      "heading": "第5章 クラス定義 メソッドの呼び出し",
+      "text": "○ メソッドの呼び出し\nインスタンス化されたオブジェクトのメソッドを呼び出すには、参照変数名.メソッド名() で行います。\n\nメソッド呼び出し(Sample5_3.java)\n[図解] `Teacher` クラス内で `String name;`（フィールド又はインスタンス変数、変数名は name）、`setName(String x)`（メソッド又は関数、メソッド名は setName）、`getName()`（メソッド又は関数、メソッド名は getName）が定義されている。",
+      "codeBlocks": [
+        "class Teacher {\n    String name;\n\n    void setName(String x) {\n        name = x;\n    }\n\n    String getName() {\n        return name;\n    }\n}\n\nclass Sample5_3 {\n    public static void main(String[] args) {"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-05-method-invocation/06-05-6-5-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "6-5. メソッドの呼び出し",
+      "heading": "第5章 クラス定義 メソッドの呼び出し",
+      "text": "Sample5_3.java（続き）\n\n○ Sample5_3.javaの実行結果\n名前：佐藤さん\n名前：田中さん",
+      "codeBlocks": [
+        "        // 佐藤さんオブジェクトをインスタンス化しメソッドを呼び出し名前を代入\n        Teacher s1 = new Teacher();\n        s1.setName(\"佐藤さん\");\n\n        // 田中さんオブジェクトをインスタンス化しメソッドを呼び出し名前を代入\n        Teacher s2 = new Teacher();\n        s2.setName(\"田中さん\");\n\n        // 名前を表示\n        System.out.println(\"名前：\" + s1.getName());\n        System.out.println(\"名前：\" + s2.getName());\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-05-method-invocation/06-05-6-5-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "6-5. メソッドの呼び出し",
+      "heading": "第5章 クラス定義 メソッドの呼び出し",
+      "text": "○ メソッド名\nメソッド名は、識別子の規則に従えば、任意の名前を付けることができます。\n\n○ 引数型と引数名\n引数はメソッドの呼び出し元から渡された値をメソッド内で実行させるために記入します。\n引数型は渡される値の型、引数名は渡される値をメソッド内で使用する際の変数名を表します。\n引数を0個以上指定することができますが、「引数型 引数名」の後にカンマで区切って増やします。\n渡される値がない場合は単に( )を記載します。\n\n○ staticメソッド（クラスメソッド）\nstaticメソッドは、定義する構文の先頭にstaticキーワードを記入して使用します。\n注意としてstaticメソッドから自身のクラス内のstaticでないメソッドは実行することはできません。",
+      "codeBlocks": [
+        "class Human {\n    static void show(){ //staticメソッド\n        System.out.println(\"staticメソッド\");\n        show2(); //staticでないメソッドを呼んでいますが、これはコンパイルエラーになります。\n    }\n    void show2(){\n        System.out.println(\"非staticメソッド\");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-05-method-invocation/06-05-6-5-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "6-5. メソッドの呼び出し",
+      "heading": "第5章 クラス定義 メソッドの呼び出し",
+      "text": "■メソッドの呼び出し\nインスタンスメソッドの呼び出しは、「参照変数名.メソッド名」で行います。\nstaticメソッドは、「クラス名.メソッド名」で行います。\nただし、staticメソッドはインスタンスメソッドと同様に「参照変数名.staticメソッド名」でも行うことができます。\n\nメソッドの呼び出し例(Sample5_4.java)",
+      "codeBlocks": [
+        "class MetTest {\n    static void metTest1() { // staticメソッドの定義です\n        System.out.println(\"staticメソッドが呼ばれました。\");\n    }\n    void metTest2() { // インスタンスメソッドの定義です\n        System.out.println(\"インスタンスメソッドが呼ばれました。\");\n    }\n}\n\npublic class Sample5_4 {\n    public static void main(String[] args) {\n        MetTest.metTest1(); // クラス名.Staticメソッド名\n        // MetTest.metTest2(); //staticメソッドでないので不可\n        System.out.println();"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-05-method-invocation/06-05-6-5-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "6-5. メソッドの呼び出し",
+      "heading": "第5章 クラス定義 メソッドの呼び出し",
+      "text": "Sample5_4.java（続き）\n\n○ Sample5_4.javaの実行結果\nstaticメソッドが呼ばれました。\n\nstaticメソッドが呼ばれました。\nインスタンスメソッドが呼ばれました。",
+      "codeBlocks": [
+        "        MetTest mt = new MetTest(); // インスタンス化\n        mt.metTest1(); // staticメソッドはこの呼び出しでも可\n        mt.metTest2(); // 参照変数名.メソッド名\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-05-method-invocation/06-05-6-5-p05.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "6-5. メソッドの呼び出し",
+      "pageCount": 5,
+      "slides": [
+        "raw/java-silver/slides/06-05-method-invocation/06-05-6-5-p01.png",
+        "raw/java-silver/slides/06-05-method-invocation/06-05-6-5-p02.png",
+        "raw/java-silver/slides/06-05-method-invocation/06-05-6-5-p03.png",
+        "raw/java-silver/slides/06-05-method-invocation/06-05-6-5-p04.png",
+        "raw/java-silver/slides/06-05-method-invocation/06-05-6-5-p05.png"
+      ]
+    }
+  ],
+  "slideCount": 5,
+  "fullText": "第5章 クラス定義 メソッドの呼び出し\n○ メソッドの呼び出し\nインスタンス化されたオブジェクトのメソッドを呼び出すには、参照変数名.メソッド名() で行います。\n\nメソッド呼び出し(Sample5_3.java)\n[図解] `Teacher` クラス内で `String name;`（フィールド又はインスタンス変数、変数名は name）、`setName(String x)`（メソッド又は関数、メソッド名は setName）、`getName()`（メソッド又は関数、メソッド名は getName）が定義されている。\nclass Teacher {\n    String name;\n\n    void setName(String x) {\n        name = x;\n    }\n\n    String getName() {\n        return name;\n    }\n}\n\nclass Sample5_3 {\n    public static void main(String[] args) {\n\n第5章 クラス定義 メソッドの呼び出し\nSample5_3.java（続き）\n\n○ Sample5_3.javaの実行結果\n名前：佐藤さん\n名前：田中さん\n        // 佐藤さんオブジェクトをインスタンス化しメソッドを呼び出し名前を代入\n        Teacher s1 = new Teacher();\n        s1.setName(\"佐藤さん\");\n\n        // 田中さんオブジェクトをインスタンス化しメソッドを呼び出し名前を代入\n        Teacher s2 = new Teacher();\n        s2.setName(\"田中さん\");\n\n        // 名前を表示\n        System.out.println(\"名前：\" + s1.getName());\n        System.out.println(\"名前：\" + s2.getName());\n    }\n}\n\n第5章 クラス定義 メソッドの呼び出し\n○ メソッド名\nメソッド名は、識別子の規則に従えば、任意の名前を付けることができます。\n\n○ 引数型と引数名\n引数はメソッドの呼び出し元から渡された値をメソッド内で実行させるために記入します。\n引数型は渡される値の型、引数名は渡される値をメソッド内で使用する際の変数名を表します。\n引数を0個以上指定することができますが、「引数型 引数名」の後にカンマで区切って増やします。\n渡される値がない場合は単に( )を記載します。\n\n○ staticメソッド（クラスメソッド）\nstaticメソッドは、定義する構文の先頭にstaticキーワードを記入して使用します。\n注意としてstaticメソッドから自身のクラス内のstaticでないメソッドは実行することはできません。\nclass Human {\n    static void show(){ //staticメソッド\n        System.out.println(\"staticメソッド\");\n        show2(); //staticでないメソッドを呼んでいますが、これはコンパイルエラーになります。\n    }\n    void show2(){\n        System.out.println(\"非staticメソッド\");\n    }\n}\n\n第5章 クラス定義 メソッドの呼び出し\n■メソッドの呼び出し\nインスタンスメソッドの呼び出しは、「参照変数名.メソッド名」で行います。\nstaticメソッドは、「クラス名.メソッド名」で行います。\nただし、staticメソッドはインスタンスメソッドと同様に「参照変数名.staticメソッド名」でも行うことができます。\n\nメソッドの呼び出し例(Sample5_4.java)\nclass MetTest {\n    static void metTest1() { // staticメソッドの定義です\n        System.out.println(\"staticメソッドが呼ばれました。\");\n    }\n    void metTest2() { // インスタンスメソッドの定義です\n        System.out.println(\"インスタンスメソッドが呼ばれました。\");\n    }\n}\n\npublic class Sample5_4 {\n    public static void main(String[] args) {\n        MetTest.metTest1(); // クラス名.Staticメソッド名\n        // MetTest.metTest2(); //staticメソッドでないので不可\n        System.out.println();\n\n第5章 クラス定義 メソッドの呼び出し\nSample5_4.java（続き）\n\n○ Sample5_4.javaの実行結果\nstaticメソッドが呼ばれました。\n\nstaticメソッドが呼ばれました。\nインスタンスメソッドが呼ばれました。\n        MetTest mt = new MetTest(); // インスタンス化\n        mt.metTest1(); // staticメソッドはこの呼び出しでも可\n        mt.metTest2(); // 参照変数名.メソッド名\n    }\n}",
+  "studyMeta": {
+    "summary": "インスタンスメソッドとstaticメソッドの呼び出し方と制約を学ぶ単元です。インスタンスメソッドは `参照変数名.メソッド名()` で呼び出し、staticメソッドは `クラス名.メソッド名()` に加えて `参照変数名.staticメソッド名()` でも呼び出せることを確認します。また、staticメソッドから同クラス内の非staticメソッドを直接呼び出すとコンパイルエラーになる重要ルールを習得します。",
+    "keyPoints": [
+      "インスタンスメソッドは `参照変数名.メソッド名()` で呼び出す（`クラス名.メソッド名()` は不可）",
+      "staticメソッドは `クラス名.メソッド名()` で呼び出すのが基本だが、`参照変数名.staticメソッド名()` でも呼び出せる",
+      "staticメソッドから自身のクラス内の非staticメソッドを直接呼び出すとコンパイルエラーになる",
+      "メソッドの引数は0個以上指定でき、複数ある場合はカンマ区切りで `引数型 引数名` を並べる"
+    ],
+    "terms": [
+      {
+        "term": "参照変数名.メソッド名()",
+        "meaning": "インスタンス化されたオブジェクトのメソッド（インスタンスメソッド）を呼び出す基本構文。"
+      },
+      {
+        "term": "クラス名.メソッド名()",
+        "meaning": "インスタンス化せずにstaticメソッド（クラスメソッド）を呼び出す基本構文。"
+      },
+      {
+        "term": "staticメソッドの制約",
+        "meaning": "staticメソッド内から同クラス内の非staticメソッドを直接呼び出すとコンパイルエラーになるルール。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "クラス `MetTest` に `static void metTest1()` と `void metTest2()` が定義されているとき、コンパイルエラーになる呼び出しはどれか？（`MetTest mt = new MetTest();` とする）",
+        "choices": [
+          "A. MetTest.metTest2();",
+          "B. MetTest.metTest1();",
+          "C. mt.metTest1();",
+          "D. mt.metTest2();"
+        ],
+        "answer": "A. MetTest.metTest2();",
+        "explanation": "metTest2() はインスタンスメソッドのため、クラス名から直接呼び出すことはできません。一方、staticメソッドはクラス名・参照変数のどちらからでも呼び出せます。"
+      },
+      {
+        "type": "選択",
+        "question": "staticメソッド内から同じクラス内の非staticメソッドを直接呼び出した場合、どうなるか？",
+        "choices": [
+          "A. コンパイルエラーになる",
+          "B. 正常に実行される",
+          "C. 実行時例外が発生する",
+          "D. 何もしない"
+        ],
+        "answer": "A. コンパイルエラーになる",
+        "explanation": "staticメソッドはインスタンスが存在しなくても呼べるため、インスタンスに依存する非staticメソッドを直接呼び出すとコンパイルエラーになります。"
+      }
+    ]
+  }
+}

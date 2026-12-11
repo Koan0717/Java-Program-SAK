@@ -1,0 +1,131 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    6
+  ],
+  "unitId": "6-6",
+  "unitTitle": "6-6. インスタンス化",
+  "unitSlug": "06-06-instantiation",
+  "fetchedAt": "2026-12-10T07:10:56.260Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "6-6. インスタンス化",
+      "heading": "第5章 クラス定義 インスタンス化",
+      "text": "○ インスタンス化\nインスタンス化は、クラスを基にしてオブジェクトを作成することでしたが、newキーワードを使用して行います。\nひとつのクラスを基に複数のオブジェクトが作成できます。\n例えば、Carクラスから3つのオブジェクトを生成します。\n\n[図解] 図5-5 インスタンス化：「Carクラス（車の設計図）」から「オブジェクトを生成する」ことで、car1、car2、car3 の3台の車オブジェクトが生成されるイメージ。\n\n図5-5のように3台の車が作成されたと考えてください。これをプログラムにすると以下のような構文になります。\n\nクラス名 変数名 = new クラス名();\n\nクラスをインスタンス化するには、まず、インスタンス化したオブジェクトの変数名を宣言します。\nオブジェクトの変数名の宣言は、クラス名 変数名 の形で行います。\n次に new クラス名() は、クラスのインスタンス化を行う部分です。\nこれらを = で結ぶことにより生成したオブジェクトを変数名で参照するということになります。",
+      "codeBlocks": [
+        "クラス名 変数名 = new クラス名();"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "6-6. インスタンス化",
+      "heading": "第5章 クラス定義 インスタンス化",
+      "text": "○ メソッドの呼び出し（値を渡す）\nしかし、このままでは走るだけです。各車の色やナンバー、燃料など何も決まっていません。\nそこでCarクラスでは、各オブジェクトに機能を加えていきます。\nここでいう機能とは、車のナンバーなどのことを指します。\nCarクラスの中には、車の機能となるナンバーや燃料を決める工場があります。\n\n各工場名はCarクラスのメソッド名になります。\n機能を付けるには、各メソッドを呼び出す必要があります。\n以下のような構文になります。\n\n参照変数名.メソッド名(引数);\n\nたとえば、car1は赤色の車にするとします。その場合は、\ncar1.setColor(\"red\");\nと書きます。すると、色工場では、car1は赤い色であると認識します。\n\n[図解] 図5-6 インスタンス化（メソッドの呼び出し）：色工場 `setColor(引数)`、ナンバー工場 `setNumber(引数)`、燃料工場 `setGas(引数)` に car1〜car3 が通って属性を設定されるイメージ。",
+      "codeBlocks": [
+        "参照変数名.メソッド名(引数);",
+        "car1.setColor(\"red\");"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "6-6. インスタンス化",
+      "heading": "第5章 クラス定義 インスタンス化",
+      "text": "○ メソッドの呼び出し（値を返す）\n各オブジェクトに機能を加えたら、次はそれらの機能を呼び出します。\n「この車は、こんな車です」とお客さんに見せるようなイメージです。\n機能を加える時と同じくメソッドを呼び出し、表示させます。\n\n参照変数名.メソッド名();\n\n呼び出されたメソッド内では、求められたデータを返す作業を行います。\n\n[図解] 図5-7 インスタンス化（値を返す）：呼び出し側が「car1ってどんな車？」とメソッドを呼び出し、メソッド側から「色：赤、ナンバー：100、燃料：20.5」と赤い car1 のデータを返すイメージ。\n\nでは、実際にプログラムに書いてみます。",
+      "codeBlocks": [
+        "参照変数名.メソッド名();"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "6-6. インスタンス化",
+      "heading": "第5章 クラス定義 インスタンス化",
+      "text": "インスタンス化の例(Sample5_5.java)",
+      "codeBlocks": [
+        "public class Sample5_5 {\n    public static void main(String[] args) {\n        // インスタンス化\n        Car car1 = new Car();\n        Car car2 = new Car();\n        Car car3 = new Car();\n\n        // メソッドの呼び出し\n        car1.setColor(\"red\"); // 車の色\n        car2.setColor(\"blue\");\n        car3.setColor(\"green\");\n\n        car1.setNumber(100); // 車のナンバー\n        car2.setNumber(200);\n        car3.setNumber(300);\n\n        car1.setGas(20.5); // 車の燃料\n        car2.setGas(30.5);\n        car3.setGas(40.5);\n\n        car1.show(); // すべて表示"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "6-6. インスタンス化",
+      "heading": "第5章 クラス定義 インスタンス化",
+      "text": "Sample5_5.java（続き）",
+      "codeBlocks": [
+        "        car2.show();\n        car3.show();\n    }\n}\n\nclass Car {\n    String color;\n    int number;\n    double gas;\n\n    public void setColor(String c) {\n        color = c;\n    }\n\n    public void setNumber(int n) {\n        number = n;\n    }\n\n    public void setGas(double g) {\n        gas = g;\n    }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "6-6. インスタンス化",
+      "heading": "第5章 クラス定義 インスタンス化",
+      "text": "Sample5_5.java（続き）\n\n○ Sample5_5.javaの実行結果\n車の色は red ナンバーは [100] 燃料は [20.5]\n車の色は blue ナンバーは [200] 燃料は [30.5]\n車の色は green ナンバーは [300] 燃料は [40.5]",
+      "codeBlocks": [
+        "    public void show() {\n        System.out.println(\"車の色は \" + color + \" ナンバーは [\" + number + \"] 燃料は [\" + gas + \"] \");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p06.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "6-6. インスタンス化",
+      "pageCount": 6,
+      "slides": [
+        "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p01.png",
+        "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p02.png",
+        "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p03.png",
+        "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p04.png",
+        "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p05.png",
+        "raw/java-silver/slides/06-06-instantiation/06-06-6-6-p06.png"
+      ]
+    }
+  ],
+  "slideCount": 6,
+  "fullText": "第5章 クラス定義 インスタンス化\n○ インスタンス化\nインスタンス化は、クラスを基にしてオブジェクトを作成することでしたが、newキーワードを使用して行います。\nひとつのクラスを基に複数のオブジェクトが作成できます。\n例えば、Carクラスから3つのオブジェクトを生成します。\n\n[図解] 図5-5 インスタンス化：「Carクラス（車の設計図）」から「オブジェクトを生成する」ことで、car1、car2、car3 の3台の車オブジェクトが生成されるイメージ。\n\n図5-5のように3台の車が作成されたと考えてください。これをプログラムにすると以下のような構文になります。\n\nクラス名 変数名 = new クラス名();\n\nクラスをインスタンス化するには、まず、インスタンス化したオブジェクトの変数名を宣言します。\nオブジェクトの変数名の宣言は、クラス名 変数名 の形で行います。\n次に new クラス名() は、クラスのインスタンス化を行う部分です。\nこれらを = で結ぶことにより生成したオブジェクトを変数名で参照するということになります。\nクラス名 変数名 = new クラス名();\n\n第5章 クラス定義 インスタンス化\n○ メソッドの呼び出し（値を渡す）\nしかし、このままでは走るだけです。各車の色やナンバー、燃料など何も決まっていません。\nそこでCarクラスでは、各オブジェクトに機能を加えていきます。\nここでいう機能とは、車のナンバーなどのことを指します。\nCarクラスの中には、車の機能となるナンバーや燃料を決める工場があります。\n\n各工場名はCarクラスのメソッド名になります。\n機能を付けるには、各メソッドを呼び出す必要があります。\n以下のような構文になります。\n\n参照変数名.メソッド名(引数);\n\nたとえば、car1は赤色の車にするとします。その場合は、\ncar1.setColor(\"red\");\nと書きます。すると、色工場では、car1は赤い色であると認識します。\n\n[図解] 図5-6 インスタンス化（メソッドの呼び出し）：色工場 `setColor(引数)`、ナンバー工場 `setNumber(引数)`、燃料工場 `setGas(引数)` に car1〜car3 が通って属性を設定されるイメージ。\n参照変数名.メソッド名(引数);\ncar1.setColor(\"red\");\n\n第5章 クラス定義 インスタンス化\n○ メソッドの呼び出し（値を返す）\n各オブジェクトに機能を加えたら、次はそれらの機能を呼び出します。\n「この車は、こんな車です」とお客さんに見せるようなイメージです。\n機能を加える時と同じくメソッドを呼び出し、表示させます。\n\n参照変数名.メソッド名();\n\n呼び出されたメソッド内では、求められたデータを返す作業を行います。\n\n[図解] 図5-7 インスタンス化（値を返す）：呼び出し側が「car1ってどんな車？」とメソッドを呼び出し、メソッド側から「色：赤、ナンバー：100、燃料：20.5」と赤い car1 のデータを返すイメージ。\n\nでは、実際にプログラムに書いてみます。\n参照変数名.メソッド名();\n\n第5章 クラス定義 インスタンス化\nインスタンス化の例(Sample5_5.java)\npublic class Sample5_5 {\n    public static void main(String[] args) {\n        // インスタンス化\n        Car car1 = new Car();\n        Car car2 = new Car();\n        Car car3 = new Car();\n\n        // メソッドの呼び出し\n        car1.setColor(\"red\"); // 車の色\n        car2.setColor(\"blue\");\n        car3.setColor(\"green\");\n\n        car1.setNumber(100); // 車のナンバー\n        car2.setNumber(200);\n        car3.setNumber(300);\n\n        car1.setGas(20.5); // 車の燃料\n        car2.setGas(30.5);\n        car3.setGas(40.5);\n\n        car1.show(); // すべて表示\n\n第5章 クラス定義 インスタンス化\nSample5_5.java（続き）\n        car2.show();\n        car3.show();\n    }\n}\n\nclass Car {\n    String color;\n    int number;\n    double gas;\n\n    public void setColor(String c) {\n        color = c;\n    }\n\n    public void setNumber(int n) {\n        number = n;\n    }\n\n    public void setGas(double g) {\n        gas = g;\n    }\n\n第5章 クラス定義 インスタンス化\nSample5_5.java（続き）\n\n○ Sample5_5.javaの実行結果\n車の色は red ナンバーは [100] 燃料は [20.5]\n車の色は blue ナンバーは [200] 燃料は [30.5]\n車の色は green ナンバーは [300] 燃料は [40.5]\n    public void show() {\n        System.out.println(\"車の色は \" + color + \" ナンバーは [\" + number + \"] 燃料は [\" + gas + \"] \");\n    }\n}",
+  "studyMeta": {
+    "summary": "`new` キーワードを用いてクラスからオブジェクトを生成する「インスタンス化」の仕組みと、生成したオブジェクトに対するメソッド呼び出しを学ぶ単元です。1つの `Car` クラス（設計図）から3つの異なるオブジェクト（`car1`〜`car3`）を作成し、それぞれに色・ナンバー・燃料を設定して表示する流れをサンプルコードで確認します。",
+    "keyPoints": [
+      "インスタンス化は `クラス名 変数名 = new クラス名();` の構文で行う",
+      "1つのクラス（設計図）から複数の独立したオブジェクトを生成できる",
+      "`new クラス名()` でオブジェクトを生成し、`=` で参照変数に代入することで操作可能になる",
+      "生成した各オブジェクトに対して `参照変数名.メソッド名(引数);` で個別に状態を設定・取得できる"
+    ],
+    "terms": [
+      {
+        "term": "newキーワード",
+        "meaning": "クラスをインスタンス化して新しいオブジェクトを生成するための演算子。"
+      },
+      {
+        "term": "参照変数",
+        "meaning": "インスタンス化されたオブジェクトの参照（場所）を保持する変数。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "穴埋め",
+        "question": "`Car` クラスをインスタンス化して参照変数 `car1` に代入するには、`Car car1 = [ ____ ] Car();` と記述する。",
+        "answer": "new",
+        "explanation": "クラスのインスタンス化には `new` キーワードを使用します。"
+      },
+      {
+        "type": "選択",
+        "question": "1つのクラスからインスタンス化によって生成できるオブジェクトの数について正しいものはどれか？",
+        "choices": [
+          "A. 1つのクラスから複数のオブジェクトをいくつでも生成できる",
+          "B. 1つのクラスから生成できるオブジェクトは1つだけ",
+          "C. static修飾子がないと複数生成できない",
+          "D. 最大3つまで生成できる"
+        ],
+        "answer": "A. 1つのクラスから複数のオブジェクトをいくつでも生成できる",
+        "explanation": "クラスは設計図であり、newキーワードを使って複数の独立したオブジェクト（car1, car2, car3など）を生成できます。"
+      }
+    ]
+  }
+}

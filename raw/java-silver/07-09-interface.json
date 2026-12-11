@@ -1,0 +1,165 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    8
+  ],
+  "unitId": "7-9",
+  "unitTitle": "7-9. インタフェース",
+  "unitSlug": "07-09-interface",
+  "fetchedAt": "2026-12-10T07:19:04.416Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "7-9. インタフェース",
+      "heading": "インタフェースとは",
+      "text": "■インタフェース\nインタフェースとは、公開されている操作をまとめた仕様です。例えば、何社からもテレビや録画・再生機器が出ています。それらに必ずリモコンが付いてきます。そのリモコンの形は異なりますが、「再生」や「一時停止」などは共通したマークで表されています。このマーク（操作する機能）がインタフェースです。\n\n[図解] 例）各社の再生ボタン：A社（＋）、B社（●）、C社（右矢印）、D社（◎）など「独自の再生マークでは覚えられない。」→ 共通の「▶」マークに統一（「インタフェースを決めてしまおう。統一させた方が扱いやすくなる。」）。\n\n図のようにインタフェースは操作の仕様を決めるものです。決めておくと複数のクラスで同じ変数や同じメソッドを使用することができるようになります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/07-09-interface/07-09-7-9-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "7-9. インタフェース",
+      "heading": "インタフェースの宣言と変数（定数）",
+      "text": "インタフェースは、抽象クラスと違い、処理内容の記入がない抽象メソッドのみ定義できます。\nつまり、コンストラクタや通常のメソッドは定義できません。\nインタフェースを宣言する構文は、以下の通りとなります。\n\n【修飾子】 interface インタフェース名 {}\n\nインタフェースを宣言するのは、interfaceキーワードを使用します。\nインタフェースで変数を宣言する場合、暗黙的にpublic、static、finalの修飾子が付与されます。final修飾子が付与されるので、定数となります。そのため、変数を宣言したときに初期化しないとコンパイルエラーとなります。\n※mainメソッドは省略しています。",
+      "codeBlocks": [
+        "interface MyInterface { // インタフェース\n    int a; // 初期化していないためコンパイルエラーになります。\n    int b = 10; // b〜fはコンパイルできます。\n    public int c = 20;\n    static int d = 30;\n    final int e = 40;\n    public static final int f = 50;\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-09-interface/07-09-7-9-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "7-9. インタフェース",
+      "heading": "インタフェースのメソッドと実装（implements）",
+      "text": "インタフェースでメソッドを宣言する場合、そのメソッドは暗黙的にpublic、abstractの修飾子が付与されます。\nabstract修飾子が付与されていることから、インタフェース内で宣言されたメソッドは抽象メソッドということです。\nインタフェースも抽象クラスと同じようにインスタンス化することはできません。\nインタフェースを実装するクラスを実装クラスといいます。その際、インタフェース内に定義されているabstractメソッドをすべてオーバーライドしなくてはいけません。もし、ひとつでも抜けてしまうとコンパイルエラーとなってしまいます。\nまた、オーバーライドしたメソッドには、必ずpublic修飾子をつける必要があります。\nこれは、インタフェース内で定義したメソッドに暗黙的に付けられるpublic、abstractの修飾子が、実装側にもついてないとアクセス制御に整合性が取れなくなってしまうためです。\npublic修飾子が、抜けてしまうとコンパイルエラーとなります。\nインタフェースを実装する場合は、implementsキーワードを使用します。\n\n【修飾子】 class クラス名 implements インタフェース名1, インタフェース名2, ・・・ {}\n\n1つの実装クラスに複数のインタフェースを扱うことができます。その際は、「,（カンマ）」で区切り、インタフェース名を記述します。",
+      "codeBlocks": [
+        "class クラス名 implements インタフェース名1, インタフェース名2 {}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-09-interface/07-09-7-9-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "7-9. インタフェース",
+      "heading": "インタフェースの継承",
+      "text": "■インタフェースの継承\nインタフェースを継承したサブインタフェースを作成することができます。スーパークラスやサブクラスのようにextendsキーワードを使用します。構文は以下の通りです。\n\n【修飾子】 interface サブインタフェース名 extends スーパーインタフェース名 {}\n\nサブインタフェースの実装クラスが抽象クラスでなく具象クラスの場合は、スーパーインタフェースとサブインタフェースのすべてのメソッドをオーバーライドする必要があります。\nサブインタフェースはインタフェースを複数継承することができます。\n\n[図解] インタフェースAとインタフェースBの両方をインタフェースCが継承し、インタフェースCはA・Bそれぞれのメンバ変数、メソッドを扱うことができる関係図。\n\nインタフェースAとBがあり、それをインタフェースCが継承するとします。その場合、\n  interface C extends A, B { }\nと記述します。すると、インタフェースCはインタフェースAとBのメンバ変数やメソッドを扱うことができます。",
+      "codeBlocks": [
+        "interface C extends A, B { }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-09-interface/07-09-7-9-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "7-9. インタフェース",
+      "heading": "インタフェースの使用例（Sample6_11.java 前半）",
+      "text": "インタフェースの使用例(Sample6_11.java)\nスーパーインタフェース MyInterface をサブインタフェース SubInterface が継承し、クラス C が SubInterface を実装するコード例。サブインタフェースを実装するとスーパーインタフェースも実装されるため、getComment() と getSum() の両方を public でオーバーライドしている。",
+      "codeBlocks": [
+        "interface MyInterface { // スーパーインタフェース\n    int a = 10;\n    public void getComment();\n}\ninterface SubInterface extends MyInterface { // サブインタフェース\n    int getSum();\n}\n// サブインタフェースを実装するとスーパーインタフェースも実装される\nclass C implements SubInterface {\n    public void getComment() {\n        System.out.println(\"スーパーインタフェースを実装する\");\n    }\n    public int getSum() {\n        return (a + 5);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-09-interface/07-09-7-9-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "7-9. インタフェース",
+      "heading": "インタフェースの使用例（Sample6_11.java 後半・実行結果）",
+      "text": "Sample6_11.javaのmainメソッドと実行結果。\nクラスCのインスタンスc1を生成し、getComment()とgetSum()を呼び出す。\n\n○ Sample6_11.javaの実行結果\nスーパーインタフェースを実装する\n15",
+      "codeBlocks": [
+        "public class Sample6_11 {\n    public static void main(String[] args) {\n        C c1 = new C();\n        c1.getComment(); // スーパーインタフェース実装\n        System.out.println(c1.getSum()); // サブインタフェース実装\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-09-interface/07-09-7-9-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "7-9. インタフェース",
+      "heading": "インタフェースの追加仕様（Java SE 8以降）",
+      "text": "■インタフェースの追加仕様\nJavaSE 7 まではインターフェースで宣言できるメソッドは抽象メソッドのみでしたが、JavaSE 8 から抽象メソッドの他に、具象メソッドとしてデフォルトメソッドとstaticメソッドを定義できます。\n\n○ デフォルトメソッド\n[アクセス修飾子] default 戻り値 メソッド名 (引数) { デフォルトメソッドの処理 }\n例）default void method() { }\n指定できるアクセス修飾子は public のみです。\nアクセス修飾子の指定を省略した場合は強制的に public が付与されます\nまた、java.lang.Objectクラスの equals(), hashCode(), toString() はデフォルトメソッドとして定義できません。\n\n○ staticメソッド\n構文は通常のstaticメソッドと同様ですが、アクセス修飾子については以下のルールがあります。\n・public と private のみ指定可能\n・指定していない場合 public が付与\n・protected は使用不可。記述するとコンパイルエラー",
+      "codeBlocks": [
+        "default void method() { }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-09-interface/07-09-7-9-p07.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "7-9. インタフェース",
+      "pageCount": 7,
+      "slides": [
+        "raw/java-silver/slides/07-09-interface/07-09-7-9-p01.png",
+        "raw/java-silver/slides/07-09-interface/07-09-7-9-p02.png",
+        "raw/java-silver/slides/07-09-interface/07-09-7-9-p03.png",
+        "raw/java-silver/slides/07-09-interface/07-09-7-9-p04.png",
+        "raw/java-silver/slides/07-09-interface/07-09-7-9-p05.png",
+        "raw/java-silver/slides/07-09-interface/07-09-7-9-p06.png",
+        "raw/java-silver/slides/07-09-interface/07-09-7-9-p07.png"
+      ]
+    }
+  ],
+  "slideCount": 7,
+  "fullText": "【インタフェースとは】\n■インタフェース\nインタフェースとは、公開されている操作をまとめた仕様です。例えば、何社からもテレビや録画・再生機器が出ています。それらに必ずリモコンが付いてきます。そのリモコンの形は異なりますが、「再生」や「一時停止」などは共通したマークで表されています。このマーク（操作する機能）がインタフェースです。\n\n[図解] 例）各社の再生ボタン：A社（＋）、B社（●）、C社（右矢印）、D社（◎）など「独自の再生マークでは覚えられない。」→ 共通の「▶」マークに統一（「インタフェースを決めてしまおう。統一させた方が扱いやすくなる。」）。\n\n図のようにインタフェースは操作の仕様を決めるものです。決めておくと複数のクラスで同じ変数や同じメソッドを使用することができるようになります。\n\n【インタフェースの宣言と変数（定数）】\nインタフェースは、抽象クラスと違い、処理内容の記入がない抽象メソッドのみ定義できます。\nつまり、コンストラクタや通常のメソッドは定義できません。\nインタフェースを宣言する構文は、以下の通りとなります。\n\n【修飾子】 interface インタフェース名 {}\n\nインタフェースを宣言するのは、interfaceキーワードを使用します。\nインタフェースで変数を宣言する場合、暗黙的にpublic、static、finalの修飾子が付与されます。final修飾子が付与されるので、定数となります。そのため、変数を宣言したときに初期化しないとコンパイルエラーとなります。\n※mainメソッドは省略しています。\n\ninterface MyInterface { // インタフェース\n    int a; // 初期化していないためコンパイルエラーになります。\n    int b = 10; // b〜fはコンパイルできます。\n    public int c = 20;\n    static int d = 30;\n    final int e = 40;\n    public static final int f = 50;\n}\n\n【インタフェースのメソッドと実装（implements）】\nインタフェースでメソッドを宣言する場合、そのメソッドは暗黙的にpublic、abstractの修飾子が付与されます。\nabstract修飾子が付与されていることから、インタフェース内で宣言されたメソッドは抽象メソッドということです。\nインタフェースも抽象クラスと同じようにインスタンス化することはできません。\nインタフェースを実装するクラスを実装クラスといいます。その際、インタフェース内に定義されているabstractメソッドをすべてオーバーライドしなくてはいけません。もし、ひとつでも抜けてしまうとコンパイルエラーとなってしまいます。\nまた、オーバーライドしたメソッドには、必ずpublic修飾子をつける必要があります。\nこれは、インタフェース内で定義したメソッドに暗黙的に付けられるpublic、abstractの修飾子が、実装側にもついてないとアクセス制御に整合性が取れなくなってしまうためです。\npublic修飾子が、抜けてしまうとコンパイルエラーとなります。\nインタフェースを実装する場合は、implementsキーワードを使用します。\n\n【修飾子】 class クラス名 implements インタフェース名1, インタフェース名2, ・・・ {}\n\n1つの実装クラスに複数のインタフェースを扱うことができます。その際は、「,（カンマ）」で区切り、インタフェース名を記述します。\n\nclass クラス名 implements インタフェース名1, インタフェース名2 {}\n\n【インタフェースの継承】\n■インタフェースの継承\nインタフェースを継承したサブインタフェースを作成することができます。スーパークラスやサブクラスのようにextendsキーワードを使用します。構文は以下の通りです。\n\n【修飾子】 interface サブインタフェース名 extends スーパーインタフェース名 {}\n\nサブインタフェースの実装クラスが抽象クラスでなく具象クラスの場合は、スーパーインタフェースとサブインタフェースのすべてのメソッドをオーバーライドする必要があります。\nサブインタフェースはインタフェースを複数継承することができます。\n\n[図解] インタフェースAとインタフェースBの両方をインタフェースCが継承し、インタフェースCはA・Bそれぞれのメンバ変数、メソッドを扱うことができる関係図。\n\nインタフェースAとBがあり、それをインタフェースCが継承するとします。その場合、\n  interface C extends A, B { }\nと記述します。すると、インタフェースCはインタフェースAとBのメンバ変数やメソッドを扱うことができます。\n\ninterface C extends A, B { }\n\n【インタフェースの使用例（Sample6_11.java 前半）】\nインタフェースの使用例(Sample6_11.java)\nスーパーインタフェース MyInterface をサブインタフェース SubInterface が継承し、クラス C が SubInterface を実装するコード例。サブインタフェースを実装するとスーパーインタフェースも実装されるため、getComment() と getSum() の両方を public でオーバーライドしている。\n\ninterface MyInterface { // スーパーインタフェース\n    int a = 10;\n    public void getComment();\n}\ninterface SubInterface extends MyInterface { // サブインタフェース\n    int getSum();\n}\n// サブインタフェースを実装するとスーパーインタフェースも実装される\nclass C implements SubInterface {\n    public void getComment() {\n        System.out.println(\"スーパーインタフェースを実装する\");\n    }\n    public int getSum() {\n        return (a + 5);\n    }\n}\n\n【インタフェースの使用例（Sample6_11.java 後半・実行結果）】\nSample6_11.javaのmainメソッドと実行結果。\nクラスCのインスタンスc1を生成し、getComment()とgetSum()を呼び出す。\n\n○ Sample6_11.javaの実行結果\nスーパーインタフェースを実装する\n15\n\npublic class Sample6_11 {\n    public static void main(String[] args) {\n        C c1 = new C();\n        c1.getComment(); // スーパーインタフェース実装\n        System.out.println(c1.getSum()); // サブインタフェース実装\n    }\n}\n\n【インタフェースの追加仕様（Java SE 8以降）】\n■インタフェースの追加仕様\nJavaSE 7 まではインターフェースで宣言できるメソッドは抽象メソッドのみでしたが、JavaSE 8 から抽象メソッドの他に、具象メソッドとしてデフォルトメソッドとstaticメソッドを定義できます。\n\n○ デフォルトメソッド\n[アクセス修飾子] default 戻り値 メソッド名 (引数) { デフォルトメソッドの処理 }\n例）default void method() { }\n指定できるアクセス修飾子は public のみです。\nアクセス修飾子の指定を省略した場合は強制的に public が付与されます\nまた、java.lang.Objectクラスの equals(), hashCode(), toString() はデフォルトメソッドとして定義できません。\n\n○ staticメソッド\n構文は通常のstaticメソッドと同様ですが、アクセス修飾子については以下のルールがあります。\n・public と private のみ指定可能\n・指定していない場合 public が付与\n・protected は使用不可。記述するとコンパイルエラー\n\ndefault void method() { }",
+  "studyMeta": {
+    "summary": "インタフェースは公開する操作の仕様を定義する仕組みで、interfaceキーワードで宣言し、implementsでクラスに実装（複数実装可）します。変数は暗黙的にpublic static final（定数）、メソッドは暗黙的にpublic abstractとなり、実装クラスでは必ずpublicを付けてすべてオーバーライドします。また、インタフェース同士はextendsで複数継承でき、Java SE 8以降はデフォルトメソッドとstaticメソッドも定義できます。",
+    "keyPoints": [
+      "インタフェースは公開されている操作の仕様をまとめたもので、インスタンス化できない",
+      "インタフェース内の変数は暗黙的に public static final が付与される定数であり、宣言時の初期化が必須",
+      "インタフェース内の抽象メソッドは暗黙的に public abstract が付与される",
+      "実装クラスは implements キーワードで複数実装でき、すべての抽象メソッドを必ず public でオーバーライドする必要がある",
+      "インタフェース同士は extends キーワードで複数継承できる（例: interface C extends A, B {}）",
+      "Java SE 8以降、デフォルトメソッド（default、publicのみ・Objectのequals/hashCode/toStringは不可）とstaticメソッド（public/privateのみ・protected不可）が定義できる"
+    ],
+    "terms": [
+      {
+        "term": "interface",
+        "meaning": "操作の仕様を定義するインタフェースを宣言するためのキーワード。"
+      },
+      {
+        "term": "implements",
+        "meaning": "クラスがインタフェースを実装する際に使うキーワード。カンマ区切りで複数指定できる。"
+      },
+      {
+        "term": "実装クラス",
+        "meaning": "インタフェースをimplementsで実装するクラス。具象クラスの場合はすべての抽象メソッドをpublicでオーバーライドする。"
+      },
+      {
+        "term": "デフォルトメソッド (default)",
+        "meaning": "Java SE 8からインタフェースに定義できるようになった処理本体を持つ具象メソッド。修飾子はpublicのみ。"
+      },
+      {
+        "term": "インタフェースのstaticメソッド",
+        "meaning": "Java SE 8からインタフェースに定義できるstaticメソッド。アクセス修飾子はpublicとprivateのみ指定可能（protectedは不可）。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "インタフェース内で宣言した変数に暗黙的に付与される修飾子の組み合わせとして正しいものはどれか？",
+        "choices": [
+          "A. public static final",
+          "B. public abstract",
+          "C. private static final",
+          "D. protected final"
+        ],
+        "answer": "A. public static final",
+        "explanation": "インタフェース内の変数は暗黙的に public static final となり定数として扱われるため、宣言時に初期化しないとコンパイルエラーになります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "クラスがインタフェースを実装する際は [ ____ ] キーワードを使用し、オーバーライドしたメソッドには必ず public 修飾子を付ける。",
+        "answer": "implements",
+        "explanation": "class MyClass implements InterfaceA, InterfaceB {} のように implements を使用します。"
+      },
+      {
+        "type": "選択",
+        "question": "Java SE 8以降のインタフェースにおけるデフォルトメソッド・staticメソッドの仕様として誤っているものはどれか？",
+        "choices": [
+          "A. staticメソッドに protected 修飾子を指定できる",
+          "B. デフォルトメソッドのアクセス修飾子は省略すると public が付与される",
+          "C. Objectクラスの equals() や toString() はデフォルトメソッドとして定義できない",
+          "D. インタフェース同士は extends を使って複数継承できる"
+        ],
+        "answer": "A. staticメソッドに protected 修飾子を指定できる",
+        "explanation": "インタフェースのstaticメソッドに指定できるのは public と private のみで、protected を記述するとコンパイルエラーになります。"
+      }
+    ]
+  }
+}

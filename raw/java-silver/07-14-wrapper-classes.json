@@ -1,0 +1,74 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    8
+  ],
+  "unitId": "7-14",
+  "unitTitle": "7-14. ラッパークラス",
+  "unitSlug": "07-14-wrapper-classes",
+  "fetchedAt": "2026-12-10T07:20:41.100Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "7-14. ラッパークラス",
+      "heading": "ラッパークラスと基本データ型への変換",
+      "text": "■ラッパークラス\nオブジェクト参照型から基本データ型にキャストすることもできます。その場合、ラッパークラスを使用します。\n例えば、コマンドライン引数から数字を入力し、それを計算し結果を表示するプログラムを作成しようとした場合、コマンドライン引数からは、String型で入力されます。そのままでは、計算することができません。そのため、数値に変換します。以下の構文で変換します。\n\n基本データ型 変数 = ラッパークラス.parseXXX(String s);\n\nラッパークラスは表6-2のとおりです。\n構文のラッパークラス部分は、変換したい基本データ型に対応させ、parseXXXのXXX部分には基本データ型が入ります。\ndouble型に変換するのであれば、DoubleクラスからparseDoubleメソッドを呼び出し変換します。\n\n[表6-2 文字列型のキャスト（元の基本データ型とラッパークラス）]\n・byte → Byte(byte value) , Byte(String s)\n・short → Short(short value) , Short(String s)\n・char → Character(char value)\n・int → Integer(int value) , Integer(String s)\n・long → Long(long value) , Long(String s)\n・float → Float(float value) , Float(String s)\n・double → Double(double value) , Double(String s)\n・boolean → Boolean(boolean value) , Boolean(String s)\n\n型変換する際に、変換するデータ型のデータ領域を超えてしまう場合はコンパイルエラーになるため注意が必要です。\nchar型はこの構文ではないので気をつけましょう",
+      "codeBlocks": [
+        "基本データ型 変数 = ラッパークラス.parseXXX(String s);"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-14-wrapper-classes/07-14-7-14-p01.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "7-14. ラッパークラス",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/07-14-wrapper-classes/07-14-7-14-p01.png"
+      ]
+    }
+  ],
+  "slideCount": 1,
+  "fullText": "【ラッパークラスと基本データ型への変換】\n■ラッパークラス\nオブジェクト参照型から基本データ型にキャストすることもできます。その場合、ラッパークラスを使用します。\n例えば、コマンドライン引数から数字を入力し、それを計算し結果を表示するプログラムを作成しようとした場合、コマンドライン引数からは、String型で入力されます。そのままでは、計算することができません。そのため、数値に変換します。以下の構文で変換します。\n\n基本データ型 変数 = ラッパークラス.parseXXX(String s);\n\nラッパークラスは表6-2のとおりです。\n構文のラッパークラス部分は、変換したい基本データ型に対応させ、parseXXXのXXX部分には基本データ型が入ります。\ndouble型に変換するのであれば、DoubleクラスからparseDoubleメソッドを呼び出し変換します。\n\n[表6-2 文字列型のキャスト（元の基本データ型とラッパークラス）]\n・byte → Byte(byte value) , Byte(String s)\n・short → Short(short value) , Short(String s)\n・char → Character(char value)\n・int → Integer(int value) , Integer(String s)\n・long → Long(long value) , Long(String s)\n・float → Float(float value) , Float(String s)\n・double → Double(double value) , Double(String s)\n・boolean → Boolean(boolean value) , Boolean(String s)\n\n型変換する際に、変換するデータ型のデータ領域を超えてしまう場合はコンパイルエラーになるため注意が必要です。\nchar型はこの構文ではないので気をつけましょう\n\n基本データ型 変数 = ラッパークラス.parseXXX(String s);",
+  "studyMeta": {
+    "summary": "ラッパークラスは基本データ型（int, double, booleanなど）に対応するオブジェクト参照型のクラス（Integer, Double, Booleanなど）です。String型の文字列を数値などの基本データ型へ変換する際は「ラッパークラス.parseXXX(String s)」を使用します（ただしchar型は対象外）。",
+    "keyPoints": [
+      "基本データ型に対応するラッパークラス：Byte, Short, Character, Integer, Long, Float, Double, Boolean",
+      "Stringから基本データ型への変換は「ラッパークラス.parseXXX(String s)」を使用する（例: Double.parseDouble(s)）",
+      "char型は parseXXX 構文では変換できない（Characterクラス）"
+    ],
+    "terms": [
+      {
+        "term": "ラッパークラス",
+        "meaning": "8つの基本データ型をオブジェクトとして扱うためのクラス（Integer, Double, Character, Boolean など）。"
+      },
+      {
+        "term": "parseXXX(String s)",
+        "meaning": "文字列を対応する基本データ型へ変換するラッパークラスのstaticメソッド（例: Integer.parseInt, Double.parseDouble）。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "基本データ型の int と char に対応するラッパークラスの組み合わせとして正しいものはどれか？",
+        "choices": [
+          "A. Integer と Character",
+          "B. Int と Char",
+          "C. Integer と Char",
+          "D. Int と Character"
+        ],
+        "answer": "A. Integer と Character",
+        "explanation": "int は Integer、char は Character が対応するラッパークラスです。その他の6型は先頭を大文字にした名前（Byte, Short, Long, Float, Double, Boolean）です。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "String型の文字列を double 型に変換するには、Double.[ ____ ](str) を呼び出す。",
+        "answer": "parseDouble",
+        "explanation": "ラッパークラス.parseXXX(String s) の構文に従い、double型への変換は Double.parseDouble() を使用します。"
+      }
+    ]
+  }
+}

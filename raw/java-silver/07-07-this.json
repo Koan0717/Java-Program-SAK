@@ -1,0 +1,97 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    7
+  ],
+  "unitId": "7-7",
+  "unitTitle": "7-7. this",
+  "unitSlug": "07-07-this",
+  "fetchedAt": "2026-12-10T07:17:58.632Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "7-7. this",
+      "heading": "第6章 継承、ポリモフィズム - this",
+      "text": "■this\nthisキーワードは、現在実行中のオブジェクトをあらわす参照変数です。\nthisキーワードを使用すると、インスタンスメソッドやコンストラクタから、そのオブジェクト自身の他の変数、メソッド、コンストラクタを明示的に指示することができます。\nthisキーワードを使用して、変数の指定を行うには、「this. 変数名」、メソッドを呼び出すには、「this. メソッド名()」、コンストラクタを呼び出すには、「this()」で行います。\nなお、コンストラクタの呼び出しは、super()と同様にコンストラクタ定義内の一番初めに記入しなければなりません。\n\nthisメソッドとコンストラクタの呼び出し使用例（Sample6_8.java 1〜14行目）",
+      "codeBlocks": [
+        "class StaffTs {\n    StaffTs() {\n        this(\"佐藤\"); // このthisはコンストラクタを指す。先頭に記述する。\n    }\n    StaffTs(String name) { // this(\"佐藤\")はここを呼び出している\n        System.out.println(\"名前：\" + name);\n    }\n    public void methodM1() {\n        System.out.println(\"メソッドM1\");\n    }\n    public void methodM2() {\n        this.methodM1();\n        System.out.println(\"メソッドM2\");\n    }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-07-this/07-07-7-7-this-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "7-7. this",
+      "heading": "第6章 継承、ポリモフィズム - thisメソッドとコンストラクタの呼び出し（実行結果）",
+      "text": "Sample6_8.java（15〜24行目）と実行結果\n\n○ Sample6_8.javaの実行結果\n---- コンストラクタ呼び出し ----\n名前：佐藤\n---- メソッド呼び出し ----\nメソッドM1\nメソッドM1\nメソッドM2",
+      "codeBlocks": [
+        "}\nclass Sample6_8 {\n    public static void main(String[] args) {\n        System.out.println(\"---- コンストラクタ呼び出し ----\");\n        StaffTs s1 = new StaffTs();\n        System.out.println(\"---- メソッド呼び出し ----\");\n        s1.methodM1();\n        s1.methodM2();\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-07-this/07-07-7-7-this-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "7-7. this",
+      "heading": "第6章 継承、ポリモフィズム - thisによるインスタンス変数の参照",
+      "text": "次に、thisキーワードを使用してのインスタンス変数を参照するサンプルコードを記載します。\nthisキーワードの変数呼び出し使用例（Sample6_9.java）\n\n○ Sample6_9.javaの実行結果\n---- メソッド呼び出し ----\nname = 田中\nthis.name = 名無し\nthis.name = 田中",
+      "codeBlocks": [
+        "class StaffTh {\n    private String name = \"名無し\";\n    public void setName(String name) {\n        System.out.println(\"name = \" + name); // 引数のname\n        System.out.println(\"this.name = \" + this.name); // インスタンス変数のname\n        this.name = name;\n        System.out.println(\"this.name = \" + this.name);\n    }\n}\nclass Sample6_9 {\n    public static void main(String[] args) {\n        StaffTh s1 = new StaffTh();\n        System.out.println(\"---- メソッド呼び出し ----\");\n        s1.setName(\"田中\");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-07-this/07-07-7-7-this-p03.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "7-7. this",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/07-07-this/07-07-7-7-this-p01.png",
+        "raw/java-silver/slides/07-07-this/07-07-7-7-this-p02.png",
+        "raw/java-silver/slides/07-07-this/07-07-7-7-this-p03.png"
+      ]
+    }
+  ],
+  "slideCount": 3,
+  "fullText": "## [P.1] 第6章 継承、ポリモフィズム - this\n■this\nthisキーワードは、現在実行中のオブジェクトをあらわす参照変数です。\nthisキーワードを使用すると、インスタンスメソッドやコンストラクタから、そのオブジェクト自身の他の変数、メソッド、コンストラクタを明示的に指示することができます。\nthisキーワードを使用して、変数の指定を行うには、「this. 変数名」、メソッドを呼び出すには、「this. メソッド名()」、コンストラクタを呼び出すには、「this()」で行います。\nなお、コンストラクタの呼び出しは、super()と同様にコンストラクタ定義内の一番初めに記入しなければなりません。\n\nthisメソッドとコンストラクタの呼び出し使用例（Sample6_8.java 1〜14行目）\n```java\nclass StaffTs {\n    StaffTs() {\n        this(\"佐藤\"); // このthisはコンストラクタを指す。先頭に記述する。\n    }\n    StaffTs(String name) { // this(\"佐藤\")はここを呼び出している\n        System.out.println(\"名前：\" + name);\n    }\n    public void methodM1() {\n        System.out.println(\"メソッドM1\");\n    }\n    public void methodM2() {\n        this.methodM1();\n        System.out.println(\"メソッドM2\");\n    }\n```\n\n## [P.2] 第6章 継承、ポリモフィズム - thisメソッドとコンストラクタの呼び出し（実行結果）\nSample6_8.java（15〜24行目）と実行結果\n\n○ Sample6_8.javaの実行結果\n---- コンストラクタ呼び出し ----\n名前：佐藤\n---- メソッド呼び出し ----\nメソッドM1\nメソッドM1\nメソッドM2\n```java\n}\nclass Sample6_8 {\n    public static void main(String[] args) {\n        System.out.println(\"---- コンストラクタ呼び出し ----\");\n        StaffTs s1 = new StaffTs();\n        System.out.println(\"---- メソッド呼び出し ----\");\n        s1.methodM1();\n        s1.methodM2();\n    }\n}\n```\n\n## [P.3] 第6章 継承、ポリモフィズム - thisによるインスタンス変数の参照\n次に、thisキーワードを使用してのインスタンス変数を参照するサンプルコードを記載します。\nthisキーワードの変数呼び出し使用例（Sample6_9.java）\n\n○ Sample6_9.javaの実行結果\n---- メソッド呼び出し ----\nname = 田中\nthis.name = 名無し\nthis.name = 田中\n```java\nclass StaffTh {\n    private String name = \"名無し\";\n    public void setName(String name) {\n        System.out.println(\"name = \" + name); // 引数のname\n        System.out.println(\"this.name = \" + this.name); // インスタンス変数のname\n        this.name = name;\n        System.out.println(\"this.name = \" + this.name);\n    }\n}\nclass Sample6_9 {\n    public static void main(String[] args) {\n        StaffTh s1 = new StaffTh();\n        System.out.println(\"---- メソッド呼び出し ----\");\n        s1.setName(\"田中\");\n    }\n}\n```",
+  "studyMeta": {
+    "summary": "現在実行中のオブジェクト自身を指す参照変数`this`キーワードの使い方を学びます。`this.変数名`による引数とインスタンス変数の区別、`this.メソッド名()`による自クラスメソッド呼び出し、`this()`による同一クラス内の別コンストラクタ呼び出し（先頭記述必須）を確認します。",
+    "keyPoints": [
+      "`this` は現在実行中のオブジェクト自身を表す参照変数である。",
+      "`this.変数名` で、引数名と同名のインスタンス変数を明確に区別して参照できる。",
+      "`this.メソッド名()` で自オブジェクトの別メソッドを呼び出せる。",
+      "`this(...)` で同一クラス内の別コンストラクタを呼び出せるが、`super()` と同様にコンストラクタの先頭に記述する必要がある。"
+    ],
+    "terms": [
+      {
+        "term": "this",
+        "meaning": "現在実行中のオブジェクト自身を表す参照変数。`this.変数名` や `this.メソッド名()` で自クラスのメンバを明示する。"
+      },
+      {
+        "term": "this()",
+        "meaning": "同一クラス内の別のコンストラクタを呼び出す構文。コンストラクタの先頭に記述する必要がある。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "`this()` を使用して同一クラス内の別コンストラクタを呼び出す際のルールとして正しいものはどれか？",
+        "choices": [
+          "A. コンストラクタの一番初めに記述しなければならない",
+          "B. 通常のインスタンスメソッド内からも呼び出せる",
+          "C. コンストラクタの最後なら記述できる",
+          "D. `super()` と同じコンストラクタ内で両方同時に呼び出せる"
+        ],
+        "answer": "A. コンストラクタの一番初めに記述しなければならない",
+        "explanation": "`this()` も `super()` と同様に、コンストラクタ定義内の先頭に記述する必要があります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "メソッドの引数 `name` とインスタンス変数 `name` が同名のとき、インスタンス変数側を明示するには [ ____ ] と記述する。",
+        "answer": "this.name",
+        "explanation": "`this.name = name;` のように書くことで、左辺がインスタンス変数、右辺が引数であることを明確にできます。"
+      }
+    ]
+  }
+}

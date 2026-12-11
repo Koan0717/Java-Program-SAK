@@ -1,0 +1,64 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    8
+  ],
+  "unitId": "7-15",
+  "unitTitle": "7-15. 文字列型のキャスト",
+  "unitSlug": "07-15-string-type-casting",
+  "fetchedAt": "2026-12-10T07:20:55.146Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "7-15. 文字列型のキャスト",
+      "heading": "文字列型のキャスト使用例（Sample6_16.java）",
+      "text": "文字列型のキャスト使用例(Sample6_16.java)\nコマンドライン引数（args[0], args[1]）で「10」「20」を受け取り、Stringのまま「+」で連結した場合（\"1020\"）と、Integer.parseInt() で int 型に変換してから加算した場合（30）の違いを確認する例。\n\nコマンドライン引数で「10」「20」と入力します。\n\n○Sample6_16.javaの実行結果\nstr1 + str2 : 1020\n合計 ： 30",
+      "codeBlocks": [
+        "class Sample6_16 {\n    public static void main(String[] args) {\n        String str1 = args[0];\n        String str2 = args[1];\n\n        int num1 = Integer.parseInt(str1);\n        int num2 = Integer.parseInt(str2);\n\n        // str1 + str2 をすると\n        System.out.println(\"str1 + str2 : \" + str1 + str2);\n        // int型に型変換すると\n        System.out.println(\"合計 ： \" + (num1 + num2));\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-15-string-type-casting/07-15-7-15-p01.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "7-15. 文字列型のキャスト",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/07-15-string-type-casting/07-15-7-15-p01.png"
+      ]
+    }
+  ],
+  "slideCount": 1,
+  "fullText": "【文字列型のキャスト使用例（Sample6_16.java）】\n文字列型のキャスト使用例(Sample6_16.java)\nコマンドライン引数（args[0], args[1]）で「10」「20」を受け取り、Stringのまま「+」で連結した場合（\"1020\"）と、Integer.parseInt() で int 型に変換してから加算した場合（30）の違いを確認する例。\n\nコマンドライン引数で「10」「20」と入力します。\n\n○Sample6_16.javaの実行結果\nstr1 + str2 : 1020\n合計 ： 30\n\nclass Sample6_16 {\n    public static void main(String[] args) {\n        String str1 = args[0];\n        String str2 = args[1];\n\n        int num1 = Integer.parseInt(str1);\n        int num2 = Integer.parseInt(str2);\n\n        // str1 + str2 をすると\n        System.out.println(\"str1 + str2 : \" + str1 + str2);\n        // int型に型変換すると\n        System.out.println(\"合計 ： \" + (num1 + num2));\n    }\n}",
+  "studyMeta": {
+    "summary": "コマンドライン引数などで受け取った String 型の数字をそのまま「+」で足すと文字列連結（\"10\" + \"20\" → \"1020\"）になります。数値として加算するには Integer.parseInt() などを使って int 型へ変換する必要があります。",
+    "keyPoints": [
+      "コマンドライン引数（String[] args）は String 型として受け取られる",
+      "String 型同士を + でつなぐと数値の加算ではなく文字列の連結になる",
+      "Integer.parseInt(str) を使うことで String 型を int 型に変換して数値計算できる"
+    ],
+    "terms": [
+      {
+        "term": "Integer.parseInt(String s)",
+        "meaning": "数字を表す String 型の文字列を基本データ型の int 型へ変換するメソッド。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "String str1 = \"10\"; String str2 = \"20\"; のとき、System.out.println(str1 + str2); の出力結果はどれか？",
+        "choices": [
+          "A. 1020",
+          "B. 30",
+          "C. コンパイルエラー",
+          "D. 10 20"
+        ],
+        "answer": "A. 1020",
+        "explanation": "String型同士の + 演算子は文字列連結として動作するため、\"1020\" が出力されます。30にしたい場合は Integer.parseInt() で int 型に変換します。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    2
+  ],
+  "unitId": "4",
+  "unitTitle": "4. Javaアルゴリズム",
+  "unitSlug": "04-java-algorithm",
+  "fetchedAt": "2026-12-10T07:04:52.716Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "4-1. ポイント",
+      "heading": "第3章 Javaアルゴリズム - この章のポイント",
+      "text": "第3章ではアルゴリズムを学んでいきます。\nポイント!!\n・論理演算子\n・条件分岐\n  - if文\n  - else-if文\n  - switch文\n・繰り返し文\n  - for文\n  - while文、do-while文",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-01-4-1-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "4-2. 論理演算子",
+      "heading": "第3章 Javaアルゴリズム - 論理演算子（Sample3_1.java）",
+      "text": "サンプルプログラムで見てみましょう。\n論理演算子の使用例（Sample3_1.java）。\n[&]の場合は左辺がfalseでも右辺が評価されるため a=6, b=6 となる。[&&]の場合は短絡評価（ショートサーキット）により左辺がfalseの時点で右辺が評価されないため a=7, b=6 のままとなる。\n実行結果：\n[&]の場合\nb1 = false, a = 6, b = 6\n[&&]の場合\nb1 = false, a = 7, b = 6",
+      "codeBlocks": [
+        "public class Sample3_1 {\n    public static void main(String args[]) {\n        int a = 5;\n        int b = 5;\n\n        System.out.println(\"[&]の場合\");\n        boolean b1 = a++ < 5 & b++ < 5;\n        System.out.println(\"b1 = \" + b1 + \", a = \" + a + \", b = \" + b);\n\n        System.out.println(\"[&&]の場合\");\n        b1 = a++ < 5 && b++ < 5;\n        System.out.println(\"b1 = \" + b1 + \", a = \" + a + \", b = \" + b);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-02-4-2-p01.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "4-2. 論理演算子",
+      "heading": "第3章 Javaアルゴリズム - 論理演算子（Sample3_1.java）",
+      "text": "論理演算子「&」と「&&」の挙動比較サンプル（Sample3_1.java）。\n「&」は左辺がfalseでも右辺を評価してb++が実行されるが、「&&」は左辺がfalseなら右辺を評価せずb++が実行されない。\n実行結果：\n[&]の場合: b1 = false, a = 6, b = 6\n[&&]の場合: b1 = false, a = 7, b = 6",
+      "codeBlocks": [
+        "boolean b1 = a++ < 5 & b++ < 5;\nb1 = a++ < 5 && b++ < 5;"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-02-4-2-p02.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "4-2. 論理演算子",
+      "heading": "第3章 Javaアルゴリズム - 論理演算子（Sample3_1.java）",
+      "text": "論理演算子「&」と「&&」の実行結果確認（Sample3_1.java）。\n[&]の場合：b1 = false, a = 6, b = 6\n[&&]の場合：b1 = false, a = 7, b = 6",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-02-4-2-p03.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "4-3. フロー制御と条件分岐",
+      "heading": "第3章 Javaアルゴリズム - フロー制御・条件分岐",
+      "text": "■フロー制御\nJava言語ではプログラムを実行すると、上から順番に一行ずつ実行されていきます。ですが、制御文を使用することで、処理の流れを変更したり複数回繰り返しループさせたりというようなフロー制御を行うことができます。\nフロー制御とは、データの流れの調整・制御のことをいいます。主に繰り返しと条件分岐の2つがあります。\n\n[図解] 条件分岐と繰り返しのフローチャート。\n・条件分岐：開始 → iに5を代入 → 「iは10以上ですか？」→ はいなら「10以上です。」、いいえなら「10未満です。」→ 終了。\n・繰り返し：開始 → iに0を代入 → （iに1を足す → 処理を行う → iが10ならば終了）を繰り返す → 終了。\n\n■条件分岐\n条件分岐とは、『もし〜ならば、この処理をして、もし〜ではないなら、こんな処理をして』と、条件によって処理内容を変更する構文です。\nJava言語では、条件分岐の処理をする文として、if文とswitch文があります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-03-4-3-p01.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "4-4. if文",
+      "heading": "第3章 Javaアルゴリズム - if文の基本構文",
+      "text": "■if文\nif文は、指定した条件の結果に応じて、処理内容を変えて実行する場合に使用します。\nif文は、条件式がtrueの場合は処理1を実行し、falseの場合は処理2を実行します。\nまた、falseのとき処理を何も行わない場合は、else以下を省略することができます。\n結果の判定は、boolean値（true または false）で行うため条件式は、boolean値（true または false）になる式でなければなりません。\n\n[図解] if-else文のフローチャート：開始 → 条件式判定 → trueなら処理1、falseなら処理2 → 終了。",
+      "codeBlocks": [
+        "if (条件式) {\n    処理1; // (true の場合)\n} else {\n    処理2; // (false の場合)\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-04-4-4-if-p01.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "4-4. if文",
+      "heading": "第3章 Javaアルゴリズム - if文の波括弧 {} 省略",
+      "text": "○if文\n処理が1つの場合は、{} を省略できます。\n処理1は条件式がtrueの場合に実行されますが、処理2は条件式の結果に関係なく実行されます。\n[図解] {} を省略した場合のフローチャート：条件式がtrueなら処理1を実行し、falseなら処理1をスキップするが、いずれの場合も処理2は必ず実行される。",
+      "codeBlocks": [
+        "if (条件式)\n    処理1;\n    処理2;"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-04-4-4-if-p02.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "4-4. if文",
+      "heading": "第3章 Javaアルゴリズム - if文の使用例（Sample3_2.java）",
+      "text": "if文の使用例（Sample3_2.java）。\n実行結果：xの値は100です。\n上記の実行結果と同じになったら、「x」の値を変更して実行してみましょう。",
+      "codeBlocks": [
+        "public class Sample3_2 {\n    public static void main(String args[]) {\n        int x = 100;\n        if (x == 100) {\n            System.out.println(\"xの値は100です。\");\n        } else {\n            System.out.println(\"xの値は100以外です。\");\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-04-4-4-if-p03.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "4-5. else if文",
+      "heading": "第3章 Javaアルゴリズム - else if文の使用例（Sample3_3.java）",
+      "text": "else-if文の使用例（Sample3_3.java）。\n複数の条件を順に判定し、最初にtrueとなったブロックのみを実行する。x = 85 のため実行結果は「合格です。」となる。",
+      "codeBlocks": [
+        "public class Sample3_3 {\n    public static void main(String args[]) {\n        int x = 85;\n        if (x == 100) {\n            System.out.println(\"満点です！\");\n        } else if (x >= 80) {\n            System.out.println(\"合格です。\");\n        } else if (x < 80 && x >= 60) {\n            System.out.println(\"がんばりました。\");\n        } else {\n            System.out.println(\"もっとがんばりましょう。\");\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-05-4-5-else-if-p01.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "4-5. else if文",
+      "heading": "第3章 Javaアルゴリズム - else if文の実行結果確認（Sample3_3.java）",
+      "text": "else-if文のサンプル（Sample3_3.java）と実行結果：「合格です。」。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-05-4-5-else-if-p02.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "4-6. 条件演算子",
+      "heading": "第3章 Javaアルゴリズム - 条件演算子（三項演算子）",
+      "text": "■条件演算子\nif文のように2つの項目を比較するもの以外に、3つの項目を比べる演算子があります。それを、条件演算子といいます。または、三項演算子といいます。\n構文：条件式 ? 式1 : 式2\n条件式がtrueならば式1を行い、falseならば式2を行います。このように、「条件式」「式1」「式2」の3つの項目から導き出します。\n\nSample3_4.javaの実行結果：\n18歳以上ですか？\n18歳未満です",
+      "codeBlocks": [
+        "条件式 ? 式1 : 式2",
+        "public class Sample3_4 {\n    public static void main(String args[]) {\n        int age = 15;\n\n        System.out.println(\"18歳以上ですか？\");\n        String str = age < 18 ? \"18歳未満です\" : \"18歳以上です。\";\n        System.out.println(str);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-06-4-6-p01.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "4-7. switch文",
+      "heading": "第3章 Javaアルゴリズム - switch文の使用例（Sample3_5.java）",
+      "text": "switch文の使用例（Sample3_5.java）。\n変数 i の値に応じて一致する case を実行し、break で抜ける。いずれにも一致しない場合は default が実行される。\n実行結果：i は 2 です。\n※変数『i』の数字を変えてみたりしてみましょう。",
+      "codeBlocks": [
+        "public class Sample3_5 {\n    public static void main(String args[]) {\n        int i = 2;\n        switch (i) {\n        case 1:\n            System.out.println(\"i は 1 です。\");\n            break;\n        case 2:\n            System.out.println(\"i は 2 です。\");\n            break;\n        default:\n            System.out.println(\"i は 1 でも 2 でもありません。\");\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-07-4-7-switch-p01.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "4-7. switch文",
+      "heading": "第3章 Javaアルゴリズム - switch文（Sample3_5.java 確認）",
+      "text": "switch文のサンプルプログラム（Sample3_5.java）。int i = 2; のとき case 2 が一致し「i は 2 です。」と出力される。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-07-4-7-switch-p02.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "4-7. switch文",
+      "heading": "第3章 Javaアルゴリズム - switch文（Sample3_5.java 確認）",
+      "text": "switch文のサンプルプログラム（Sample3_5.java）。各 case の末尾に break; を記述して switch ブロックを抜ける。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-07-4-7-switch-p03.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "4-7. switch文",
+      "heading": "第3章 Javaアルゴリズム - switch文（Sample3_5.java 確認）",
+      "text": "switch文のサンプルプログラム（Sample3_5.java）の実行結果：「i は 2 です。」。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-07-4-7-switch-p04.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "4-8. for文",
+      "heading": "第3章 Javaアルゴリズム - for文の使用例（Sample3_6.java）",
+      "text": "for文の使用例（Sample3_6.java）。\nカウンタ変数の初期化は for 文の中で行うことも、ループ外で行って初期化式を省略することも可能。\n実行結果：\n12345678910\n12345678910",
+      "codeBlocks": [
+        "class Sample3_6 {\n    public static void main(String args[]) {\n        for (int x = 1; x <= 10; x++) {\n            System.out.print(x);\n        }\n\n        System.out.println(); // 改行します。\n\n        int y = 1; // 初期化はループ外でも可能\n        for (; y <= 10; y++) {\n            System.out.print(y);\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-08-4-8-for-p01.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "4-8. for文",
+      "heading": "第3章 Javaアルゴリズム - for文（Sample3_6.java 確認）",
+      "text": "for文のサンプル（Sample3_6.java）。初期化式をループ外に記述して for (; y <= 10; y++) と省略しても同様に 12345678910 が出力される。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-08-4-8-for-p02.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "4-9. while文",
+      "heading": "第3章 Javaアルゴリズム - while文の基本構文",
+      "text": "■while文\nwhile文は、指定された条件が真である間は、繰り返し処理を実行します。\nまず最初に条件式を判別します。式はboolean型（true、false）を返すものでないといけません。式の値がtrueの場合、繰り返し処理を実行します。繰り返し処理を実行した後、再び条件式の判別を行い、値がtrueである限り繰り返します。\n条件式にtrueといれた場合は、常に真のため無限ループします。\nまた、falseといれた場合は、繰り返し処理に移れないので、コンパイルエラーとなります。\n\n[図解] while文のフローチャート：開始 → 条件式判定 → trueなら繰り返す処理を実行し条件式へ戻る、falseなら終了。",
+      "codeBlocks": [
+        "while (条件式) {\n    繰り返す処理;\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-09-4-9-while-p01.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "4-9. while文",
+      "heading": "第3章 Javaアルゴリズム - while文の使用例（Sample3_7.java）",
+      "text": "while文の使用例（Sample3_7.java）。1から10までの総和を求める。\n実行結果：1から10までの総和は 55です。",
+      "codeBlocks": [
+        "public class Sample3_7 {\n    public static void main(String[] args) {\n        int cnt = 1;\n        int sum = 0;\n        while (cnt <= 10) {\n            sum += cnt;\n            cnt++;\n        }\n        System.out.println(\"1から10までの総和は \" + sum + \"です。\");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-09-4-9-while-p02.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "4-9. while文",
+      "heading": "第3章 Javaアルゴリズム - while文のトレース図",
+      "text": "Sample3_7.java（スライド表記：Sample3_6.java）の動作トレース解説。\n[図解] sumとcntの推移表：1回目(sum=0, cnt=1, 1<=10 OK)、2回目(sum=1, cnt=2, OK)、3回目(sum=3, cnt=3, OK)・・・9回目(sum=45, cnt=9, OK)、10回目(sum=55, cnt=10, OK)、11回目(cnt=11, 11<=10 NGとなり繰り返しを止めるので足さない)。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-09-4-9-while-p03.png"
+    },
+    {
+      "pageNumber": 21,
+      "sectionTitle": "4-10. do-while文",
+      "heading": "第3章 Javaアルゴリズム - do-while文の基本構文",
+      "text": "■do-while文\ndo-while文は、最低1回は繰り返し処理を実行したい場合に使用します。\nまず最初に繰り返す処理の実行を行います。その後、条件式の判別を行います。式はboolean型（true、false）を返すものでないといけません。式が初めからfalseを返す場合でも必ず一度は繰り返し処理が実行されます。\n\nwhile文とdo-while文の違い：\n・while文：最初に条件判定を行ってから繰り返し処理に入ります。\n・do-while文：最初に繰り返し処理を行い、その後条件判定を行います。\n\n[図解] do-while文のフローチャート：開始 → 繰り返し処理 → 条件式判定 → trueなら繰り返し処理へ戻る、falseなら終了。",
+      "codeBlocks": [
+        "do {\n    繰り返し処理;\n} while (条件式);"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-10-4-10-do-while-p01.png"
+    },
+    {
+      "pageNumber": 22,
+      "sectionTitle": "4-10. do-while文",
+      "heading": "第3章 Javaアルゴリズム - do-while文の使用例（Sample3_8.java）",
+      "text": "do-while文の使用例（Sample3_8.java）。\n実行結果：0 から 10 までの整数が1行ずつ出力される。",
+      "codeBlocks": [
+        "public class Sample3_8 {\n    public static void main(String[] args) {\n        int a = 0;\n        do {\n            System.out.println(a);\n            a++;\n        } while (a <= 10);\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-10-4-10-do-while-p02.png"
+    },
+    {
+      "pageNumber": 23,
+      "sectionTitle": "4-11. ネストする繰り返し",
+      "heading": "第3章 Javaアルゴリズム - ネストする繰り返し（Sample3_9.java）",
+      "text": "■ネストする繰り返し\n繰り返し文では、for文の中にfor文を使用するといったような、ネスト（入れ子）にすることが可能です。\nネストの使用例（Sample3_9.java）：二重forループで九九の表を出力する。",
+      "codeBlocks": [
+        "class Sample3_9 {\n    public static void main(String args[]) {\n        for (int i = 0; i < 9; i++) {\n            for (int j = 0; j < 9; j++) {\n                int k = (i + 1) * (j + 1);\n                if (k < 10) {\n                    System.out.print(\"  \" + k);\n                } else {\n                    System.out.print(\" \" + k);\n                }\n            }\n            System.out.println();\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-11-4-11-p01.png"
+    },
+    {
+      "pageNumber": 24,
+      "sectionTitle": "4-11. ネストする繰り返し",
+      "heading": "第3章 Javaアルゴリズム - ネストする繰り返し（実行結果と解説）",
+      "text": "○Sample3_9.javaの実行結果\n1の段から9の段までの九九の表（9×9）が整列して出力される。\n\n解説：\n・3行目：i変数を0で初期化し0から9未満まで繰り返す外側のループ（行・縦）。\n・4行目：j変数を0で初期化し0から9未満まで繰り返す内側のループ（列・横）。\n・5行目：(i + 1) と (j + 1) を掛けた値を k に代入。\n・6行目：k が 10 未満ならば true。\n・7、9行目：1桁なら半角スペース2つ、2桁なら半角スペース1つを付けて整列させる。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-11-4-11-p02.png"
+    },
+    {
+      "pageNumber": 25,
+      "sectionTitle": "4-12. break文とcontinue文",
+      "heading": "第3章 Javaアルゴリズム - break文",
+      "text": "■break文とcontinue文\nfor文、while文、do-while文の繰り返し文は、条件式が真である間はループし続けていましたが、場合によってはその処理の途中でループから抜けたい場面があります。そういった時は、break文とcontinue文を使用します。\nbreak文は、繰り返しの途中でその繰り返しを強制的に抜けます。また、繰り返し文の無限ループから抜け出す場合にも使用します。\n\n[図解] break文無しとbreak文有りの処理フロー比較：break文があると、後続の処理2と処理3は実行せず、繰り返し制御から抜け出して次の処理へ進む。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-12-4-12-break-continue-p01.png"
+    },
+    {
+      "pageNumber": 26,
+      "sectionTitle": "4-12. break文とcontinue文",
+      "heading": "第3章 Javaアルゴリズム - break文の使用例（Sample3_10.java）",
+      "text": "break文の使用例（Sample3_10.java）。\nfor文では条件式を省略した場合、条件が常にtrueであると判断される為、無限ループとなります。\nそのため3行目 for文の条件式が省略されているSample3_10.javaでは無限ループとなります。そして5行目 break文を記述し強制的にfor文を抜けるという処理になります。\n実行結果：\ni = 0\ni = 1\ni = 2\nfor文の後の処理",
+      "codeBlocks": [
+        "class Sample3_10 {\n    public static void main(String args[]) {\n        for (int i = 0;; i++) {\n            if (i == 3) {\n                break;\n            }\n            System.out.println(\"i = \" + i);\n        }\n        System.out.println(\"for文の後の処理\");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-12-4-12-break-continue-p02.png"
+    },
+    {
+      "pageNumber": 27,
+      "sectionTitle": "4-12. break文とcontinue文",
+      "heading": "第3章 Javaアルゴリズム - continue文",
+      "text": "○continue文\ncontinue文は、残りの処理ブロックはスキップしますがループ自体は抜けず、その繰り返し文の条件式に移動して、再び繰り返し処理の初めから実行します。\nなお、繰り返し文内のみ有効となる為、ループの外側に記述をするとコンパイルエラーとなります。\n\n[図解] continue文無しとcontinue文有りの処理フロー比較：continue文があると、処理2と処理3は行わず、次の繰り返し処理へ移る。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-12-4-12-break-continue-p03.png"
+    },
+    {
+      "pageNumber": 28,
+      "sectionTitle": "4-12. break文とcontinue文",
+      "heading": "第3章 Javaアルゴリズム - continue文の使用例（Sample3_11.java）",
+      "text": "continue文の使用例（Sample3_11.java）。3の倍数をスキップして出力する。\n実行結果：\ni = 1\ni = 2\ni = 4\ni = 5\ni = 7\ni = 8\nfor文の後の処理",
+      "codeBlocks": [
+        "class Sample3_11 {\n    public static void main(String args[]) {\n        for (int i = 0; i < 10; i++) {\n            if ((i % 3) == 0) {\n                continue;\n            }\n            System.out.println(\"i = \" + i);\n        }\n        System.out.println(\"for文の後の処理\");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-12-4-12-break-continue-p04.png"
+    },
+    {
+      "pageNumber": 29,
+      "sectionTitle": "4-13. ラベル",
+      "heading": "第3章 Javaアルゴリズム - ラベルの基本構文",
+      "text": "■ラベル\n繰り返し文を抜け出すのに、break文やcontinue文を用いてきましたが、ネストされた繰り返し文では、一番近い繰り返し文からのみ抜け出すことができました。一回で一番外側のループブロックを抜けるためには、ラベルを使用します。\nラベルとは、for文やwhile文などのループブロックを抜け出す際に用いる方法の一つです。抜け出したい場所に任意に記載することができます。\n抜け出す処理のところと、抜け出すループブロックのところにラベル名を記述します。\n[図解] 内側ループから「break ラベル名;」を実行すると、外側ループの残りの処理も行わず、外側のループブロックを一気に抜ける。",
+      "codeBlocks": [
+        "ラベル名:\nfor (条件) {\n    for (条件) {\n        処理;\n        break ラベル名;\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-13-4-13-p01.png"
+    },
+    {
+      "pageNumber": 30,
+      "sectionTitle": "4-13. ラベル",
+      "heading": "第3章 Javaアルゴリズム - ラベルの使用例（Sample3_12.java）",
+      "text": "ラベルの使用例（Sample3_12.java）。\n・i * j > 20 なら break label1; で外側の i のループを終了。\n・i == 1 なら break; で内側の j のループを抜けて i の次のループへ。\n・j % 2 == 1 なら continue; で j の次のループへ。",
+      "codeBlocks": [
+        "public class Sample3_12 {\n    public static void main(String[] args) {\n        label1: for (int i = 1; i < 10; i++) {\n            for (int j = 1; j < 10; j++) {\n                if (i * j > 20) {\n                    break label1; // i のループを終了します。\n                }\n                if (i == 1) {\n                    break; // j のループを抜けて、i の次のループが始まります。\n                }\n                if (j % 2 == 1) {\n                    continue; // j の次のループが始まります。\n                }\n                System.out.println(i * j);\n            }\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-13-4-13-p02.png"
+    },
+    {
+      "pageNumber": 31,
+      "sectionTitle": "4-13. ラベル",
+      "heading": "第3章 Javaアルゴリズム - ラベルの実行結果（Sample3_12.java）",
+      "text": "○Sample3_12.javaの実行結果\n4\n8\n12\n16\n6\n12\n18",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-13-4-13-p03.png"
+    },
+    {
+      "pageNumber": 32,
+      "sectionTitle": "4-14. まとめ",
+      "heading": "第3章 Javaアルゴリズム - まとめ",
+      "text": "まとめ\n・論理演算子 - [ && ]、[ & ]、[ || ]、[ | ]\n・フロー制御 - 繰り返し、条件分岐\n・if文 - 条件がtrueの場合とfalseの場合でそれぞれ処理を行うプログラム。\n・else-if文 - 複数の条件を設けたプログラム。\n・switch文 - 多分岐条件。条件に合うパターンの処理を行うプログラム。\n・for文 - 指定した回数分繰り返すプログラム。\n・while文 - 指定した条件になるまで繰り返すプログラム。\n・do-while文 - 指定した条件になるまで繰り返すプログラムだが、初めに1回処理を行う。\n・ネスト - 繰り返し制御の中でさらに繰り返し制御を行うプログラム。「入れ子」ともいう。\n・break文 - 繰り返し制御から抜けることができる。\n・continue文 - 宣言以降の処理は行わず、繰り返しを行うプログラム。\n・ラベル - 一番外側の繰り返し文を制御する際に使用する。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/04-java-algorithm/04-14-4-14-p01.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "4-1. ポイント",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-01-4-1-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-2. 論理演算子",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-02-4-2-p01.png",
+        "raw/java-silver/slides/04-java-algorithm/04-02-4-2-p02.png",
+        "raw/java-silver/slides/04-java-algorithm/04-02-4-2-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-3. フロー制御と条件分岐",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-03-4-3-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-4. if文",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-04-4-4-if-p01.png",
+        "raw/java-silver/slides/04-java-algorithm/04-04-4-4-if-p02.png",
+        "raw/java-silver/slides/04-java-algorithm/04-04-4-4-if-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-5. else if文",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-05-4-5-else-if-p01.png",
+        "raw/java-silver/slides/04-java-algorithm/04-05-4-5-else-if-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-6. 条件演算子",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-06-4-6-p01.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-7. switch文",
+      "pageCount": 4,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-07-4-7-switch-p01.png",
+        "raw/java-silver/slides/04-java-algorithm/04-07-4-7-switch-p02.png",
+        "raw/java-silver/slides/04-java-algorithm/04-07-4-7-switch-p03.png",
+        "raw/java-silver/slides/04-java-algorithm/04-07-4-7-switch-p04.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-8. for文",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-08-4-8-for-p01.png",
+        "raw/java-silver/slides/04-java-algorithm/04-08-4-8-for-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-9. while文",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-09-4-9-while-p01.png",
+        "raw/java-silver/slides/04-java-algorithm/04-09-4-9-while-p02.png",
+        "raw/java-silver/slides/04-java-algorithm/04-09-4-9-while-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-10. do-while文",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-10-4-10-do-while-p01.png",
+        "raw/java-silver/slides/04-java-algorithm/04-10-4-10-do-while-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-11. ネストする繰り返し",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-11-4-11-p01.png",
+        "raw/java-silver/slides/04-java-algorithm/04-11-4-11-p02.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-12. break文とcontinue文",
+      "pageCount": 4,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-12-4-12-break-continue-p01.png",
+        "raw/java-silver/slides/04-java-algorithm/04-12-4-12-break-continue-p02.png",
+        "raw/java-silver/slides/04-java-algorithm/04-12-4-12-break-continue-p03.png",
+        "raw/java-silver/slides/04-java-algorithm/04-12-4-12-break-continue-p04.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-13. ラベル",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-13-4-13-p01.png",
+        "raw/java-silver/slides/04-java-algorithm/04-13-4-13-p02.png",
+        "raw/java-silver/slides/04-java-algorithm/04-13-4-13-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-14. まとめ",
+      "pageCount": 1,
+      "slides": [
+        "raw/java-silver/slides/04-java-algorithm/04-14-4-14-p01.png"
+      ]
+    }
+  ],
+  "slideCount": 32,
+  "fullText": "4. Javaアルゴリズム\n\n■論理演算子\n& と &&（および | と ||）の違い。&& は短絡評価により左辺が false の時点で右辺を評価しないが、& は必ず両辺を評価する。\n\n■フロー制御と条件分岐\n- if文 / else if文：条件式は boolean 値になる式が必須。{} を省略すると直後の1文のみが条件対象となる。\n- 条件演算子（三項演算子）：条件式 ? 式1 : 式2。\n- switch文：case ごとに分岐し、break で抜ける。一致しない場合は default。\n\n■繰り返し文とネスト\n- for文：初期化式・条件式・継続処理を指定（初期化はループ外でも可、条件式省略は無限ループ）。\n- while文：前判定ループ。while(false) は到達不能コードとなりコンパイルエラー。\n- do-while文：後判定ループ。最低1回の実行を保証。\n- ネスト：ループの中にループを入れる（例：九九の表）。\n\n■break文・continue文・ラベル\n- break：最も近いループを抜ける。\n- continue：残りの処理をスキップして次の繰り返しへ進む（ループ外に書くとコンパイルエラー）。\n- ラベル：ネストされたループから外側のループを一気に抜ける際に「label1: for(...) { ... break label1; }」のように使う。",
+  "studyMeta": {
+    "summary": "Javaにおけるプログラムのフロー制御（条件分岐と繰り返し）を網羅的に学びます。短絡評価を行う論理演算子（&&と&の違い）、if / else if / 条件演算子 / switch文による分岐、for / while / do-whileとネストによる反復処理、さらにbreak・continue・ラベルを使った高度なループ制御を習得します。",
+    "keyPoints": [
+      "論理演算子「&&」は左辺がfalseのとき右辺を評価しない（短絡評価）が、「&」は左辺がfalseでも右辺を評価する。",
+      "if文やwhile文の条件式は必ず boolean 型（true / false）になる式でなければならない。",
+      "if文で波括弧 {} を省略した場合、条件の対象になるのは直後の1文のみ。",
+      "条件演算子（三項演算子）は「条件式 ? 式1 : 式2」の形式で記述する。",
+      "while(false) のように繰り返し処理に一度も到達できない記述はJavaではコンパイルエラーとなる。",
+      "do-while文は最初に1回処理を実行してから条件判定を行うため、最低1回の実行が保証される。",
+      "for文で条件式を省略すると常にtrueとみなされ無限ループとなるため、break文で抜ける。",
+      "continue文はループの外側に記述するとコンパイルエラーとなる。",
+      "ネストされたループから外側のループを一気に抜けるには「ラベル名:」と「break ラベル名;」を使用する。"
+    ],
+    "terms": [
+      { "term": "論理演算子 (&&, &, ||, |)", "meaning": "真偽値の論理演算を行う演算子。&& と || は短絡評価を行い、& と | は常に両辺を評価する。" },
+      { "term": "フロー制御", "meaning": "プログラムの処理の流れを条件分岐や繰り返しによって調整・制御すること。" },
+      { "term": "if / else if / else", "meaning": "boolean型の条件式に応じて処理を分岐する制御文。{} 省略時は直後の1文のみ対象。" },
+      { "term": "条件演算子（三項演算子）", "meaning": "「条件式 ? 式1 : 式2」の形式で、trueなら式1、falseなら式2を返す演算子。" },
+      { "term": "switch文", "meaning": "1つの値に応じて複数の case に分岐する多分岐構文。各 case の末尾に break を置く。" },
+      { "term": "for文", "meaning": "初期化・条件式・継続処理を指定して繰り返す構文。条件式を省略すると無限ループになる。" },
+      { "term": "while文", "meaning": "最初に条件判定を行い、true の間処理を繰り返す前判定ループ。while(false) はコンパイルエラー。" },
+      { "term": "do-while文", "meaning": "最初に処理を1回実行してから末尾で条件判定を行う後判定ループ。" },
+      { "term": "ネスト（入れ子）", "meaning": "繰り返し文の中にさらに繰り返し文を記述する構造（二重ループなど）。" },
+      { "term": "break文", "meaning": "繰り返し処理や switch 文から強制的に抜け出す制御文。" },
+      { "term": "continue文", "meaning": "現在の繰り返し回の残りの処理をスキップし、次の繰り返しへ移る制御文。ループ外ではコンパイルエラー。" },
+      { "term": "ラベル (label:)", "meaning": "ネストされたループの外側に任意の名前を付け、break ラベル名; などで外側のループを一気に抜ける機能。" }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "int a = 5, b = 5; boolean b1 = a++ < 5 && b++ < 5; を実行した後の a と b の値はどれか。",
+        "choices": ["A. a = 6, b = 6", "B. a = 6, b = 5", "C. a = 5, b = 5", "D. a = 5, b = 6"],
+        "answer": "B. a = 6, b = 5",
+        "explanation": "左辺 a++ < 5 は 5 < 5 で false となり a は 6 になりますが、&& は短絡評価のため右辺 b++ < 5 は評価されず b は 5 のままです。"
+      },
+      {
+        "type": "選択",
+        "question": "Javaの while 文に関する記述として正しいものはどれか。",
+        "choices": [
+          "A. while (false) { ... } と書くと0回実行されて正常終了する",
+          "B. while (false) { ... } と書くとコンパイルエラーになる",
+          "C. while 文の条件式には int 型の 0 や 1 を指定できる",
+          "D. while 文は最低1回は必ず実行される"
+        ],
+        "answer": "B. while (false) { ... } と書くとコンパイルエラーになる",
+        "explanation": "while(false) はブロック内の処理に到達できないためJavaではコンパイルエラーになります。また条件式は boolean 型のみ指定可能です。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "ネストされた二重ループの内側から、外側のループブロックを一気に抜けるには、外側のループに [ ____ ] を付けて break する。",
+        "answer": "ラベル",
+        "explanation": "label1: for (...) { for (...) { break label1; } } のようにラベルを使用します。"
+      },
+      {
+        "type": "選択",
+        "question": "continue 文をループ（for / while / do-while）の外側に記述した場合どうなるか。",
+        "choices": [
+          "A. 無視されて次の文が実行される",
+          "B. プログラムが即座に終了する",
+          "C. コンパイルエラーになる",
+          "D. 実行時例外が発生する"
+        ],
+        "answer": "C. コンパイルエラーになる",
+        "explanation": "continue 文は繰り返し文の内部でのみ有効であり、ループの外側に記述するとコンパイルエラーになります。"
+      },
+      {
+        "type": "記述",
+        "question": "int age = 15; のとき、条件演算子（三項演算子）を使って 18未満なら \"18歳未満です\"、そうでなければ \"18歳以上です。\" を String str に代入する1文を記述せよ。",
+        "answer": "String str = age < 18 ? \"18歳未満です\" : \"18歳以上です。\";",
+        "explanation": "条件演算子は「条件式 ? true時の式 : false時の式」の形式で記述します。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    6
+  ],
+  "unitId": "6-16",
+  "unitTitle": "6-16. import文",
+  "unitSlug": "06-16-import-statement",
+  "fetchedAt": "2026-12-10T07:14:31.466Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "6-16. import文",
+      "heading": "第5章 クラス定義 - import文",
+      "text": "■ import文\nimport文は、あるクラスが自分と所属が異なるパッケージ内のクラスを利用する際に使用します。\nimport文の構文は、以下の通りとなります。\n\nクラス名の部分を、「*」（アスタリスク）で指定することにより利用したクラスだけでなく、そのパッケージ内の他のクラスも利用できるようになります。import文は、複数指定することが可能です。\nなお、import文をpackage文と一緒に使用する場合、package文を先に記述します。\nimport文を使用する場合は、利用される側のクラスやメソッドのアクセス修飾子が、publicでないと参照することができません。\n\nimport文使用例(Pack.java)",
+      "codeBlocks": [
+        "import パッケージ名.クラス名;",
+        "// 利用される側のクラス\npackage jp.ssie;\n\npublic class Pack {\n    public void print() {\n        System.out.println(\"パッケージサンプル\");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-16-import-statement/06-16-6-16-import-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "6-16. import文",
+      "heading": "第5章 クラス定義 - import文使用例（Sample5_14.java）",
+      "text": "import文使用例(Sample5_14.java)\n`import jp.ssie.Pack;` を記述して別パッケージの `Pack` クラスを利用する例と実行結果。\n\n○ Sample5_14.javaの実行結果\nC:\\>cd C:\\ocjp\nC:\\ocjp>javac jp\\ssie\\Pack.java\nC:\\ocjp>javac Sample5_14.java\nC:\\ocjp>java Sample5_14\nパッケージサンプル",
+      "codeBlocks": [
+        "// 利用する側のクラス\nimport jp.ssie.Pack;\n\npublic class Sample5_14 {\n    public static void main(String[] args) {\n        Pack pack = new Pack();\n        pack.print();\n    }\n}",
+        "C:\\>cd C:\\ocjp\nC:\\ocjp>javac jp\\ssie\\Pack.java\nC:\\ocjp>javac Sample5_14.java\nC:\\ocjp>java Sample5_14\nパッケージサンプル"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-16-import-statement/06-16-6-16-import-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "6-16. import文",
+      "heading": "第5章 クラス定義 - import文（完全修飾名 Sample5_15.java）",
+      "text": "import文を使用しなくとも他パッケージのクラスは利用可能です。\n以下のように利用されるクラス名を完全修飾名と置き換えることで利用することができます。\n完全修飾名とは、import文をパッケージ名からクラス名まで全て書くことです。import宣言する際、同じクラス名を同時にimportしてはいけません。それを防ぐのに用いられるのが完全修飾名です。\n\nimport文使用例2(Sample5_15.java)\n\n○ Sample5_15.javaの実行結果\nC:\\ocjp>javac Sample5_15.java\nC:\\ocjp>java Sample5_15\nパッケージサンプル",
+      "codeBlocks": [
+        "// 利用する側のクラス2\npublic class Sample5_15 {\n    public static void main(String[] args) {\n        jp.ssie.Pack pack = new jp.ssie.Pack();\n        pack.print();\n    }\n}",
+        "C:\\ocjp>javac Sample5_15.java\nC:\\ocjp>java Sample5_15\nパッケージサンプル"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-16-import-statement/06-16-6-16-import-p03.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "6-16. import文",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/06-16-import-statement/06-16-6-16-import-p01.png",
+        "raw/java-silver/slides/06-16-import-statement/06-16-6-16-import-p02.png",
+        "raw/java-silver/slides/06-16-import-statement/06-16-6-16-import-p03.png"
+      ]
+    }
+  ],
+  "slideCount": 3,
+  "fullText": "第5章 クラス定義 - import文\n■ import文\nimport文は、あるクラスが自分と所属が異なるパッケージ内のクラスを利用する際に使用します。\nimport文の構文は、以下の通りとなります。\n\nクラス名の部分を、「*」（アスタリスク）で指定することにより利用したクラスだけでなく、そのパッケージ内の他のクラスも利用できるようになります。import文は、複数指定することが可能です。\nなお、import文をpackage文と一緒に使用する場合、package文を先に記述します。\nimport文を使用する場合は、利用される側のクラスやメソッドのアクセス修飾子が、publicでないと参照することができません。\n\nimport文使用例(Pack.java)\n\nimport パッケージ名.クラス名;\n\n// 利用される側のクラス\npackage jp.ssie;\n\npublic class Pack {\n    public void print() {\n        System.out.println(\"パッケージサンプル\");\n    }\n}\n\n第5章 クラス定義 - import文使用例（Sample5_14.java）\nimport文使用例(Sample5_14.java)\n`import jp.ssie.Pack;` を記述して別パッケージの `Pack` クラスを利用する例と実行結果。\n\n○ Sample5_14.javaの実行結果\nC:\\>cd C:\\ocjp\nC:\\ocjp>javac jp\\ssie\\Pack.java\nC:\\ocjp>javac Sample5_14.java\nC:\\ocjp>java Sample5_14\nパッケージサンプル\n\n// 利用する側のクラス\nimport jp.ssie.Pack;\n\npublic class Sample5_14 {\n    public static void main(String[] args) {\n        Pack pack = new Pack();\n        pack.print();\n    }\n}\n\nC:\\>cd C:\\ocjp\nC:\\ocjp>javac jp\\ssie\\Pack.java\nC:\\ocjp>javac Sample5_14.java\nC:\\ocjp>java Sample5_14\nパッケージサンプル\n\n第5章 クラス定義 - import文（完全修飾名 Sample5_15.java）\nimport文を使用しなくとも他パッケージのクラスは利用可能です。\n以下のように利用されるクラス名を完全修飾名と置き換えることで利用することができます。\n完全修飾名とは、import文をパッケージ名からクラス名まで全て書くことです。import宣言する際、同じクラス名を同時にimportしてはいけません。それを防ぐのに用いられるのが完全修飾名です。\n\nimport文使用例2(Sample5_15.java)\n\n○ Sample5_15.javaの実行結果\nC:\\ocjp>javac Sample5_15.java\nC:\\ocjp>java Sample5_15\nパッケージサンプル\n\n// 利用する側のクラス2\npublic class Sample5_15 {\n    public static void main(String[] args) {\n        jp.ssie.Pack pack = new jp.ssie.Pack();\n        pack.print();\n    }\n}\n\nC:\\ocjp>javac Sample5_15.java\nC:\\ocjp>java Sample5_15\nパッケージサンプル",
+  "studyMeta": {
+    "summary": "別パッケージに属するクラスを利用するための `import` 文の構文とルール、および `import` を使わずにクラスを指定する「完全修飾名」を学ぶ単元。`package` 文と併用する際の記述順序（`package` が先）や、利用される側のクラス・メソッドに `public` 修飾子が必要であることを確認する。",
+    "keyPoints": [
+      "`import パッケージ名.クラス名;`（または `import パッケージ名.*;`）で別パッケージのクラスを利用できる",
+      "`package` 文と `import` 文を併用する場合は、必ず `package` 文を先に記述する",
+      "別パッケージから利用される側のクラスやメソッドは `public` でないと参照できない",
+      "`jp.ssie.Pack` のようにパッケージ名からクラス名までを全て書く「完全修飾名」を使えば `import` 文なしで利用でき、同名クラスの衝突も防げる"
+    ],
+    "terms": [
+      {
+        "term": "import文",
+        "meaning": "異なるパッケージ内のクラスを利用するために記述する文。`*` でパッケージ内の全クラスを指定可能。"
+      },
+      {
+        "term": "完全修飾名",
+        "meaning": "`jp.ssie.Pack` のようにパッケージ名からクラス名まで全て記述する名称。同名クラスの衝突回避に有効。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "`package` 文と `import` 文を同じソースファイルに記述する場合の正しい順序とルールはどれか？",
+        "choices": [
+          "A. package文を先に書き、その後にimport文を書く",
+          "B. import文を先に書き、その後にpackage文を書く",
+          "C. どちらが先でもコンパイルできる",
+          "D. import文は1ファイルに1つしか書けない"
+        ],
+        "answer": "A. package文を先に書き、その後にimport文を書く",
+        "explanation": "package文は必ずソースファイルの先頭に記述し、import文はその後に複数記述できます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "`import` 文を使わずに `jp.ssie.Pack` のようにパッケージ名からクラス名まで全て記述する名称を [ ____ ] という。",
+        "answer": "完全修飾名",
+        "explanation": "完全修飾名を使うとimport文なしで他パッケージのクラスを利用でき、同名クラスの衝突も防げます。"
+      }
+    ]
+  }
+}

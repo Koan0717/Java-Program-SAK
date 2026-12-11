@@ -1,0 +1,149 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    4
+  ],
+  "unitId": "6-3",
+  "unitTitle": "6-3. 変数宣言",
+  "unitSlug": "06-03-variable-declaration",
+  "fetchedAt": "2026-12-10T07:09:36.495Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "6-3. 変数宣言",
+      "heading": "第5章 クラス定義 変数宣言",
+      "text": "■変数\n○ インスタンス変数\nインスタンス変数は、クラスブロックに定義された変数のことをいいます。\nそのクラスを基にインスタンス化された各オブジェクトが個々に持つ変数です。\nなお、インスタンス変数のことをフィールドということもあります。\nインスタンス変数の呼び出しは、参照変数名.インスタンス変数名で行います。\n\n○ static変数（クラス変数）\nインスタンス変数と同じようにクラスブロックに定義される変数ですが、インスタンス化しないでも使用できます。\nstatic変数を他のクラスから呼び出す場合は、クラス名.static変数名で行います。\nまた、static変数はクラスをインスタンス化して複数のオブジェクトを生成しても変数は、ひとつだけしか存在しません。\nそのため、生成された各オブジェクトは、static変数を共有することとなります。\nですので、あるオブジェクトでstatic変数を呼び出し変更を加えた後、他のオブジェクトから、そのstatic変数へアクセスすると変更後の値を取得することとなります。\n\n○ ローカル変数\nメソッドの引数やメソッド内で定義される変数のことをいいます。\nローカル変数を宣言したメソッド内でのみ確保され、メソッドが終了すると開放されます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "6-3. 変数宣言",
+      "heading": "第5章 クラス定義 変数宣言",
+      "text": "インスタンス変数とstatic変数は、明示的に初期化を行っていない場合は、表5-1のデフォルト値が設定されます。\nそれに対して、ローカル変数は自動的に初期化されないので、使用する場合は初期化を行う必要があります。\nローカル変数を初期化しなかった場合、コンパイルエラーとなります。\n\n表5-1 インスタンス変数とstatic変数の初期値\n| 基本データ型 | デフォルト値 |\n| --- | --- |\n| byte・short・int・long | 0 |\n| float | 0.0f |\n| double | 0.0 |\n| char | \\u0000 |\n| boolean | false |\n| 参照型 | null |\n\nインスタンス変数とstatic変数とローカル変数の例(Sample5_1.java)",
+      "codeBlocks": [
+        "public class Sample5_1 {\n    int x = 20; // xはインスタンス変数です\n\n    static int y = 35; // yはstatic変数です\n\n    void method(int z) { // zはローカル変数です\n        int i = 99; // iはローカル変数です。\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "6-3. 変数宣言",
+      "heading": "第5章 クラス定義 変数宣言",
+      "text": "■変数\nインスタンス変数とstatic変数の違いをサンプルプログラムを作成しながら確認していきます。\n\nインスタンス変数とstatic変数の例(Sample5_2.java)",
+      "codeBlocks": [
+        "public class Sample5_2 {\n    public static void main(String[] args) {\n\n        Dog dog1 = new Dog(\"メロン\", \"柴犬\");\n        Dog dog2 = new Dog(\"ポチ\", \"ミニチュアダックス\");\n        Dog dog3 = new Dog(\"まさお\", \"ラブラドール・レトリーバー\");\n\n        System.out.println(\"名前は\" + dog1.getName() + \"で、犬種は\" + dog1.getKensyu() + \"です。\");\n        System.out.println(\"名前は\" + dog2.getName() + \"で、犬種は\" + dog2.getKensyu() + \"です。\");\n        System.out.println(\"名前は\" + dog3.getName() + \"で、犬種は\" + dog3.getKensyu() + \"です。\");\n\n        // static変数はインスタンス化しなくても良い\n        System.out.println(\"数 : \" + Dog.count + \"匹です。\");\n    }\n}\n\nclass Dog {\n    static int count;"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "6-3. 変数宣言",
+      "heading": "第5章 クラス定義 変数宣言",
+      "text": "Sample5_2.java（続き）\n\n○ Sample5_2.javaの実行結果\n名前はメロンで、犬種は柴犬です。\n名前はポチで、犬種はミニチュアダックスです。\n名前はまさおで、犬種はラブラドール・レトリーバーです。\n数 : 3匹です。",
+      "codeBlocks": [
+        "    String name;\n    String kensyu;\n\n    public Dog(String n, String k) {\n        name = n;\n        kensyu = k;\n        count++;\n    }\n    String getName() {\n        return name;\n    }\n    String getKensyu() {\n        return kensyu;\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "6-3. 変数宣言",
+      "heading": "第5章 クラス定義 変数宣言",
+      "text": "プログラムの結果では、オブジェクトを3つ生成したため、数が「3匹」になるのは当然かもしれませんが、プログラムを見直してみましょう。\n\nインスタンス化した際に、インクリメント(++)をしています。\nインスタンス化しているため参照先はそれぞれ異なります。変数countの初期値は「0」なので、生成するたび「1」になるはずです。\n\n[図解] 図5-2 変数宣言1：dog1（名前:メロン, 犬種:柴犬）、dog2（名前:ポチ, 犬種:ミニチュアダックス）、dog3（名前:まさお, 犬種:ラブラドール・レトリーバー）がそれぞれ別々の参照先オブジェクトを指しており、「初期値0なのでそれぞれcountは『1』を持っているはず？」という疑問を示している。",
+      "codeBlocks": [
+        "public Dog(String n, String k) {\n    name = n;\n    kensyu = k;\n    count++;\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "6-3. 変数宣言",
+      "heading": "第5章 クラス定義 変数宣言",
+      "text": "そこで注目すべきところは、Dogクラスのフィールド変数です。「name」と「kensyu」はインスタンス変数です。「count」はstatic変数です。\n\n「name」や「kensyu」は各オブジェクトに関連付けられた変数ですが、「count」はDogクラスに関連付けられた変数です。そのため、static変数はクラス変数とも呼ばれています。クラス全体で扱うデータを格納、保持し、どのオブジェクトを生成してもそのクラス内であれば共有できる変数になります。\n\n[図解] 図5-3 static変数：Dogクラスの枠の中に static変数 `count++` が1つだけ存在し、dog1・dog2・dog3 の3つのオブジェクトがそれぞれ独自の name・kensyu を持ちつつ、クラス単位の count を共有している様子。",
+      "codeBlocks": [
+        "class Dog {\n    static int count; // static変数\n    String name;      // インスタンス変数\n    String kensyu;    // インスタンス変数"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p06.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "6-3. 変数宣言",
+      "pageCount": 6,
+      "slides": [
+        "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p01.png",
+        "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p02.png",
+        "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p03.png",
+        "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p04.png",
+        "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p05.png",
+        "raw/java-silver/slides/06-03-variable-declaration/06-03-6-3-p06.png"
+      ]
+    }
+  ],
+  "slideCount": 6,
+  "fullText": "第5章 クラス定義 変数宣言\n■変数\n○ インスタンス変数\nインスタンス変数は、クラスブロックに定義された変数のことをいいます。\nそのクラスを基にインスタンス化された各オブジェクトが個々に持つ変数です。\nなお、インスタンス変数のことをフィールドということもあります。\nインスタンス変数の呼び出しは、参照変数名.インスタンス変数名で行います。\n\n○ static変数（クラス変数）\nインスタンス変数と同じようにクラスブロックに定義される変数ですが、インスタンス化しないでも使用できます。\nstatic変数を他のクラスから呼び出す場合は、クラス名.static変数名で行います。\nまた、static変数はクラスをインスタンス化して複数のオブジェクトを生成しても変数は、ひとつだけしか存在しません。\nそのため、生成された各オブジェクトは、static変数を共有することとなります。\nですので、あるオブジェクトでstatic変数を呼び出し変更を加えた後、他のオブジェクトから、そのstatic変数へアクセスすると変更後の値を取得することとなります。\n\n○ ローカル変数\nメソッドの引数やメソッド内で定義される変数のことをいいます。\nローカル変数を宣言したメソッド内でのみ確保され、メソッドが終了すると開放されます。\n\n第5章 クラス定義 変数宣言\nインスタンス変数とstatic変数は、明示的に初期化を行っていない場合は、表5-1のデフォルト値が設定されます。\nそれに対して、ローカル変数は自動的に初期化されないので、使用する場合は初期化を行う必要があります。\nローカル変数を初期化しなかった場合、コンパイルエラーとなります。\n\n表5-1 インスタンス変数とstatic変数の初期値\n| 基本データ型 | デフォルト値 |\n| --- | --- |\n| byte・short・int・long | 0 |\n| float | 0.0f |\n| double | 0.0 |\n| char | \\u0000 |\n| boolean | false |\n| 参照型 | null |\n\nインスタンス変数とstatic変数とローカル変数の例(Sample5_1.java)\npublic class Sample5_1 {\n    int x = 20; // xはインスタンス変数です\n\n    static int y = 35; // yはstatic変数です\n\n    void method(int z) { // zはローカル変数です\n        int i = 99; // iはローカル変数です。\n    }\n}\n\n第5章 クラス定義 変数宣言\n■変数\nインスタンス変数とstatic変数の違いをサンプルプログラムを作成しながら確認していきます。\n\nインスタンス変数とstatic変数の例(Sample5_2.java)\npublic class Sample5_2 {\n    public static void main(String[] args) {\n\n        Dog dog1 = new Dog(\"メロン\", \"柴犬\");\n        Dog dog2 = new Dog(\"ポチ\", \"ミニチュアダックス\");\n        Dog dog3 = new Dog(\"まさお\", \"ラブラドール・レトリーバー\");\n\n        System.out.println(\"名前は\" + dog1.getName() + \"で、犬種は\" + dog1.getKensyu() + \"です。\");\n        System.out.println(\"名前は\" + dog2.getName() + \"で、犬種は\" + dog2.getKensyu() + \"です。\");\n        System.out.println(\"名前は\" + dog3.getName() + \"で、犬種は\" + dog3.getKensyu() + \"です。\");\n\n        // static変数はインスタンス化しなくても良い\n        System.out.println(\"数 : \" + Dog.count + \"匹です。\");\n    }\n}\n\nclass Dog {\n    static int count;\n\n第5章 クラス定義 変数宣言\nSample5_2.java（続き）\n\n○ Sample5_2.javaの実行結果\n名前はメロンで、犬種は柴犬です。\n名前はポチで、犬種はミニチュアダックスです。\n名前はまさおで、犬種はラブラドール・レトリーバーです。\n数 : 3匹です。\n    String name;\n    String kensyu;\n\n    public Dog(String n, String k) {\n        name = n;\n        kensyu = k;\n        count++;\n    }\n    String getName() {\n        return name;\n    }\n    String getKensyu() {\n        return kensyu;\n    }\n}\n\n第5章 クラス定義 変数宣言\nプログラムの結果では、オブジェクトを3つ生成したため、数が「3匹」になるのは当然かもしれませんが、プログラムを見直してみましょう。\n\nインスタンス化した際に、インクリメント(++)をしています。\nインスタンス化しているため参照先はそれぞれ異なります。変数countの初期値は「0」なので、生成するたび「1」になるはずです。\n\n[図解] 図5-2 変数宣言1：dog1（名前:メロン, 犬種:柴犬）、dog2（名前:ポチ, 犬種:ミニチュアダックス）、dog3（名前:まさお, 犬種:ラブラドール・レトリーバー）がそれぞれ別々の参照先オブジェクトを指しており、「初期値0なのでそれぞれcountは『1』を持っているはず？」という疑問を示している。\npublic Dog(String n, String k) {\n    name = n;\n    kensyu = k;\n    count++;\n}\n\n第5章 クラス定義 変数宣言\nそこで注目すべきところは、Dogクラスのフィールド変数です。「name」と「kensyu」はインスタンス変数です。「count」はstatic変数です。\n\n「name」や「kensyu」は各オブジェクトに関連付けられた変数ですが、「count」はDogクラスに関連付けられた変数です。そのため、static変数はクラス変数とも呼ばれています。クラス全体で扱うデータを格納、保持し、どのオブジェクトを生成してもそのクラス内であれば共有できる変数になります。\n\n[図解] 図5-3 static変数：Dogクラスの枠の中に static変数 `count++` が1つだけ存在し、dog1・dog2・dog3 の3つのオブジェクトがそれぞれ独自の name・kensyu を持ちつつ、クラス単位の count を共有している様子。\nclass Dog {\n    static int count; // static変数\n    String name;      // インスタンス変数\n    String kensyu;    // インスタンス変数",
+  "studyMeta": {
+    "summary": "Javaにおける3種類の変数（インスタンス変数、static変数／クラス変数、ローカル変数）の違いと初期化ルールを学ぶ単元です。インスタンス変数は各オブジェクトが個別に持ち、static変数はクラス全体で1つを共有する仕組みを `Dog` クラスのサンプルで理解します。また、デフォルト値による自動初期化の有無（ローカル変数は初期化必須）も押さえます。",
+    "keyPoints": [
+      "インスタンス変数（フィールド）は各オブジェクトが個別に持ち、`参照変数名.インスタンス変数名` でアクセスする",
+      "static変数（クラス変数）はクラスに1つだけ存在し、全オブジェクトで共有され、`クラス名.static変数名` でインスタンス化せずに使える",
+      "ローカル変数はメソッドの引数やメソッド内で定義され、メソッド終了時に解放される",
+      "インスタンス変数とstatic変数は未初期化でもデフォルト値（数値0、booleanはfalse、charは\\u0000、参照型はnull）が自動設定される",
+      "ローカル変数は自動初期化されないため、初期化せずに使用するとコンパイルエラーになる"
+    ],
+    "terms": [
+      {
+        "term": "インスタンス変数（フィールド）",
+        "meaning": "クラスブロック直下に定義され、インスタンス化された各オブジェクトが個別に保持する変数。"
+      },
+      {
+        "term": "static変数（クラス変数）",
+        "meaning": "static修飾子を付けてクラス直下に定義される変数。クラス全体で1つだけ存在し全インスタンスで共有される。"
+      },
+      {
+        "term": "ローカル変数",
+        "meaning": "メソッドの引数やメソッド内で宣言される変数。自動初期化されないため使用前の初期化が必須。"
+      },
+      {
+        "term": "デフォルト値",
+        "meaning": "明示的に初期化されないインスタンス変数・static変数に自動設定される初期値（intは0、booleanはfalse、参照型はnull等）。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "明示的に初期化せずに使用した場合、コンパイルエラーになる変数はどれか？",
+        "choices": [
+          "A. ローカル変数",
+          "B. インスタンス変数",
+          "C. static変数（クラス変数）",
+          "D. すべてデフォルト値で初期化されるためエラーにならない"
+        ],
+        "answer": "A. ローカル変数",
+        "explanation": "インスタンス変数とstatic変数はデフォルト値で自動初期化されますが、ローカル変数は自動初期化されないためコンパイルエラーになります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "クラス全体で1つだけ存在し、複数のオブジェクト間で値を共有する変数を [ ____ ]（またはクラス変数）と呼ぶ。",
+        "answer": "static変数",
+        "explanation": "static変数はクラスに紐づくため、インスタンスをいくつ生成しても1つだけ存在し共有されます。"
+      },
+      {
+        "type": "選択",
+        "question": "インスタンス変数のデフォルト値として正しい組み合わせはどれか？",
+        "choices": [
+          "A. int: 0 / boolean: false / 参照型: null",
+          "B. int: 0 / boolean: true / 参照型: \"\"",
+          "C. int: null / boolean: false / 参照型: null",
+          "D. int: 0 / boolean: 0 / 参照型: 0"
+        ],
+        "answer": "A. int: 0 / boolean: false / 参照型: null",
+        "explanation": "整数型は0、floatは0.0f、doubleは0.0、charは\\u0000、booleanはfalse、参照型はnullがデフォルト値です。"
+      }
+    ]
+  }
+}

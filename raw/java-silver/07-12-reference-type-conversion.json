@@ -1,0 +1,97 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    8
+  ],
+  "unitId": "7-12",
+  "unitTitle": "7-12. オブジェクト参照型の型変換",
+  "unitSlug": "07-12-reference-type-conversion",
+  "fetchedAt": "2026-12-10T07:20:04.936Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "7-12. オブジェクト参照型の型変換",
+      "heading": "オブジェクト参照型の型変換（継承関係）",
+      "text": "■オブジェクト参照型の型変換\n参照型の型変換の場合では、宣言している変数の型とデータであるオブジェクト間に継承関係もしくは実現関係であることが必要です。\nなお、参照型の暗黙的な型変換は、インタフェースまたはスーパークラスにないメソッドを呼び出すことができません。\nまた、メソッドがオーバーライドされている場合は、サブクラス側のメソッドが優先されて呼び出されます。\n\n[図解] 「サブクラス → スーパークラス」「実装クラス → インタフェース」の上向き矢印に「暗黙的な変換」と示された関係図。\n\nまず、継承関係の構文は以下の通りです。\nスーパークラス名 変数名 = サブクラスのオブジェクト;\n\nそれぞれのクラスがあります。\nclass superclass{ method(引数){} }\nclass subclass extends superclass{}\n\n代入時の型変換は\nsuperclass sub = new subclass();\n\nメソッド呼び出し時に型変換は\nmethod(new subclass());    void method(superclass superI){}",
+      "codeBlocks": [
+        "class superclass{ method(引数){} }\nclass subclass extends superclass{}\nsuperclass sub = new subclass();\nmethod(new subclass()); // void method(superclass superI){}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-12-reference-type-conversion/07-12-7-12-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "7-12. オブジェクト参照型の型変換",
+      "heading": "オブジェクト参照型の型変換（実装関係）",
+      "text": "■オブジェクト参照型の型変換\n次に実装関係の型変換の構文は、以下の通りとなります。\n\nインタフェース名 変数名 = インタフェースを実装したオブジェクト;\n\n継承関係と同様に記述します。\ninterface インタフェース1 {・・・}\nclass 実装クラス implements インタフェース1 {・・・}\n\n代入時の型変換は\nインタフェース1 w1 = new 実装クラス();\n\nメソッド呼び出し時の型変換は\nMet(new 実装クラス());    void Met(インタフェース1 W1) {・・・}",
+      "codeBlocks": [
+        "interface インタフェース1 {}\nclass 実装クラス implements インタフェース1 {}\nインタフェース1 w1 = new 実装クラス();\nMet(new 実装クラス()); // void Met(インタフェース1 W1) {}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-12-reference-type-conversion/07-12-7-12-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "7-12. オブジェクト参照型の型変換",
+      "heading": "参照型の暗黙的型変換の使用例（Sample6_14.java）",
+      "text": "参照型の暗黙的型変換の使用例(Sample6_14.java)\n抽象クラス School を継承した Students のインスタンスを School 型の変数 s1 に代入し、setName() とオーバーライドされた getName() を呼び出す例。\n\n○ Sample6_14.javaの実行結果\n名前 ： 山田",
+      "codeBlocks": [
+        "abstract class School {\n    String name;\n    public abstract void getName();\n    public void setName(String n) {\n        name = n;\n    }\n}\nclass Students extends School {\n    public void getName() {\n        System.out.println(\"名前 ： \" + name);\n    }\n}\n\npublic class Sample6_14 {\n    public static void main(String[] args) {\n        School s1 = new Students();\n        s1.setName(\"山田\");\n        s1.getName();\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-12-reference-type-conversion/07-12-7-12-p03.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "7-12. オブジェクト参照型の型変換",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/07-12-reference-type-conversion/07-12-7-12-p01.png",
+        "raw/java-silver/slides/07-12-reference-type-conversion/07-12-7-12-p02.png",
+        "raw/java-silver/slides/07-12-reference-type-conversion/07-12-7-12-p03.png"
+      ]
+    }
+  ],
+  "slideCount": 3,
+  "fullText": "【オブジェクト参照型の型変換（継承関係）】\n■オブジェクト参照型の型変換\n参照型の型変換の場合では、宣言している変数の型とデータであるオブジェクト間に継承関係もしくは実現関係であることが必要です。\nなお、参照型の暗黙的な型変換は、インタフェースまたはスーパークラスにないメソッドを呼び出すことができません。\nまた、メソッドがオーバーライドされている場合は、サブクラス側のメソッドが優先されて呼び出されます。\n\n[図解] 「サブクラス → スーパークラス」「実装クラス → インタフェース」の上向き矢印に「暗黙的な変換」と示された関係図。\n\nまず、継承関係の構文は以下の通りです。\nスーパークラス名 変数名 = サブクラスのオブジェクト;\n\nそれぞれのクラスがあります。\nclass superclass{ method(引数){} }\nclass subclass extends superclass{}\n\n代入時の型変換は\nsuperclass sub = new subclass();\n\nメソッド呼び出し時に型変換は\nmethod(new subclass());    void method(superclass superI){}\n\nclass superclass{ method(引数){} }\nclass subclass extends superclass{}\nsuperclass sub = new subclass();\nmethod(new subclass()); // void method(superclass superI){}\n\n【オブジェクト参照型の型変換（実装関係）】\n■オブジェクト参照型の型変換\n次に実装関係の型変換の構文は、以下の通りとなります。\n\nインタフェース名 変数名 = インタフェースを実装したオブジェクト;\n\n継承関係と同様に記述します。\ninterface インタフェース1 {・・・}\nclass 実装クラス implements インタフェース1 {・・・}\n\n代入時の型変換は\nインタフェース1 w1 = new 実装クラス();\n\nメソッド呼び出し時の型変換は\nMet(new 実装クラス());    void Met(インタフェース1 W1) {・・・}\n\ninterface インタフェース1 {}\nclass 実装クラス implements インタフェース1 {}\nインタフェース1 w1 = new 実装クラス();\nMet(new 実装クラス()); // void Met(インタフェース1 W1) {}\n\n【参照型の暗黙的型変換の使用例（Sample6_14.java）】\n参照型の暗黙的型変換の使用例(Sample6_14.java)\n抽象クラス School を継承した Students のインスタンスを School 型の変数 s1 に代入し、setName() とオーバーライドされた getName() を呼び出す例。\n\n○ Sample6_14.javaの実行結果\n名前 ： 山田\n\nabstract class School {\n    String name;\n    public abstract void getName();\n    public void setName(String n) {\n        name = n;\n    }\n}\nclass Students extends School {\n    public void getName() {\n        System.out.println(\"名前 ： \" + name);\n    }\n}\n\npublic class Sample6_14 {\n    public static void main(String[] args) {\n        School s1 = new Students();\n        s1.setName(\"山田\");\n        s1.getName();\n    }\n}",
+  "studyMeta": {
+    "summary": "オブジェクト参照型の暗黙的な型変換（アップキャスト）は、サブクラスからスーパークラス、または実装クラスからインタフェースの方向で行われます。代入時やメソッドの引数渡しで利用でき、オーバーライドされたメソッドはサブクラス側が優先して呼ばれますが、スーパークラスやインタフェースに定義されていない独自メソッドは呼び出せません。",
+    "keyPoints": [
+      "参照型の型変換には、変数型とオブジェクト間に継承関係または実現（実装）関係が必要",
+      "サブクラス→スーパークラス、実装クラス→インタフェースへの変換は暗黙的に行われる",
+      "暗黙的型変換後の変数からは、スーパークラス／インタフェースにないサブクラス独自メソッドは呼び出せない",
+      "メソッドがオーバーライドされている場合は、サブクラス側のメソッドが優先して呼び出される"
+    ],
+    "terms": [
+      {
+        "term": "参照型の暗黙的な型変換",
+        "meaning": "サブクラスのインスタンスをスーパークラス型変数へ、実装クラスのインスタンスをインタフェース型変数へ自動変換すること。"
+      },
+      {
+        "term": "実現関係（実装関係）",
+        "meaning": "クラスが implements でインタフェースを実装している関係。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "スーパークラス型変数にサブクラスのインスタンスを代入した場合（School s1 = new Students();）の挙動として正しいものはどれか？",
+        "choices": [
+          "A. オーバーライドされたメソッドを呼ぶとサブクラス側の処理が実行される",
+          "B. サブクラスで独自に追加したメソッドもそのまま呼び出せる",
+          "C. 暗黙的型変換はできず必ずキャストが必要になる",
+          "D. 抽象クラス型の変数には代入できない"
+        ],
+        "answer": "A. オーバーライドされたメソッドを呼ぶとサブクラス側の処理が実行される",
+        "explanation": "オーバーライドされたメソッドは実体（サブクラス）側が優先して呼ばれます。ただし、スーパークラスにない独自メソッドはそのままでは呼べません。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "実装クラスのオブジェクトをインタフェース型の変数に代入する型変換は [ ____ ] 的な型変換として行われる。",
+        "answer": "暗黙",
+        "explanation": "実装クラス→インタフェース、サブクラス→スーパークラスの方向は暗黙的な型変換が可能です。"
+      }
+    ]
+  }
+}

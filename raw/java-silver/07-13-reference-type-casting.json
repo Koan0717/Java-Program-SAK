@@ -1,0 +1,90 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    8
+  ],
+  "unitId": "7-13",
+  "unitTitle": "7-13. オブジェクト参照型のキャスト",
+  "unitSlug": "07-13-reference-type-casting",
+  "fetchedAt": "2026-12-10T07:20:26.661Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "7-13. オブジェクト参照型のキャスト",
+      "heading": "オブジェクト参照型のキャストと使用例（Sample6_15.java 前半）",
+      "text": "■オブジェクト参照型のキャスト\n暗黙的な型変換では、スーパークラスからオーバーライドしたメソッドは呼び出せましたが、サブクラス側で独自に定義したメソッドを呼び出せませんでした。これを意図的に型変換するには、参照型のキャストを行う必要があります。\n参照型のキャストを行う構文は、以下の通りとなります。\n\n(変換したい型) 変換元の変数;\n\n参照型キャスト使用例(Sample6_15.java)\nSubject インタフェースを実装した BlueSchool クラスに、独自メソッド ensoku() を定義した例。",
+      "codeBlocks": [
+        "interface Subject {\n    public void japanese();\n    public void history();\n}\nclass BlueSchool implements Subject {\n    public void japanese() {\n        System.out.println(\"国語の授業\");\n    }\n    public void history() {\n        System.out.println(\"日本史の授業\");\n    }\n    public void ensoku() {\n        System.out.println(\"遠足\");\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-13-reference-type-casting/07-13-7-13-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "7-13. オブジェクト参照型のキャスト",
+      "heading": "オブジェクト参照型のキャスト使用例（Sample6_15.java 後半・実行結果）",
+      "text": "Subject 型の変数 s1 に BlueSchool インスタンスを代入した後、(BlueSchool) s1 とキャストして変数 bs1 に代入し、BlueSchool 独自の ensoku() メソッドを呼び出している。\n\n○ Sample6_15.javaの実行結果\n国語の授業\n日本史の授業\n遠足",
+      "codeBlocks": [
+        "class Sample6_15 {\n    public static void main(String[] args) {\n        Subject s1 = new BlueSchool();\n        s1.japanese();\n        s1.history();\n        // キャストします\n        BlueSchool bs1 = (BlueSchool) s1;\n        bs1.ensoku();\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/07-13-reference-type-casting/07-13-7-13-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "7-13. オブジェクト参照型のキャスト",
+      "heading": "オブジェクト参照型のキャストの仕組み解説",
+      "text": "■オブジェクト参照型のキャスト\nSample6_4.javaの解説をします。（※Sample6_15.javaの解説）\n18行目で Subject型のs1という変数を定義し、BlueSchoolというクラスをインタフェースを実装する実装クラスとして生成しました。\nそのため、s1はSubjectインタフェース内のメソッドを参照しており利用することができます。\n\n[図解] Subject型変数 s1 は、BlueSchool インスタンス内の「国語メソッド」「日本史メソッド」（Subjectインタフェースに定義あり）は参照できるが、BlueSchool 独自の「遠足メソッド」には×印がついて参照できない構造図。\n\n遠足メソッドは、BlueSchoolクラスの独自メソッドのためs1の参照先には含まれていません。\nこのメソッドを実装するには、22行目のように、キャストを行います。\nキャストされた変数bs1には、BlueSchoolクラスで定義されているメソッドのすべてを実装することができるようになります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/java-silver/slides/07-13-reference-type-casting/07-13-7-13-p03.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "7-13. オブジェクト参照型のキャスト",
+      "pageCount": 3,
+      "slides": [
+        "raw/java-silver/slides/07-13-reference-type-casting/07-13-7-13-p01.png",
+        "raw/java-silver/slides/07-13-reference-type-casting/07-13-7-13-p02.png",
+        "raw/java-silver/slides/07-13-reference-type-casting/07-13-7-13-p03.png"
+      ]
+    }
+  ],
+  "slideCount": 3,
+  "fullText": "【オブジェクト参照型のキャストと使用例（Sample6_15.java 前半）】\n■オブジェクト参照型のキャスト\n暗黙的な型変換では、スーパークラスからオーバーライドしたメソッドは呼び出せましたが、サブクラス側で独自に定義したメソッドを呼び出せませんでした。これを意図的に型変換するには、参照型のキャストを行う必要があります。\n参照型のキャストを行う構文は、以下の通りとなります。\n\n(変換したい型) 変換元の変数;\n\n参照型キャスト使用例(Sample6_15.java)\nSubject インタフェースを実装した BlueSchool クラスに、独自メソッド ensoku() を定義した例。\n\ninterface Subject {\n    public void japanese();\n    public void history();\n}\nclass BlueSchool implements Subject {\n    public void japanese() {\n        System.out.println(\"国語の授業\");\n    }\n    public void history() {\n        System.out.println(\"日本史の授業\");\n    }\n    public void ensoku() {\n        System.out.println(\"遠足\");\n    }\n}\n\n【オブジェクト参照型のキャスト使用例（Sample6_15.java 後半・実行結果）】\nSubject 型の変数 s1 に BlueSchool インスタンスを代入した後、(BlueSchool) s1 とキャストして変数 bs1 に代入し、BlueSchool 独自の ensoku() メソッドを呼び出している。\n\n○ Sample6_15.javaの実行結果\n国語の授業\n日本史の授業\n遠足\n\nclass Sample6_15 {\n    public static void main(String[] args) {\n        Subject s1 = new BlueSchool();\n        s1.japanese();\n        s1.history();\n        // キャストします\n        BlueSchool bs1 = (BlueSchool) s1;\n        bs1.ensoku();\n    }\n}\n\n【オブジェクト参照型のキャストの仕組み解説】\n■オブジェクト参照型のキャスト\nSample6_4.javaの解説をします。（※Sample6_15.javaの解説）\n18行目で Subject型のs1という変数を定義し、BlueSchoolというクラスをインタフェースを実装する実装クラスとして生成しました。\nそのため、s1はSubjectインタフェース内のメソッドを参照しており利用することができます。\n\n[図解] Subject型変数 s1 は、BlueSchool インスタンス内の「国語メソッド」「日本史メソッド」（Subjectインタフェースに定義あり）は参照できるが、BlueSchool 独自の「遠足メソッド」には×印がついて参照できない構造図。\n\n遠足メソッドは、BlueSchoolクラスの独自メソッドのためs1の参照先には含まれていません。\nこのメソッドを実装するには、22行目のように、キャストを行います。\nキャストされた変数bs1には、BlueSchoolクラスで定義されているメソッドのすべてを実装することができるようになります。",
+  "studyMeta": {
+    "summary": "スーパークラス型やインタフェース型の変数からサブクラス／実装クラス独自のメソッドを呼び出すには、参照型のキャスト（ダウンキャスト）が必要です。「(変換したい型) 変換元の変数」と明示的にキャストすることで、実装クラス側で定義されたすべてのメソッドを利用できるようになります。",
+    "keyPoints": [
+      "スーパークラス型／インタフェース型変数では、サブクラス／実装クラス独自のメソッドを直接呼び出せない",
+      "参照型のキャストは「(変換したい型) 変換元の変数」と記述する",
+      "例：BlueSchool bs1 = (BlueSchool) s1; とキャストすることで、BlueSchool独自の ensoku() を呼び出せるようになる"
+    ],
+    "terms": [
+      {
+        "term": "参照型のキャスト",
+        "meaning": "スーパークラス型やインタフェース型の変数を、サブクラス型や実装クラス型へ明示的に型変換すること。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "穴埋め",
+        "question": "Subject s1 = new BlueSchool(); の変数 s1 を BlueSchool 型にキャストして変数 bs1 に代入するには、BlueSchool bs1 = [ ____ ] s1; と記述する。",
+        "answer": "(BlueSchool)",
+        "explanation": "参照型のキャストは (変換したい型) 変換元の変数 の形式で記述します。"
+      },
+      {
+        "type": "選択",
+        "question": "インタフェース型変数 s1 から、実装クラス BlueSchool にのみ定義された独自メソッド ensoku() を呼び出したい場合に必要な操作はどれか？",
+        "choices": [
+          "A. s1 を BlueSchool 型へ明示的にキャストする",
+          "B. そのまま s1.ensoku() を呼び出す",
+          "C. ensoku() に static を付ける",
+          "D. s1 を Object 型へ変換する"
+        ],
+        "answer": "A. s1 を BlueSchool 型へ明示的にキャストする",
+        "explanation": "インタフェースに定義されていない実装クラス独自メソッドは、そのままでは呼び出せないため実装クラス型へのキャストが必要です。"
+      }
+    ]
+  }
+}

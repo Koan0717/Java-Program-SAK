@@ -1,0 +1,83 @@
+{
+  "book": "Java Silver 対策講座",
+  "bookSlug": "java-silver",
+  "syllabusRef": "JavaSilver対策講座",
+  "lessonNumbers": [
+    6
+  ],
+  "unitId": "6-10",
+  "unitTitle": "6-10. staticイニシャライザ",
+  "unitSlug": "06-10-static-initializer",
+  "fetchedAt": "2026-12-10T07:12:08.129Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "6-10. staticイニシャライザ",
+      "heading": "第5章 クラス定義 staticイニシャライザ",
+      "text": "■ staticイニシャライザ\nstatic修飾子は変数、メソッドだけでなくstaticイニシャライザを定義することもできます。staticイニシャライザとは、クラスが初めて参照された時に一度だけ呼び出される処理のことです。静的初期化とも呼ばれています。各クラスを初期化する前、またはmain()メソッドが呼び出される前に行いたい処理がある場合に使用します。構文は以下の通りです。\n\nstatic データ型 変数;\nstatic {\n    処理;\n}\n\nstaticイニシャライザの使用例(Sample5_9.java)",
+      "codeBlocks": [
+        "static データ型 変数;\nstatic {\n    処理;\n}",
+        "class TestClass {\n    static int count = 0;\n    static {\n        count++;\n        System.out.println(\"count : \" + count);\n    }\n    int num;\n    public TestClass(int i) {\n        num = i;\n    }"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-10-static-initializer/06-10-6-10-static-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "6-10. staticイニシャライザ",
+      "heading": "第5章 クラス定義 staticイニシャライザ",
+      "text": "Sample5_9.java（続き）\n\n○ Sample5_9.javaの実行結果\ncount : 1\n10\n20\n30\n40",
+      "codeBlocks": [
+        "    void getNumber() {\n        System.out.println(num);\n    }\n}\n\npublic class Sample5_9 {\n    public static void main(String[] args) {\n        TestClass[] tc1 = { new TestClass(10),\n                            new TestClass(20),\n                            new TestClass(30),\n                            new TestClass(40), };\n        for (TestClass tc2 : tc1) {\n            tc2.getNumber();\n        }\n    }\n}"
+      ],
+      "screenshotPath": "raw/java-silver/slides/06-10-static-initializer/06-10-6-10-static-p02.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "6-10. staticイニシャライザ",
+      "pageCount": 2,
+      "slides": [
+        "raw/java-silver/slides/06-10-static-initializer/06-10-6-10-static-p01.png",
+        "raw/java-silver/slides/06-10-static-initializer/06-10-6-10-static-p02.png"
+      ]
+    }
+  ],
+  "slideCount": 2,
+  "fullText": "第5章 クラス定義 staticイニシャライザ\n■ staticイニシャライザ\nstatic修飾子は変数、メソッドだけでなくstaticイニシャライザを定義することもできます。staticイニシャライザとは、クラスが初めて参照された時に一度だけ呼び出される処理のことです。静的初期化とも呼ばれています。各クラスを初期化する前、またはmain()メソッドが呼び出される前に行いたい処理がある場合に使用します。構文は以下の通りです。\n\nstatic データ型 変数;\nstatic {\n    処理;\n}\n\nstaticイニシャライザの使用例(Sample5_9.java)\nstatic データ型 変数;\nstatic {\n    処理;\n}\nclass TestClass {\n    static int count = 0;\n    static {\n        count++;\n        System.out.println(\"count : \" + count);\n    }\n    int num;\n    public TestClass(int i) {\n        num = i;\n    }\n\n第5章 クラス定義 staticイニシャライザ\nSample5_9.java（続き）\n\n○ Sample5_9.javaの実行結果\ncount : 1\n10\n20\n30\n40\n    void getNumber() {\n        System.out.println(num);\n    }\n}\n\npublic class Sample5_9 {\n    public static void main(String[] args) {\n        TestClass[] tc1 = { new TestClass(10),\n                            new TestClass(20),\n                            new TestClass(30),\n                            new TestClass(40), };\n        for (TestClass tc2 : tc1) {\n            tc2.getNumber();\n        }\n    }\n}",
+  "studyMeta": {
+    "summary": "クラスが初めて参照されたときに一度だけ実行される「staticイニシャライザ（静的初期化）」の構文と実行タイミングを学ぶ単元です。複数回インスタンス化しても `static { ... }` ブロックは最初の1回しか実行されないことを `TestClass` のサンプルで確認します。",
+    "keyPoints": [
+      "staticイニシャライザ（静的初期化）は `static { 処理; }` の形式で定義する",
+      "クラスが初めて参照されたときに一度だけ呼び出される",
+      "クラスの初期化前や `main()` メソッドの呼び出し前に行いたい初期化処理に使う",
+      "同じクラスを複数回 `new` しても、staticイニシャライザは最初の1回しか実行されない"
+    ],
+    "terms": [
+      {
+        "term": "staticイニシャライザ（静的初期化）",
+        "meaning": "`static { ... }` で定義され、そのクラスが初めて参照されたときに一度だけ自動実行される初期化ブロック。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "staticイニシャライザを持つクラス `TestClass` を4回 `new TestClass(...)` した場合、staticイニシャライザは何回実行されるか？",
+        "choices": [
+          "A. 1回だけ実行される",
+          "B. 4回実行される",
+          "C. 0回（明示的に呼ばないと実行されない）",
+          "D. コンパイルエラーになる"
+        ],
+        "answer": "A. 1回だけ実行される",
+        "explanation": "staticイニシャライザはクラスが初めて参照されたときに一度だけ実行されます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "クラスが初めて参照されたときに一度だけ実行される `static { ... }` ブロックを [ ____ ]（または静的初期化）という。",
+        "answer": "staticイニシャライザ",
+        "explanation": "staticイニシャライザはクラスのロード・初回参照時に1度だけ実行されます。"
+      }
+    ]
+  }
+}
